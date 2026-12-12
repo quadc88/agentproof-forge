@@ -1,0 +1,27 @@
+{
+  "specVersion": "1.2.1",
+  "specStatus": "FROZEN",
+  "project": "agentproof-forge",
+  "currentStage": "STAGE_1_PLATFORM_PROBE",
+  "activeMilestone": "M1.1",
+  "status": "READY_TO_START",
+  "completedMilestones": [],
+  "platformProbe": {
+    "P01_sandboxEligibilityQuotas": "PENDING",
+    "P02_dualAccountMcp": "PENDING",
+    "P03_customEntityConditionalTx": "PENDING",
+    "P04_functionWorkflowValidator": "PENDING",
+    "P05_operationPermissions": "PENDING",
+    "P06a_distributionPrerequisites": "PENDING"
+  },
+  "stage3Release": {
+    "P06b_productionSharingCleanInstall": "PENDING_HUMAN_GATE_2"
+  },
+  "priorityGates": {
+    "P0_coreAndLevel1Runner": "PENDING",
+    "P1_uiAndExports": "PENDING",
+    "P1_plus_level2CodexRunner": "PENDING_P0_AND_P1"
+  },
+  "authorizedScopeExceptions": [],
+  "lastUpdated": "2026-12-12T20:51:00+08:00"
+}

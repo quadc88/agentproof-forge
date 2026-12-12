@@ -1,0 +1,27 @@
+# PLAN.md — AgentProof V1.2.1 Execution Roadmap (Target Ready: 2026-12-20)
+
+## Stage 1 — Live Platform Probe (Non-Production Dev Site)
+- [ ] **M1.1 [P0]** Query Forge MCP Server & inspect `@forge/*` `.d.ts` types (Custom Entity types/transactions, 240 KiB limits, `rovo:mcp`, `app.rovo`, function `jira:workflowValidator`, Forge quotas); log in `evidence/platform-probe/sdk-notes.md`.
+- [ ] **M1.2 [P0]** Scaffold minimal compilable Forge probe app + static manifest check (`T-19`); pass `typecheck`, `test`, `forge lint`.
+- [ ] **M1.3 [HUMAN GATE 1]** Provision dev site (`forge site provision`), configure Account A & Account B, deploy probe to `development`, enable External MCP in Atlassian Admin, complete dual-account OAuth 2.1 consent.
+- [ ] **M1.4 [P0]** Execute live probes `P-01`..`P-05` + `P-06a` (distribution prerequisites ONLY — NO `production` deploy); save raw evidence in `evidence/platform-probe/`. Proceed to Stage 2 only when all Stage 1 gates pass (or authorized scope exception is recorded).
+
+## Stage 2 — Autonomous MVP Development (`P0` -> `P1` -> `P1+`)
+### Track A: `P0` Mandatory Core & Level 1 Runner
+- [ ] **M2.1 [P0]** Implement `src/types/protocol.ts` and pure deterministic core (`adfParser`, `contractExtractor`, `antiGamingEngine`, `stateMachine`, `recordBuilder`, payload size guards).
+- [ ] **M2.2 [P0]** Implement Custom Entity Store repository (`entityStore.ts` keyed by immutable `issueId`/`projectId`), atomic authenticated `idempotencyService.ts`, closed Lease manager, and `outboxReconciler.ts` (`DISPATCHING` expiry -> `UNKNOWN`, JQL polling without blind retry, `RECONCILIATION_ANOMALY`, `MANUAL_RECOVERY_REQUIRED`).
+- [ ] **M2.3 [P0]** Implement operation-level `authzService.ts` (`asUser()` `/mypermissions` + `ap-project-config`), cross-project move detection/invalidation, and `jiraClient.ts`.
+- [ ] **M2.4 [P0]** Implement all 8 `rovo:mcp` handlers (`mcpActions.ts`) + function-based `jira:workflowValidator` (`workflowValidator.ts`).
+- [ ] **M2.5 [P0]** Implement & pass complete Vitest suite covering `T-01`..`T-19`; save raw reports to `evidence/unit-tests/` and `evidence/integration-tests/`.
+- [ ] **M2.6 [P0]** Build `demo-target-repo/` and **Level 1 Protocol Runner** (`reference-runner/`); deploy to dev site, execute live dual-account end-to-end & security tamper suite (`T-01`, `T-02`, `T-03`, `T-05`, `T-06`, `T-07`, `T-11`, `T-16`, `T-20 Level 1`), and save raw logs to `evidence/live-tests/` and `evidence/security-tests/`.
+
+### Track B: `P1` Mandatory UI & Exports
+- [ ] **M2.7 [P1]** Implement Forge UI Kit `issuePanel.tsx` (distinct Formal vs Demo badges, E1/E2 matrix, Lease/Outbox status, authorized human Verifier controls, one-click Acceptance Record copy), `projectBoard.tsx` (Control Tower + Project Admin role/demo config), and `skill.md` + `README.md`; verify live in dev site.
+
+### Track C: `P1+` Autonomous Agent Runner (Starts ONLY After All `P0` & `P1` Gates Pass)
+- [ ] **M2.8 [P1+]** Implement **Level 2 Autonomous Agent Runner** (`codex exec` + `skill.md` Builder/Verifier loop against `demo-target-repo/` and live dual-account MCP); execute & save raw transcript to `evidence/live-tests/level2-runner.log`.
+
+## Stage 3 — Independent Acceptance & Authorized Submission
+- [ ] **M3.1** Compile `execution/HANDOFF.md` and complete evidence bundle for independent GPT audit.
+- [ ] **M3.2** Fix all independent review findings and re-run affected automated + live verification checks.
+- [ ] **M3.3 [HUMAN GATE 2 — `P-06b`]** Authorized `forge deploy -e production`, enable Sharing installation link, verify 1-click install on a separate clean Jira site, record <4 min demo video, submit Devpost before 2026-12-22 12:00 PM PT.
