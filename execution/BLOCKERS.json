@@ -1,5 +1,26 @@
 {
   "specVersion": "1.2.1",
-  "activeBlockers": [],
+  "activeBlockers": [
+    {
+      "id": "M1.1",
+      "status": "BLOCKED",
+      "reason": "Frozen agentproof tag exceeds documented maximum of eight. Requires scoped decision."
+    },
+    {
+      "id": "M1.2",
+      "status": "BLOCKED",
+      "reason": "Offline Forge lint and registered identity outstanding. Full eight-tool T-19 deferred to M2.5."
+    },
+    {
+      "id": "HG1",
+      "status": "BLOCKED",
+      "reason": "Operator registration, usage check, development site, validator setup, External MCP and dual consent required."
+    },
+    {
+      "id": "M1.4",
+      "status": "BLOCKED",
+      "reason": "P-01 through P-05 and P-06a lack live evidence. All unverified P0 tests T-01 through T-19 and T-20 Level 1 remain BLOCKED. Stage 2 locked."
+    }
+  ],
   "resolvedBlockers": []
 }
