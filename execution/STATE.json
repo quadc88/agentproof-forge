@@ -3,7 +3,7 @@
   "specStatus": "FROZEN",
   "project": "agentproof-forge",
   "currentStage": "STAGE_1_PLATFORM_PROBE",
-  "activeMilestone": "M1.1",
+  "activeMilestone": "M1.2",
   "status": "BLOCKED",
   "completedMilestones": [],
   "platformProbe": {
@@ -23,10 +23,18 @@
     "P1_plus_level2CodexRunner": "PENDING_P0_AND_P1"
   },
   "authorizedScopeExceptions": [],
-  "lastUpdated": "2026-12-14T10:57:34+08:00",
+  "lastUpdated": "2026-12-14T11:01:01+08:00",
   "milestones": {
     "M1.1": "BLOCKED",
     "M1.2": "BLOCKED",
     "M1.4": "BLOCKED"
+  },
+  "localChecks": {
+    "typecheck": "PASS",
+    "build": "PASS",
+    "vitest": "8 passed (probe only)",
+    "forgeLint": "BLOCKED",
+    "manifestAudit": "BLOCKED",
+    "T19": "BLOCKED"
   }
 }

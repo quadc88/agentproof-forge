@@ -1,0 +1,59 @@
+
+> agentproof-forge@0.0.1 typecheck
+> tsc --noEmit
+
+exit=0
+
+> agentproof-forge@0.0.1 build
+> tsc
+
+exit=0
+
+> agentproof-forge@0.0.1 test
+> vitest run --dir test
+
+
+ RUN  v5.1.2 /home/agentproof/projects/agentproof-forge
+
+
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  11:00:17
+   Duration  227ms (transform 48%, import 40%, tests 9%, worker 3%)
+
+exit=0
+
+> agentproof-forge@0.0.1 audit:manifest
+> node --require ./scripts/offline.cjs scripts/audit.cjs
+
+Invalid app.rovo.tag length: 10 (maximum 8)
+app should NOT have additional property 'rovo'
+app property id 'UNREGISTERED' must match pattern "ari:cloud:ecosystem::app/[^\s]+"
+exit=1
+
+> agentproof-forge@0.0.1 lint:offline
+> sh scripts/lint.sh
+
+✔ Successfully set usage-analytics as false.
+
+
+/home/agentproof/projects/agentproof-forge/manifest.yml
+0:0     error    manifest.yml failed to parse content - could not find environment variable 'FORGE_APP_ID'  valid-yaml-required
+
+
+Error: Command failed due to validation error.
+
+Rerunning the command with --verbose may give more details.
+exit=1
+Diagnostic only with FORGE_APP_ID=UNREGISTERED
+
+> agentproof-forge@0.0.1 lint:offline
+> sh scripts/lint.sh
+
+✔ Successfully set usage-analytics as false.
+
+
+Error: Not logged in. Run forge login, or set the FORGE_EMAIL and FORGE_API_TOKEN environment variables before trying again. See https://go.atlassian.com/dac/platform/forge/getting-started/#log-in-with-an-atlassian-api-token for more.
+
+Rerunning the command with --verbose may give more details.
+exit=1

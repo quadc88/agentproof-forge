@@ -1,1 +1,23 @@
-{"name":"agentproof-forge","private":true,"version":"0.0.1","scripts":{"typecheck":"tsc --noEmit","test":"vitest run","build":"tsc"},"dependencies":{"@forge/api":"^8.6.0","@forge/kvs":"^2.1.4"},"devDependencies":{"@forge/manifest":"^13.10.0","@types/node":"^22.20.8","typescript":"^5.9.3","vitest":"^5.1.2","yaml":"^2.9.1"}}
+{
+  "name": "agentproof-forge",
+  "private": true,
+  "version": "0.0.1",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --dir test",
+    "build": "tsc",
+    "lint:offline": "sh scripts/lint.sh",
+    "audit:manifest": "node --require ./scripts/offline.cjs scripts/audit.cjs"
+  },
+  "dependencies": {
+    "@forge/api": "^8.6.0",
+    "@forge/kvs": "^2.1.4"
+  },
+  "devDependencies": {
+    "@forge/manifest": "^13.10.0",
+    "@types/node": "^22.20.8",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2",
+    "yaml": "^2.9.1"
+  }
+}

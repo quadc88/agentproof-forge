@@ -20,3 +20,7 @@ Queried connected Forge MCP search_forge_docs with appId none before scaffolding
 
 [Pricing](https://developer.atlassian.com/platform/forge/forge-platform-pricing/) monthly per app across environments, including development. Free allowances and USD overage per unit are 200000 GB-s compute ($0.000025), 0.1 GB KVS reads ($0.055/GB), 0.1 GB writes ($1.090/GB), 1 GB log writes ($1.005/GB). No live usage checked here. Check Developer Console consumption and applicable entity metering before and after bounded probes. Stop on uncertain headroom or billing prompts. No SQL, paid API, scheduled work or Forge LLM.
 [Distribution](https://developer.atlassian.com/platform/forge/distribute-your-apps/) requires later production release for sharing. Verify unlicensed Jira-only configuration, owner access and console prerequisites only in Stage 1.
+
+## Offline validation outcome
+
+See [raw checks](local-checks.txt). CLI 16.1.0 has no offline flag. scripts/lint.sh isolates CLI settings, disables analytics and denies Node socket connections. The unset ID stops YAML resolution. A diagnostic invalid value reached the login check. No identity was registered or fabricated. The independent SDK validator reports the unknown app.rovo field and invalid diagnostic ID. Both action descriptions now meet the SDK 255-character ceiling and frozen word bounds. Current stable CLI and manifest npm tags were checked. Recheck compatible releases before attempting deployment. Do not bypass the errors.

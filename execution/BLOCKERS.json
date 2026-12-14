@@ -9,7 +9,7 @@
     {
       "id": "M1.2",
       "status": "BLOCKED",
-      "reason": "Offline Forge lint and registered identity outstanding. Full eight-tool T-19 deferred to M2.5."
+      "reason": "CLI 16.1.0 offline lint requires registered FORGE_APP_ID and authentication. @forge/manifest 13.10.0 rejects app.rovo. Full eight-tool T-19 remains BLOCKED."
     },
     {
       "id": "HG1",

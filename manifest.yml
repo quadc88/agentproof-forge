@@ -1,0 +1,77 @@
+environment:
+  variables:
+    - FORGE_APP_ID
+app:
+  id: ${FORGE_APP_ID}
+  runtime:
+    name: nodejs22.x
+  compatibility:
+    jira:
+      required: true
+  rovo:
+    tag: agentproof
+    description: Test Jira permissions, storage concurrency and workflow validation on a development site.
+    keywords: [jira, permissions, transactions]
+  storage:
+    entities:
+      - name: ap-issue-state
+        attributes:
+          version: { type: integer }
+          projectId: { type: string }
+          descriptionHash: { type: string }
+          allowFixture: { type: boolean }
+          winner: { type: string }
+          samples: { type: any }
+          details: { type: any }
+          optional: { type: string }
+permissions:
+  scopes:
+    - read:jira-work
+    - storage:app
+modules:
+  rovo:mcp:
+    - key: agentproof-mcp
+      name: AgentProof development probes
+      tools: [probe-permissions, probe-race]
+  action:
+    - key: probe-permissions
+      name: Inspect Jira permissions
+      function: permissions
+      actionVerb: GET
+      description: >
+        Check what the signed in user can do on a Jira test issue. Read the user ID and the flags for view, edit, create, transition and admin access. Compare two users on the same issue. This tool does not write data.
+      inputs:
+        issueKeyOrId:
+          title: Test issue
+          type: string
+          required: true
+          description: Jira issue key or numeric ID
+    - key: probe-race
+      name: Race conditional writes
+      function: race
+      actionVerb: UPDATE
+      description: >
+        Race two writes to a test issue as a project admin. Use BLOCK to deny Done or BASELINE to check the current text on Done. Read both results and the stored version. Use only on a disposable Jira dev site.
+      inputs:
+        issueKeyOrId:
+          title: Test issue
+          type: string
+          required: true
+          description: Jira issue key or numeric ID
+        mode:
+          title: Fixture mode
+          type: string
+          required: true
+          description: BLOCK or BASELINE
+  jira:workflowValidator:
+    - key: probe-done
+      name: AgentProof development gate
+      description: Check a disposable issue against its stored description baseline.
+      function: gate
+  function:
+    - key: permissions
+      handler: index.permissions
+    - key: race
+      handler: index.race
+    - key: gate
+      handler: index.gate

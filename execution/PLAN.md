@@ -1,6 +1,7 @@
 # PLAN.md — AgentProof V1.2.1 Execution Roadmap (Target Ready: 2026-12-20)
 
 ## Stage 1 — Live Platform Probe (Non-Production Dev Site)
+See [Human Gate 1 and blocked local checks](HANDOFF.md). M1.1 and M1.2 remain open.
 - [ ] **M1.1 [P0]** Query Forge MCP Server & inspect `@forge/*` `.d.ts` types (Custom Entity types/transactions, 240 KiB limits, `rovo:mcp`, `app.rovo`, function `jira:workflowValidator`, Forge quotas); log in `evidence/platform-probe/sdk-notes.md`.
 - [ ] **M1.2 [P0]** Scaffold minimal compilable Forge probe app + static manifest check (`T-19`); pass `typecheck`, `test`, `forge lint`.
 - [ ] **M1.3 [HUMAN GATE 1]** Provision dev site (`forge site provision`), configure Account A & Account B, deploy probe to `development`, enable External MCP in Atlassian Admin, complete dual-account OAuth 2.1 consent.
