@@ -9,7 +9,7 @@ app:
     jira:
       required: true
   rovo:
-    tag: agentproof
+    tag: apforge
     description: Test Jira permissions, storage concurrency and workflow validation on a development site.
     keywords: [jira, permissions, transactions]
   storage:

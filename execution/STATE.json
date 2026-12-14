@@ -22,8 +22,15 @@
     "P1_uiAndExports": "PENDING",
     "P1_plus_level2CodexRunner": "PENDING_P0_AND_P1"
   },
-  "authorizedScopeExceptions": [],
-  "lastUpdated": "2026-12-14T11:01:01+08:00",
+  "authorizedScopeExceptions": [
+    {
+      "id": "TAG-01",
+      "approvedBy": "operator",
+      "date": "2026-12-14",
+      "scope": "Only app.rovo.tag changes from agentproof to apforge. No metadata or acceptance waiver."
+    }
+  ],
+  "lastUpdated": "2026-12-14T11:10:48+08:00",
   "milestones": {
     "M1.1": "BLOCKED",
     "M1.2": "BLOCKED",
@@ -32,9 +39,19 @@
   "localChecks": {
     "typecheck": "PASS",
     "build": "PASS",
-    "vitest": "8 passed (probe only)",
+    "vitest": "9 passed (probe only)",
     "forgeLint": "BLOCKED",
     "manifestAudit": "BLOCKED",
-    "T19": "BLOCKED"
+    "T19": "BLOCKED",
+    "isolatedProbeBuild": "PASS",
+    "developmentManifestAudit": "BLOCKED",
+    "canonicalRovoCompatibility": "BLOCKED",
+    "authenticatedForgeLint": "BLOCKED"
+  },
+  "developmentProbe": {
+    "file": "probe/manifest.dev.yml",
+    "expires": "2027-01-05",
+    "deployment": "NOT_AUTHORIZED",
+    "purpose": "Stage 1 only. Cannot satisfy canonical P-06a or T-19."
   }
 }

@@ -1,0 +1,77 @@
+2026-12-14T11:10:03+08:00
+
+> agentproof-forge@0.0.1 typecheck
+> tsc --noEmit
+
+exit=0
+
+> agentproof-forge@0.0.1 build
+> tsc
+
+exit=0
+
+> agentproof-forge@0.0.1 test
+> vitest run --dir test
+
+
+ RUN  v5.1.2 /home/agentproof/projects/agentproof-forge
+
+
+ Test Files  1 passed (1)
+      Tests  9 passed (9)
+   Start at  11:10:05
+   Duration  231ms (transform 43%, import 41%, tests 13%, worker 3%)
+
+exit=0
+
+> agentproof-forge@0.0.1 audit:manifest
+> node --require ./scripts/offline.cjs scripts/audit.cjs
+
+manifest.yml SDK validation success: false
+app should NOT have additional property 'rovo'
+app property id 'UNREGISTERED' must match pattern "ari:cloud:ecosystem::app/[^\s]+"
+exit=1
+
+> agentproof-forge@0.0.1 audit:probe
+> node --require ./scripts/offline.cjs scripts/audit.cjs probe/manifest.dev.yml
+
+probe/manifest.dev.yml SDK validation success: false
+app property id 'UNREGISTERED' must match pattern "ari:cloud:ecosystem::app/[^\s]+"
+exit=1
+
+> agentproof-forge@0.0.1 lint:offline
+> sh scripts/lint.sh
+
+✔ Successfully set usage-analytics as false.
+
+
+/home/agentproof/projects/agentproof-forge/manifest.yml
+0:0     error    manifest.yml failed to parse content - could not find environment variable 'FORGE_APP_ID'  valid-yaml-required
+
+
+Error: Command failed due to validation error.
+
+Rerunning the command with --verbose may give more details.
+exit=1
+Usage: forge lint [options]
+
+check the source files for common errors
+
+Options:
+  --verbose                        enable verbose mode
+  --non-interactive                run the command without input prompts
+  --fix                            attempt to automatically fix any issues
+                                   encountered (default: false)
+  --approve <rule...>              list of validation rules to approve
+  -e, --environment [environment]  specify the environment (see your default
+                                   environment by running forge settings list)
+  -h, --help                       display help for command
+npm warn deprecated whatwg-encoding@3.1.1: Use @exodus/bytes instead for a more spec-conformant and faster implementation
+npm warn deprecated glob@13.0.7: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+
+added 94 packages in 2s
+
+> agentproof-forge@0.0.1 build
+> tsc
+
+isolated development build exit=0

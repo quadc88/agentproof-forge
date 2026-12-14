@@ -1,0 +1,10 @@
+out/command-line/register-lint-command.js:5:        .requireAppId()
+out/command-line/controller/lint-controller.js:10:        const runResult = await this.lintService.run(environment, { fix, approveRules, linterMode: 'both' }, this.lintView.getLogger());
+out/lint/lint.js:97:const getServerSideLintersOnly = async (manifest, environment, logger, graphqlClient, options) => [await server_side_linter_1.ServerSideLinter.instance(environment, manifest, graphqlClient, logger, options)];
+out/lint/lint.js:98:const getDefaultLinters = async (manifest, environment, logger, statsigService, graphqlClient, options) => [
+out/lint/lint.js:100:    ...(await getServerSideLintersOnly(manifest, environment, logger, graphqlClient, options))
+out/lint/lint.js:132:                linters = await getServerSideLintersOnly(manifest, environment, logger, config.linter.graphqlClient, {
+out/lint/lint.js:139:                linters = await getDefaultLinters(manifest, environment, logger, statsigService, config.linter.graphqlClient, {
+out/lint/linters/server-side-linter/server-side-linter.js:53:        const results = await this.client.getAppPreDeploymentCheck(this.manifest.app.id, this.environment, this.manifestUploadUrl, this.options.approveRules ?? [], this.options.buildTag, this.options.majorVersion);
+out/lint/linters/server-side-linter/server-side-linter.js:68:        const uploadUrl = await this.client.createAppManifestUploadUrl(this.manifest.app.id, this.environment);
+out/lint/linters/server-side-linter/server-side-linter.js:69:        await this.fileUploader.uploadFromPath(uploadUrl, archivePath);

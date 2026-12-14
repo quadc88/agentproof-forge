@@ -24,3 +24,19 @@ Queried connected Forge MCP search_forge_docs with appId none before scaffolding
 ## Offline validation outcome
 
 See [raw checks](local-checks.txt). CLI 16.1.0 has no offline flag. scripts/lint.sh isolates CLI settings, disables analytics and denies Node socket connections. The unset ID stops YAML resolution. A diagnostic invalid value reached the login check. No identity was registered or fabricated. The independent SDK validator reports the unknown app.rovo field and invalid diagnostic ID. Both action descriptions now meet the SDK 255-character ceiling and frozen word bounds. Current stable CLI and manifest npm tags were checked. Recheck compatible releases before attempting deployment. Do not bypass the errors.
+
+## Authorized continuation • 2026-12-14
+
+The operator approved only the internal tag change to apforge. The tag conflict above is resolved. Product and MCP names remain unchanged. Requeried Forge MCP for the date, tag limit and login. The [Rovo MCP reference](https://developer.atlassian.com/platform/forge/manifest-reference/modules/rovo-mcp/) sets January 5, 2027 as the start of enforcement. The [metadata reference](https://developer.atlassian.com/platform/forge/manifest-reference/) defines the canonical fields. The date permits testing a temporary development omission now. Server acceptance is unverified. The staging helper refuses new copies from 2027-01-05 UTC. Retire existing copies before that date or sooner if enforcement changes.
+
+Checked the official [Forge CLI](https://www.npmjs.com/package/@forge/cli) and [manifest SDK](https://www.npmjs.com/package/@forge/manifest) publications via npm. Reproduce with bash scripts/forge-versions.sh. [Registry output and archive hashes](registry.txt) show these CLI → exact schema pairs.
+
+| Channel | CLI | Manifest dependency |
+| --- | --- | --- |
+| latest | 16.1.0 | 13.10.0 |
+| next | 16.1.0-next.39 | 13.10.0-next.5 |
+| experimental | 16.1.0-next.22-experimental-f9cb552 | 13.10.0-next.3-experimental-f9cb552 |
+
+The separately tagged manifest next is 13.11.0-next.5. All four published JSON schemas exclude app.rovo with additionalProperties false and include rovo:mcp. Their declaration files also lack the metadata field. These are package inspections. No prerelease CLI was executed. The installed stable SDK rejected canonical metadata. The development copy reported only the invalid ID used for the missing-registration diagnostic. [Actual validation and build output](continuation.txt) supersedes the earlier local snapshot.
+
+[CLI lint](https://developer.atlassian.com/platform/forge/cli-reference/lint/) has no offline switch. The installed [command and linter code](lint-path.txt) requires an app ID and uses client plus server checks, including manifest upload and pre-deployment GraphQL validation. Our offline wrapper changes XDG_CONFIG_HOME and blocks sockets. It may hide saved login state and necessarily prevents server checks. Missing ID occurs first. No inference about real credentials can be drawn. Use [interactive login](https://developer.atlassian.com/platform/forge/cli-reference/login/) and normal authenticated lint from HANDOFF.md in a clean terminal. Do not preload offline.cjs, skip checks or approve rules. This CLI traffic is separate from Forge runtime egress.

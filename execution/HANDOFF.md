@@ -1,42 +1,77 @@
 # AgentProof V1.2.1 • Human Gate 1
 
-**BLOCKED before deployment.** TypeScript compiled and 8 local tests passed. [Local output](../evidence/platform-probe/local-checks.txt) and [SDK findings](../evidence/platform-probe/sdk-notes.md) cover M1.1 and M1.2 progress. No live acceptance evidence exists. Two probe actions cover a subset of T-19. The full eight-action audit remains open. No scope exception has been granted.
+**BLOCKED.** The operator approved apforge only. Canonical app.rovo remains required. The temporary probe omits that one field through January 4, 2027 at the latest. Never reuse it for product compliance. [SDK investigation](../evidence/platform-probe/sdk-notes.md) · [Build and nine local tests](../evidence/platform-probe/continuation.txt) · [Blockers](BLOCKERS.json)
 
-## Operator runbook
+## 1. Register and validate only
 
-1. Resolve metadata first. The frozen tag agentproof exceeds the documented 8-character maximum. Record explicit operator approval for a shorter tag (suggested apforge) before changing it and its policy test. Keep specs frozen. Recheck CLI and @forge/manifest releases for app.rovo support and update compatible tooling. **Do not deploy while either error persists.**
-2. On the operator workstation, use Node 22, run `npm ci` at the repository root and authenticate interactively with `forge login`. The Forge app builder skill reserves Developer Space selection and terms acceptance for the operator. Register a separate disposable probe identity once in the intended Developer Space. Stop at any cost or billing requirement. Keep the generated blank project outside this repository.
+Use a fresh Bash terminal at the repository root with Node 22, Forge CLI and Codex CLI. Normal authenticated lint sends the manifest to Atlassian. Use the approved development Developer Space only. Review terms personally and stop on any cost or billing requirement. Run create once. If already registered, skip create and set FORGE_APP_ID to the existing full development probe ARI. Keep credentials local.
 
-```sh
+```bash
+set -euo pipefail
 export ATL_FORGE_ATTRIBUTION_SKILL_NAME=forge-app-builder
-probe_dir="$(mktemp -d)/probe"
-forge create AgentProofProbe --template blank --directory "$probe_dir" --skip-dependencies
-export FORGE_APP_ID="$(node -e 'console.log(require("yaml").parse(require("fs").readFileSync(process.argv[1],"utf8")).app.id)' "$probe_dir/manifest.yml")"
-npm run typecheck && npm run build && npm test && npm run audit:manifest && npm run lint:offline
+ROOT="$PWD"
+OUT="$ROOT/evidence/platform-probe"
+npm ci
+npm run typecheck
+npm run build
+npm test
+forge login
+REG="$(mktemp -d)/probe"
+forge create AgentProofProbe --template blank --directory "$REG" --skip-dependencies
+FORGE_APP_ID="$(node -e 'console.log(require("yaml").parse(require("fs").readFileSync(process.argv[1],"utf8")).app.id)' "$REG/manifest.yml")"
+export FORGE_APP_ID
+[[ "$FORGE_APP_ID" =~ ^ari:cloud:ecosystem::app/[a-fA-F0-9-]{36}$ ]]
 ```
 
-3. Require all checks to pass. If isolated lint cannot authenticate, use the CLI's secure local environment credentials through a credential manager. Keep tokens out of chat, shell history, evidence and Git. If offline lint requires network access, preserve the error and keep M1.2 blocked. Never skip validation.
-4. After explicit authorization for the development sandbox, run `forge site provision`. Verify the new demo hostname. In a disposable company-managed Jira project create an issue with a nonempty description. Give A project admin, browse, edit, create and transition rights. Give B Jira access and browse only, checking inherited groups. Verify free headroom across environments and Developer Console ownership. Confirm the exact ARI and hostname before separate development deploy/install authorization.
-5. Only with that authorization and passing preflight, set SITE to the demo hostname and run each command in order. Stop on any error, unexpected scope or cost.
+Capture both independent canonical results. A failure keeps canonical acceptance blocked. Only the known app.rovo incompatibility permits continuing to the separate development test. Stop on any other error.
 
-```sh
+```bash
+npm run audit:manifest 2>&1 | tee "$OUT/canonical-sdk.txt" || echo 'Canonical SDK BLOCKED'
+npm run lint:authenticated 2>&1 | tee "$OUT/canonical-lint.txt" || echo 'Canonical lint BLOCKED'
+```
+
+If metadata support is still missing, run the following before the cutoff. If both canonical checks pass, set `DEV="$ROOT"`, skip the next block and retire the temporary copy. The isolated manifest must pass its own SDK and authenticated CLI checks. Stop on any failure or skipped server checks.
+
+```bash
+npm run audit:probe 2>&1 | tee "$OUT/dev-sdk.txt"
+DEV="$(node scripts/stage-probe.cjs)"
+cd "$DEV"
+npm ci
+npm run build
+forge lint -e development 2>&1 | tee "$OUT/dev-lint.txt"
+```
+
+## 2. Development site only after explicit authorization
+
+**No deployment or site changes are authorized yet.** Obtain sandbox provisioning approval, run `forge site provision` and confirm the resulting demo hostname. Create a disposable company-managed Jira project and an issue with a description. Give A browse, edit, create, transition and project admin. Give B Jira access and browse only. Check inherited groups and free usage headroom. Confirm ownership, exact ARI and site, then obtain development deployment and installation authorization. Use the same shell in the validated probe directory before the cutoff.
+
+```bash
+read -rp 'Authorized demo hostname (example.atlassian.net): ' SITE
+[[ "$SITE" =~ ^[a-z0-9-]+\.atlassian\.net$ ]]
+[[ "$PWD" == "$DEV" ]]
+node -e 'if(Date.now()>=Date.parse("2027-01-05T00:00:00Z")) process.exit(1)'
+forge lint -e development
 forge deploy -e development
-forge install -e development -p Jira -s "${SITE:?set demo hostname}"
-forge eligibility -e development
+forge install -e development -p Jira -s "$SITE"
+forge eligibility -e development 2>&1 | tee "$OUT/eligibility.txt"
 ```
 
-6. Attach **AgentProof development gate** to the test workflow's Done transition, include Description on the transition screen where supported, and activate the workflow on this project only. In Atlassian Administration → Apps → Sites → demo site → Connected apps → AgentProofProbe, enable External MCP for probe-permissions and probe-race only.
-7. Use separate authenticated browser profiles for A and B. Run the first pair as A and the second pair as B. Select the same demo site in each OAuth 2.1 flow. If add already completed consent, skip that login.
+## 3. Workflow and dual consent
 
-```sh
+On the approved test workflow attach **AgentProof development gate** to Done, include Description on the transition screen where supported and activate for the test project only. In Atlassian Administration → Apps → Sites → demo site → Connected apps → AgentProofProbe, enable External MCP only for probe-permissions and probe-race.
+
+Use separate browser profiles. Approve the demo site as A for the first add and B for the second. If add does not launch consent, run the corresponding login command.
+
+```bash
 url="https://mcp.atlassian.com/forge/${FORGE_APP_ID##*/}"
 codex mcp add agentproof-a --url "$url"
-codex mcp login agentproof-a
+# If needed: codex mcp login agentproof-a
 codex mcp add agentproof-b --url "$url"
-codex mcp login agentproof-b
+# If needed: codex mcp login agentproof-b
+cd "$ROOT"
 ```
 
-8. Return the development hostname, test issue key, registered ARI, profile names and authorization for the sandbox probes. Keep credentials local. No production, Sharing, Marketplace or paid activity.
+Return the demo hostname, issue key, ARI, profile names and sandbox probe authorization. Review logs for secrets before sharing. No production, Sharing or Marketplace actions.
 
 ## Resume M1.4
 

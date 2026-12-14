@@ -1,17 +1,21 @@
-// Report all deployment blockers together, even before registration.
-const fs = require('node:fs')
-const yaml = require('yaml')
 const { validate } = require('@forge/manifest')
-const manifest = yaml.parse(fs.readFileSync('manifest.yml', 'utf8'))
-const { tag } = manifest.app.rovo
-if (!tag || tag.length > 8) {
-  console.error('Invalid app.rovo.tag length:', tag.length, '(maximum 8)')
-  process.exitCode = 1
-}
-process.env.FORGE_APP_ID ||= 'UNREGISTERED'
-validate().then(({ errors }) => {
-  for (const error of errors) {
-    console.error(error.message)
-    process.exitCode = 1
+const fs = require('node:fs')
+const { parse } = require('yaml')
+
+async function audit() {
+  const file = process.argv[2] || 'manifest.yml'
+  const manifest = parse(fs.readFileSync(file, 'utf8'))
+  if (file === 'manifest.yml' && manifest.app.rovo?.tag !== 'apforge') {
+    throw Error('Canonical app.rovo.tag must be apforge')
   }
+  // Invalid on purpose so that missing registration never gives a green audit.
+  process.env.FORGE_APP_ID ||= 'UNREGISTERED'
+  const result = await validate(false, file)
+  console.log(file, 'SDK validation success:', result.success)
+  for (const error of result.errors || []) console.error(error.message)
+  if (!result.success) process.exitCode = 1
+}
+audit().catch(error => {
+  console.error(error)
+  process.exitCode = 1
 })

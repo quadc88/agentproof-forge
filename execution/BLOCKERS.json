@@ -4,12 +4,12 @@
     {
       "id": "M1.1",
       "status": "BLOCKED",
-      "reason": "Frozen agentproof tag exceeds documented maximum of eight. Requires scoped decision."
+      "reason": "Canonical app.rovo excluded by checked latest, next and experimental schemas. Requires compatible tooling and verification. Temporary development omission cannot satisfy P-06a."
     },
     {
       "id": "M1.2",
       "status": "BLOCKED",
-      "reason": "CLI 16.1.0 offline lint requires registered FORGE_APP_ID and authentication. @forge/manifest 13.10.0 rejects app.rovo. Full eight-tool T-19 remains BLOCKED."
+      "reason": "Real app ID and authenticated online Forge lint needed. Development-only SDK audit reports missing registration. Canonical audit also rejects app.rovo. Full T-19 remains BLOCKED."
     },
     {
       "id": "HG1",
@@ -22,5 +22,11 @@
       "reason": "P-01 through P-05 and P-06a lack live evidence. All unverified P0 tests T-01 through T-19 and T-20 Level 1 remain BLOCKED. Stage 2 locked."
     }
   ],
-  "resolvedBlockers": []
+  "resolvedBlockers": [
+    {
+      "id": "TAG-01",
+      "status": "RESOLVED",
+      "reason": "Operator approved only apforge. Applied and tested."
+    }
+  ]
 }

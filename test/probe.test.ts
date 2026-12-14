@@ -97,7 +97,7 @@ function audit(m: typeof manifest) {
   expect(m.permissions).toEqual({ scopes: ['read:jira-work', 'storage:app'] })
   expect(m.app).not.toHaveProperty('licensing')
   expect(m.app.compatibility).toEqual({ jira: { required: true } })
-  expect(m.app.rovo.tag).toBe('agentproof')
+  expect(m.app.rovo.tag).toBe('apforge')
   expect(m.app.rovo.description.length).toBeGreaterThan(0)
   expect(m.app.rovo.description.length).toBeLessThanOrEqual(100)
   expect(m.app.rovo.keywords.join('').length).toBeLessThanOrEqual(50)
@@ -121,7 +121,7 @@ function audit(m: typeof manifest) {
     expect(handlers).toHaveProperty(mod.function, expect.any(Function))
   }
 }
-test('T-19 probe subset only: frozen tag, two actions, wiring and egress', () =>
+test('T-19 probe subset only: approved tag, two actions, wiring and egress', () =>
   audit(manifest))
 test('reject injected external access, licensing, remotes and providers', () => {
   for (const patch of [
@@ -140,4 +140,10 @@ test('no Forge LLM imports or dependencies', () => {
       .map((f) => 'src/' + f),
   ])
     expect(readFileSync(path, 'utf8')).not.toMatch(/@forge\/llm/i)
+})
+
+test('development manifest differs only by the temporary metadata omission', () => {
+  const expected = structuredClone(manifest)
+  delete expected.app.rovo
+  expect(parse(readFileSync('probe/manifest.dev.yml', 'utf8'))).toEqual(expected)
 })
