@@ -1,0 +1,17 @@
+# OAuth investigation • 2026-12-14
+
+Operator confirmed exposure enabled and reported invalid_request / Incorrect request parameters before A's callback with CIMD. No account session, authorization URL, state, verifier, callback suffix, code, registered client secret or access token is in these captures.
+
+## Target and discovery
+
+- [Custom resource](resource.json) from https://mcp.atlassian.com/.well-known/oauth-protected-resource/forge/61cdba7c-53d4-4e32-b9e0-f3a98f3adf4b matches the app-specific URL. The earlier [challenge](../mcp-challenge.txt) gave no scope. Never default to the entire advertised list.
+- [Authorization server](server.json) was discovered from that issuer at https://auth.atlassian.com/.well-known/oauth-authorization-server/VCeDsk8ZHncYF1g234fKtc4lNipbBhu3. It advertises CIMD, dynamic registration, authorization code, S256 and public client authentication method none. No server-level scope list. Both resource documents currently advertise 22 scopes. We request read:jira-work only. No offline access, account, email, write, Confluence or admin scopes.
+- [Codex #36026](https://github.com/openai/codex/issues/36026) concerns [generic Rovo authv2](generic.json) and rejection after accepting consent. Its author closed it pending provider investigation. Both resources share an issuer but have different audiences. The report's three explicit read scopes are not a requirement established for this custom resource.
+
+## Results
+
+[Codex CLI comparison](codex-preflight.txt) used isolated temporary homes and the installed CLI. Both requests reached sign-in with a single resource, code challenge and state. CIMD used a public document with matching callback host and suffixed path, no dynamic port in metadata. [Native loopback rules](https://www.rfc-editor.org/rfc/rfc8252#section-7.3) permit an ephemeral port. That difference alone does not prove a defect. DCR selects dynamic registration explicitly. Both returned HTTP 302 before any user action. This cannot distinguish an Atlassian policy, consent or provider-side failure. No organization settings changed.
+
+[SDK comparison](sdk-preflight.txt) used the official [MCP TypeScript SDK](https://github.com/modelcontextprotocol/typescript-sdk) 1.32.2 outside the Forge app. The compatibility path registers the exact 127.0.0.1 loopback port and simple /callback path, requires a matching DCR echo and verifies S256, state and the audience. It validates a local serialization of the exchange against the exact callback, verifier and client ID without transmitting a test code. It rejects invalid callback state. No real exchange or P-02 success is claimed. The preflight registers a new ephemeral OAuth client each time. Do not loop it. No new Forge app was created.
+
+The login mode requires a local interactive terminal and browser on the same host. Each profile has its own session under ~/.agentproof-probe/sdk-a or sdk-b with private file permissions. A and B must be independently verified by authenticated probe-permissions after consent. No SDK token is imported into Codex. The CLI alternative uses separate CODEX_HOME directories and explicitly requests DCR. Do not run both paths concurrently or paste authorization links into chat. [Atlassian troubleshooting](https://support.atlassian.com/rovo/kb/fix-oauth-consent-block-for-atlassian-rovo-mcp-server-in-atlassian-cloud/) describes possible policy interactions. Stop and preserve only the error code, stage and time if a provider rejects consent.

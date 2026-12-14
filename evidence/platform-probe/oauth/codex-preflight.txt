@@ -1,0 +1,9 @@
+2026-12-14T15:05:30+08:00
+codex-cli 0.177.4
+CIMD metadata matches callback path and host, omits ephemeral port
+cimd custom resource, read:jira-work, S256, loopback dynamic port, callback path with suffix, no duplicate parameters ['client_id', 'code_challenge', 'code_challenge_method', 'redirect_uri', 'resource', 'response_type', 'scope', 'state']
+HTTP/2 302
+location: https://id.atlassian.com/login
+dcr custom resource, read:jira-work, S256, loopback dynamic port, callback path with suffix, no duplicate parameters ['client_id', 'code_challenge', 'code_challenge_method', 'redirect_uri', 'resource', 'response_type', 'scope', 'state']
+HTTP/2 302
+location: https://id.atlassian.com/login

@@ -35,3 +35,7 @@ This supersedes the Jira access blocker above. The operator's temporary scoped J
 - [Eligibility](aptest/eligibility.txt) and [installation](aptest/installations.json) reconfirmed. No new scopes. No authenticated External MCP session. No documented activation endpoint found in the Jira OpenAPI paths, Forge CLI or [Forge MCP reference](https://developer.atlassian.com/platform/forge/manifest-reference/modules/rovo-mcp/). Use the per-installation Admin control. Do not use undocumented endpoints.
 
 All six gates remain BLOCKED. Resume with dual OAuth, conditional race, protected workflow controls, post-run usage and console checks.
+
+## OAuth update • 2026-12-14
+
+Operator confirmed External MCP exposure enabled. See [CIMD and DCR investigation](oauth/README.md). Both SDK profiles reached the sign-in boundary. No authenticated tools were called. P-02 and all dependent gates remain BLOCKED.

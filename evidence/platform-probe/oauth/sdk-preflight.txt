@@ -1,0 +1,16 @@
+2026-12-14T15:05:06+08:00
+v22.24.0
+SDK profile a
+DCR HTTP 201
+Public client method none
+Checked exact redirect, custom resource, issuer, state, S256 and single read:jira-work scope.
+Invalid state rejected. Local token request serialization checked. No token POST.
+Authorization HTTP 302 https://id.atlassian.com/login
+Pre-consent only. No code or token requested from a user.
+SDK profile b
+DCR HTTP 201
+Public client method none
+Checked exact redirect, custom resource, issuer, state, S256 and single read:jira-work scope.
+Invalid state rejected. Local token request serialization checked. No token POST.
+Authorization HTTP 302 https://id.atlassian.com/login
+Pre-consent only. No code or token requested from a user.

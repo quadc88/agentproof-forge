@@ -30,7 +30,7 @@
       "scope": "Only app.rovo.tag changes from agentproof to apforge. No metadata or acceptance waiver."
     }
   ],
-  "lastUpdated": "2026-12-14T14:52:10+08:00",
+  "lastUpdated": "2026-12-14T15:06:15+08:00",
   "milestones": {
     "M1.1": "BLOCKED",
     "M1.2": "BLOCKED",
@@ -77,7 +77,7 @@
     "runsOnAtlassian": "ELIGIBLE",
     "entityIndex": "ACTIVE",
     "project": "APTEST",
-    "externalMcp": "BLOCKED",
+    "externalMcp": "ENABLED (operator confirmed)",
     "dualConsent": "BLOCKED",
     "projectId": "10202",
     "permissionScheme": 10103,
@@ -88,7 +88,14 @@
       "APTEST-2"
     ],
     "effectivePermissions": "A all five required, B browse only (Jira bulk check)",
-    "workflowControl": "Untracked Done and Description transition succeeded. Protected checks BLOCKED."
+    "workflowControl": "Untracked Done and Description transition succeeded. Protected checks BLOCKED.",
+    "oauth": {
+      "originalCimdA": "invalid_request before callback",
+      "codexDcr": "Reached sign-in only",
+      "sdkDcr": "Both profiles passed pre-consent checks only",
+      "scope": "read:jira-work",
+      "codeExchange": "UNVERIFIED"
+    }
   },
   "registration": {
     "name": "AgentProofProbe",

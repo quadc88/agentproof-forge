@@ -14,7 +14,7 @@
     {
       "id": "HG1",
       "status": "BLOCKED",
-      "reason": "External MCP requires per-installation Admin activation and independent OAuth consent. Usage and console confirmation outstanding."
+      "reason": "A reported invalid_request with CIMD. DCR preflight verified. Independent browser consents, real exchanges, identities and remaining console checks outstanding."
     },
     {
       "id": "M1.4",
@@ -52,6 +52,11 @@
       "id": "APTEST-admin",
       "status": "RESOLVED",
       "reason": "Scoped REST gateway access verified. Exclusive permission and workflow schemes applied and checked. Numeric validator ID handling fixed in development 2.1.0."
+    },
+    {
+      "id": "external-mcp",
+      "status": "RESOLVED",
+      "reason": "Operator confirmed exposure enabled. No inference of successful login."
     }
   ]
 }

@@ -1,16 +1,27 @@
-# Human Gate 1 • remaining operator actions
+# Human Gate 1 • independent OAuth consent
 
-Development 2.1.0 is installed on [the assigned demo site](https://one-atlas-vrjv.atlassian.net). APTEST permissions, workflow, validator and Description screen are configured. Both issues are available. Do not recreate them. [Live evidence](../evidence/platform-probe/probe-results.md)
+External MCP is enabled per operator confirmation. Keep the current site, installation and permission scheme. [Diagnostic evidence](../evidence/platform-probe/oauth/README.md) covers the pre-consent path only.
 
-1. In [Atlassian Administration](https://admin.atlassian.com/) select Apps → Sites → **one-atlas-vrjv.atlassian.net** → Connected apps → **AgentProofProbe (development)** → External MCP. Enable only **Inspect Jira permissions** (probe-permissions) and **Race conditional writes** (probe-race). If this app or either tool is missing, stop and report the message. [Official instructions](https://developer.atlassian.com/platform/forge/manifest-reference/modules/rovo-mcp/).
-2. From the repository run the commands below separately. Use A's browser profile for a and B's independent profile for b. Each person selects the same demo site. The helper requests read:jira-work in separate local Codex homes. Return callback URLs only to the corresponding local terminal. Stop on unexpected scopes, sites or cost prompts.
+## Next browser step
+
+Use Node 22 in this repository on the same computer as the browser. Use a local terminal that is not recorded. The official SDK helper opens an ephemeral loopback listener for ten minutes. It prints a private, one-time authorization link. Never send the link, callback or credentials to anyone.
+
+1. Use A's browser profile. Open only the newly printed link and select **one-atlas-vrjv.atlassian.net** and AgentProofProbe. Review the permission request. Stop on unexpected access, site or payment prompts.
 
 ```bash
-bash scripts/probe-login.sh a
-bash scripts/probe-login.sh b
+npm ci --prefix scripts/oauth --ignore-scripts --no-audit --no-fund
+bash scripts/probe-login.sh a --sdk
 ```
 
-3. In Developer Console → AgentProofProbe → Usage and costs, confirm post-deployment usage, charges and last refresh if shown. Confirm owner access and distribution prerequisites without enabling Sharing. Return the results and whether both logins succeeded. Do not send tokens, callback URLs or account details.
+2. Only after A's terminal confirms exchange, have B independently consent using a separate browser profile with the same local terminal host.
+
+```bash
+bash scripts/probe-login.sh b --sdk
+```
+
+3. Report success separately for A and B. If rejected, stop and report the stage, error code and time only. No repeated consent attempts or broader scopes. Keep the two SDK sessions private and available locally. No offline_access is requested, so resume promptly.
+
+If the browser cannot reach the terminal host's loopback, the separate Codex CLI alternative is `bash scripts/probe-login.sh a` and then `bash scripts/probe-login.sh b`. This path forces DCR with --no-browser. Return callback URLs only to their originating local terminal. Do not mix SDK and Codex profiles. Post-deployment usage and billing refresh checks in Developer Console remain outstanding.
 
 ## Autonomous resume
 
