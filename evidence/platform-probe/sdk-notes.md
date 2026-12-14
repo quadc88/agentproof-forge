@@ -54,3 +54,7 @@ Read ../AgentProofProbe-registration/manifest.yml directly. The sibling project 
 ## Development deployment • 2026-12-14
 
 Canonical app.rovo was present throughout successful authenticated lint, packaging, platform manifest validation, deployment and Jira installation. Version 2.0.0 is eligible. The check in @forge/manifest 13.10.0 is still incompatible. This narrows the mismatch to the standalone validator among tested paths. The temporary manifest was never deployed. See [current evidence](probe-results.md). No new billing dashboard data was available through the CLI. No live calls to either tool were made.
+
+### APTEST runtime correction (2.1.0)
+
+Live APTEST Jira transition events carried numeric issue.id. Normalize safe positive integers to the same string used for entity keys. The development handler read Custom Entity storage and logged modifiedFields.description presence on a real transition. See [live logs](gate-live.txt). The 25-second general limit is not proof of Jira timeout behavior. No artificial timeout was induced.

@@ -1,0 +1,37 @@
+{
+  "scheme": "AgentProof Sandbox Permissions",
+  "schemeId": 10103,
+  "classicProjectsChecked": 21,
+  "associations": [
+    "10202"
+  ],
+  "Arole": "Administrators (10002)",
+  "Bgrant": 14755,
+  "systemRole": "atlassian-addons-project-access (10003)",
+  "systemRoleGrantsUnchanged": 57,
+  "broadGrantIdsRemoved": [
+    14608,
+    14609,
+    14610,
+    14611,
+    14612,
+    14613,
+    14614,
+    14615,
+    14616,
+    14617,
+    14618,
+    14619,
+    14620,
+    14621,
+    14622,
+    14623,
+    14624,
+    14625,
+    14626,
+    14627,
+    14628,
+    14629,
+    14665
+  ]
+}

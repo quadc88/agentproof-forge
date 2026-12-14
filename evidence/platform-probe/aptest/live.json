@@ -1,0 +1,1 @@
+{"values":[{"projectIds":["10202"],"workflowScheme":{"id":10203,"name":"AgentProof APTEST Scheme","description":"APTEST only","defaultWorkflow":"AgentProof APTEST Gate","issueTypeMappings":{},"self":"https://api.atlassian.com/ex/jira/97a2e2bd-bab7-41bc-b194-9a856e948667/rest/api/3/workflowscheme/10203"}}]}

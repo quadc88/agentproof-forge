@@ -1,0 +1,6 @@
+2026-12-14T14:48:29+08:00
+GET orig 200
+["APTEST-1","Backlog",null]
+POST go 400
+{"errorMessages":["AgentProof could not verify authoritative acceptance state (fail-closed)."],"errors":{}}GET reached 200
+["APTEST-1","Backlog",null]

@@ -1,0 +1,20 @@
+INFO    2026-12-14T06:48:31.166Z 73f325c3-6f6f-4506-9b42-c3d72e83e9a2 {
+  reason: 'unavailable',
+  elapsedMs: 0,
+  hasFields: true,
+  descriptionEdited: false
+}
+INFO    2026-12-14T06:50:12.703Z f5c3d6b7-7675-4601-87b4-c7674b4a4095 {
+  reason: 'untracked',
+  issueIdType: 'number',
+  elapsedMs: 319,
+  hasFields: true,
+  descriptionEdited: false
+}
+INFO    2026-12-14T06:50:44.369Z 1030f39e-22cc-4120-9226-c06f4e86e7fd {
+  reason: 'untracked',
+  issueIdType: 'number',
+  elapsedMs: 145,
+  hasFields: true,
+  descriptionEdited: true
+}

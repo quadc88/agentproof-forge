@@ -30,7 +30,7 @@
       "scope": "Only app.rovo.tag changes from agentproof to apforge. No metadata or acceptance waiver."
     }
   ],
-  "lastUpdated": "2026-12-14T12:01:55+08:00",
+  "lastUpdated": "2026-12-14T14:52:10+08:00",
   "milestones": {
     "M1.1": "BLOCKED",
     "M1.2": "BLOCKED",
@@ -40,7 +40,7 @@
   "localChecks": {
     "typecheck": "PASS",
     "build": "PASS",
-    "vitest": "10 passed on Node 22 and Node 24 (probe only)",
+    "vitest": "11 passed on Node 22 for 2.1.0",
     "forgeLint": "PASS",
     "manifestAudit": "BLOCKED",
     "T19": "BLOCKED",
@@ -65,20 +65,30 @@
     "siteExpires": "2027-03-14",
     "assignment": "Authenticated developer confirmed by Forge CLI",
     "jiraCloud": "HTTP 200, matching base URL",
-    "jiraAdmin": "UNVERIFIED: Jira REST 401 scope mismatch",
+    "jiraAdmin": "Verified global and APTEST administration for A",
     "temporaryManifest": {
       "file": "probe/manifest.dev.yml",
       "expires": "2027-01-05",
       "status": "UNUSED"
     },
     "file": "manifest.yml",
-    "version": "2.0.0",
+    "version": "2.1.0",
     "product": "Jira",
     "runsOnAtlassian": "ELIGIBLE",
     "entityIndex": "ACTIVE",
-    "project": "BLOCKED",
+    "project": "APTEST",
     "externalMcp": "BLOCKED",
-    "dualConsent": "BLOCKED"
+    "dualConsent": "BLOCKED",
+    "projectId": "10202",
+    "permissionScheme": 10103,
+    "workflowScheme": 10203,
+    "doneScreen": 10434,
+    "issues": [
+      "APTEST-1",
+      "APTEST-2"
+    ],
+    "effectivePermissions": "A all five required, B browse only (Jira bulk check)",
+    "workflowControl": "Untracked Done and Description transition succeeded. Protected checks BLOCKED."
   },
   "registration": {
     "name": "AgentProofProbe",

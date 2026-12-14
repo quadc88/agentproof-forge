@@ -155,3 +155,14 @@ test('the probe keeps the frozen runtime and interpolates the registered identit
   expect(manifest.app.id).toBe('${FORGE_APP_ID}')
   expect(manifest.environment.variables).toContain('FORGE_APP_ID')
 })
+
+test('validator normalizes numeric Jira IDs and rejects unsafe numbers', async () => {
+  const get = vi.fn().mockResolvedValue(undefined)
+  mocks.entity.mockReturnValue({ get })
+  expect((await handlers.gate({ issue: { id: 66400 } })).result).toBe(true)
+  expect(get).toHaveBeenCalledWith('66400')
+  for (const id of [-1, 1.25, Number.MAX_SAFE_INTEGER + 1]) {
+    expect((await handlers.gate({ issue: { id } })).result).toBe(false)
+  }
+  expect(get).toHaveBeenCalledTimes(1)
+})

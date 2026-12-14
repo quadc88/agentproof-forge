@@ -9,17 +9,17 @@
     {
       "id": "M1.2",
       "status": "BLOCKED",
-      "reason": "Canonical 2.0.0 deployed and installed. Standalone SDK discrepancy remains open. Stage 1 two-action coverage cannot satisfy full T-19."
+      "reason": "Standalone SDK still rejects app.rovo despite canonical deployment. Eight-action T-19 remains blocked."
     },
     {
       "id": "HG1",
       "status": "BLOCKED",
-      "reason": "Authenticated Forge access does not provide Jira REST admin scopes (401). No connected Jira browser. Project, issues, permissions, workflow, two-tool exposure, Account B and independent OAuth require operator interaction."
+      "reason": "External MCP requires per-installation Admin activation and independent OAuth consent. Usage and console confirmation outstanding."
     },
     {
       "id": "M1.4",
       "status": "BLOCKED",
-      "reason": "P-01 and P-06a have partial evidence. P-02 through P-05 need authenticated live execution. All unverified P0 tests including full T-19 and T-20 Level 1 remain BLOCKED. Stage 2 locked."
+      "reason": "Jira permission checks and untracked workflow controls verified. Live MCP, conditional race, protected tamper and drift, usage and distribution evidence still required. P-01 through P-06a and unverified mandatory P0 acceptance remain BLOCKED."
     }
   ],
   "resolvedBlockers": [
@@ -47,6 +47,11 @@
       "id": "HG1-install",
       "status": "RESOLVED",
       "reason": "Canonical 2.0.0 eligible, installed only in development on authorized Jira demo site. Index active."
+    },
+    {
+      "id": "APTEST-admin",
+      "status": "RESOLVED",
+      "reason": "Scoped REST gateway access verified. Exclusive permission and workflow schemes applied and checked. Numeric validator ID handling fixed in development 2.1.0."
     }
   ]
 }

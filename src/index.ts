@@ -147,22 +147,28 @@ export async function race(input: Input, context: Caller) {
   }
 }
 
-type Event = { issue: { id: string }; modifiedFields?: Record<string, unknown> }
+type Event = { issue: { id: string | number }; modifiedFields?: Record<string, unknown> }
 export async function gate(event: Event) {
   const start = Date.now()
-  let reason = 'unavailable'
+  let reason = 'environment'
   try {
-    const id = event.issue.id
-    if (getAppContext().environmentType !== 'DEVELOPMENT' || !numeric(id))
-      throw Error()
+    if (getAppContext().environmentType !== 'DEVELOPMENT') throw Error()
+    reason = 'issue-id'
+    const raw = event.issue.id
+    const id = typeof raw === 'number' && Number.isSafeInteger(raw) && raw > 0
+      ? String(raw) : raw
+    if (!numeric(id)) throw Error()
+    reason = 'entity-read'
     const state = await read(id)
     if (state === undefined) {
       reason = 'untracked'
       return { result: true }
     }
+    reason = 'transition-fields'
     const edits = event.modifiedFields
     if (!edits || typeof edits !== 'object' || Array.isArray(edits))
       throw Error()
+    reason = 'jira-read'
     const live = await resolveIssue(id, true)
     if (id !== live.issueId) throw Error()
     if (!matches(state, live.projectId, live.description, edits)) {
@@ -184,6 +190,7 @@ export async function gate(event: Event) {
   } finally {
     console.info({
       reason,
+      issueIdType: typeof event?.issue?.id,
       elapsedMs: Date.now() - start,
       hasFields: !!event?.modifiedFields,
       descriptionEdited: Object.hasOwn(
