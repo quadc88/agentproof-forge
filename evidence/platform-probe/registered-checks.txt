@@ -1,0 +1,42 @@
+2026-12-14T11:28:09+08:00
+ari:cloud:ecosystem::app/61cdba7c-53d4-4e32-b9e0-f3a98f3adf4b
+v22.24.0
+nodejs24.x
+export type Name = 'nodejs20.x' | 'nodejs22.x' | 'nodejs24.x' | 'nodejs26.x';
+
+> agentproof-forge@0.0.1 typecheck
+> tsc --noEmit
+
+exit=0
+
+> agentproof-forge@0.0.1 build
+> tsc
+
+exit=0
+
+> agentproof-forge@0.0.1 test
+> vitest run --dir test
+
+
+ RUN  v5.1.2 /home/agentproof/projects/agentproof-forge
+
+
+ Test Files  1 passed (1)
+      Tests  10 passed (10)
+   Start at  11:28:12
+   Duration  275ms (transform 42%, import 41%, tests 15%, worker 2%)
+
+exit=0
+
+> agentproof-forge@0.0.1 audit:manifest
+> node --require ./scripts/offline.cjs scripts/audit.cjs
+
+manifest.yml SDK validation success: false
+app should NOT have additional property 'rovo'
+exit=1
+
+> agentproof-forge@0.0.1 audit:probe
+> node --require ./scripts/offline.cjs scripts/audit.cjs --probe
+
+/tmp/agentproof-dev-7p5mpL/manifest.yml SDK validation success: true
+exit=0

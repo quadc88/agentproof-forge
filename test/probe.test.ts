@@ -145,5 +145,13 @@ test('no Forge LLM imports or dependencies', () => {
 test('development manifest differs only by the temporary metadata omission', () => {
   const expected = structuredClone(manifest)
   delete expected.app.rovo
-  expect(parse(readFileSync('probe/manifest.dev.yml', 'utf8'))).toEqual(expected)
+  expect(parse(readFileSync('probe/manifest.dev.yml', 'utf8'))).toEqual(
+    expected,
+  )
+})
+
+test('the probe keeps the frozen runtime and interpolates the registered identity', () => {
+  expect(manifest.app.runtime.name).toBe('nodejs22.x')
+  expect(manifest.app.id).toBe('${FORGE_APP_ID}')
+  expect(manifest.environment.variables).toContain('FORGE_APP_ID')
 })

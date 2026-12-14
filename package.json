@@ -9,7 +9,7 @@
     "lint:offline": "sh scripts/lint.sh",
     "audit:manifest": "node --require ./scripts/offline.cjs scripts/audit.cjs",
     "lint:authenticated": "ATL_FORGE_ATTRIBUTION_SKILL_NAME=forge-app-builder forge lint -e development",
-    "audit:probe": "node --require ./scripts/offline.cjs scripts/audit.cjs probe/manifest.dev.yml"
+    "audit:probe": "node --require ./scripts/offline.cjs scripts/audit.cjs --probe"
   },
   "dependencies": {
     "@forge/api": "^8.6.0",

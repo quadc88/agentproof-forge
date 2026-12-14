@@ -4,17 +4,17 @@
     {
       "id": "M1.1",
       "status": "BLOCKED",
-      "reason": "Canonical app.rovo excluded by checked latest, next and experimental schemas. Requires compatible tooling and verification. Temporary development omission cannot satisfy P-06a."
+      "reason": "Registered canonical CLI lint passes. Standalone @forge/manifest 13.10.0 still rejects app.rovo. Actual app usage and cost headroom unverified."
     },
     {
       "id": "M1.2",
       "status": "BLOCKED",
-      "reason": "Real app ID and authenticated online Forge lint needed. Development-only SDK audit reports missing registration. Canonical audit also rejects app.rovo. Full T-19 remains BLOCKED."
+      "reason": "Canonical SDK incompatibility remains open despite clean authenticated CLI lint. Temporary SDK pass with CLI metadata warning cannot satisfy product compliance. Full T-19 remains BLOCKED."
     },
     {
       "id": "HG1",
       "status": "BLOCKED",
-      "reason": "Operator registration, usage check, development site, validator setup, External MCP and dual consent required."
+      "reason": "Operator console usage check and authorization for demo provisioning, development deployment and installation pending. Test project, account B, workflow, External MCP and dual consent still needed."
     },
     {
       "id": "M1.4",
@@ -27,6 +27,16 @@
       "id": "TAG-01",
       "status": "RESOLVED",
       "reason": "Operator approved only apforge. Applied and tested."
+    },
+    {
+      "id": "HG1-registration",
+      "status": "RESOLVED",
+      "reason": "Existing AgentProofProbe ARI verified directly, CLI authenticated and analytics disabled."
+    },
+    {
+      "id": "HG1-lint",
+      "status": "RESOLVED",
+      "reason": "Authenticated canonical development lint clean. Temporary probe lint returned only the metadata warning."
     }
   ]
 }

@@ -1,0 +1,16 @@
+{
+  "requiresLicense": false,
+  "egresses": [],
+  "analytics": [],
+  "scopes": [],
+  "policies": [],
+  "connectKeys": [],
+  "appVersion": 1,
+  "deploymentDateTime": "2026-12-14T03:23:45.693Z",
+  "environmentType": "DEVELOPMENT",
+  "functions": [],
+  "modules": [],
+  "remotes": [],
+  "services": [],
+  "environment": "development"
+}

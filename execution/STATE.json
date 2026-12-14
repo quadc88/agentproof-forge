@@ -3,7 +3,7 @@
   "specStatus": "FROZEN",
   "project": "agentproof-forge",
   "currentStage": "STAGE_1_PLATFORM_PROBE",
-  "activeMilestone": "M1.2",
+  "activeMilestone": "M1.3",
   "status": "BLOCKED",
   "completedMilestones": [],
   "platformProbe": {
@@ -30,28 +30,47 @@
       "scope": "Only app.rovo.tag changes from agentproof to apforge. No metadata or acceptance waiver."
     }
   ],
-  "lastUpdated": "2026-12-14T11:10:48+08:00",
+  "lastUpdated": "2026-12-14T11:29:31+08:00",
   "milestones": {
     "M1.1": "BLOCKED",
     "M1.2": "BLOCKED",
-    "M1.4": "BLOCKED"
+    "M1.4": "BLOCKED",
+    "M1.3": "BLOCKED"
   },
   "localChecks": {
     "typecheck": "PASS",
     "build": "PASS",
-    "vitest": "9 passed (probe only)",
-    "forgeLint": "BLOCKED",
+    "vitest": "10 passed on Node 22 and Node 24 (probe only)",
+    "forgeLint": "PASS",
     "manifestAudit": "BLOCKED",
     "T19": "BLOCKED",
     "isolatedProbeBuild": "PASS",
-    "developmentManifestAudit": "BLOCKED",
+    "developmentManifestAudit": "PASS",
     "canonicalRovoCompatibility": "BLOCKED",
-    "authenticatedForgeLint": "BLOCKED"
+    "authenticatedForgeLint": "PASS",
+    "temporaryForgeLint": "PASS_WITH_WARNING: missing app.rovo",
+    "canonicalSdkAudit": "BLOCKED"
   },
   "developmentProbe": {
     "file": "probe/manifest.dev.yml",
     "expires": "2027-01-05",
     "deployment": "NOT_AUTHORIZED",
-    "purpose": "Stage 1 only. Cannot satisfy canonical P-06a or T-19."
+    "purpose": "Stage 1 only. Cannot satisfy canonical P-06a or T-19.",
+    "preferredManifest": "manifest.yml",
+    "existingVersion": "1.1.0",
+    "existingVersionEligibility": "Eligible but empty. No probe credit.",
+    "usageAndCosts": "BLOCKED",
+    "siteProvisioning": "NOT_AUTHORIZED",
+    "installation": "NOT_AUTHORIZED"
+  },
+  "registration": {
+    "name": "AgentProofProbe",
+    "appId": "ari:cloud:ecosystem::app/61cdba7c-53d4-4e32-b9e0-f3a98f3adf4b",
+    "developerSpace": "AgentProof",
+    "developerSpaceId": "a868cc8a-8815-42f2-be7b-56effd1ae060",
+    "authenticated": true,
+    "usageAnalytics": false,
+    "templateRuntime": "nodejs24.x",
+    "probeRuntime": "nodejs22.x"
   }
 }
