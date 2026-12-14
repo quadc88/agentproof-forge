@@ -30,7 +30,7 @@
       "scope": "Only app.rovo.tag changes from agentproof to apforge. No metadata or acceptance waiver."
     }
   ],
-  "lastUpdated": "2026-12-14T11:29:31+08:00",
+  "lastUpdated": "2026-12-14T11:47:38+08:00",
   "milestones": {
     "M1.1": "BLOCKED",
     "M1.2": "BLOCKED",
@@ -59,9 +59,14 @@
     "preferredManifest": "manifest.yml",
     "existingVersion": "1.1.0",
     "existingVersionEligibility": "Eligible but empty. No probe credit.",
-    "usageAndCosts": "BLOCKED",
-    "siteProvisioning": "NOT_AUTHORIZED",
-    "installation": "NOT_AUTHORIZED"
+    "usageAndCosts": "Operator observed zero usage and charges at approximately 11:40 MYT on 2026-12-14. Billing settings and refresh time unverified.",
+    "siteProvisioning": "ACTIVE",
+    "installation": "NOT_AUTHORIZED",
+    "site": "one-atlas-vrjv.atlassian.net",
+    "siteExpires": "2027-03-14",
+    "assignment": "Authenticated developer confirmed by Forge CLI",
+    "jiraCloud": "HTTP 200, matching base URL",
+    "jiraAdmin": "UNVERIFIED"
   },
   "registration": {
     "name": "AgentProofProbe",

@@ -1,0 +1,12 @@
+{
+  "observedAt": "2026-12-14T03:47:03.030Z",
+  "request": "GET /rest/api/3/serverInfo",
+  "authentication": "anonymous",
+  "http": 200,
+  "fields": {
+    "baseUrl": "https://one-atlas-vrjv.atlassian.net",
+    "deploymentType": "Cloud",
+    "version": "1001.0.0-SNAPSHOT",
+    "buildNumber": 100299
+  }
+}

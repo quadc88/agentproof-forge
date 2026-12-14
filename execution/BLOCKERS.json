@@ -4,7 +4,7 @@
     {
       "id": "M1.1",
       "status": "BLOCKED",
-      "reason": "Registered canonical CLI lint passes. Standalone @forge/manifest 13.10.0 still rejects app.rovo. Actual app usage and cost headroom unverified."
+      "reason": "Canonical CLI lint clean, standalone SDK rejects app.rovo. Operator observed zero consumption. Billing settings and metric refresh remain unverified."
     },
     {
       "id": "M1.2",
@@ -14,7 +14,7 @@
     {
       "id": "HG1",
       "status": "BLOCKED",
-      "reason": "Operator console usage check and authorization for demo provisioning, development deployment and installation pending. Test project, account B, workflow, External MCP and dual consent still needed."
+      "reason": "Active demo site assigned. Separate authorization needed for AgentProofProbe development deploy and Jira install on one-atlas-vrjv.atlassian.net. Admin rights, test project, account B, workflow, External MCP and dual consent still pending."
     },
     {
       "id": "M1.4",
@@ -37,6 +37,11 @@
       "id": "HG1-lint",
       "status": "RESOLVED",
       "reason": "Authenticated canonical development lint clean. Temporary probe lint returned only the metadata warning."
+    },
+    {
+      "id": "HG1-site",
+      "status": "RESOLVED",
+      "reason": "Operator reported zero usage and authorized one demo site. Forge confirmed active assignment and Jira Cloud responded at the matching URL."
     }
   ]
 }

@@ -1,0 +1,13 @@
+{
+  "source": "Operator inspection of AgentProofProbe Developer Console",
+  "observedAtApproximate": "2026-12-14T11:40:00+08:00",
+  "extraUsageChargesUSD": 0,
+  "forecastChargesUSD": 0,
+  "functionsGBSeconds": { "used": 0, "allowance": 200000 },
+  "kvsReadsGB": { "used": 0, "allowance": 0.1 },
+  "kvsWritesGB": { "used": 0, "allowance": 0.1 },
+  "logWritesGB": { "used": 0, "allowance": 1 },
+  "otherDisplayedUsageAndCharges": "zero",
+  "accountBillingSettings": "UNVERIFIED",
+  "metricRefreshTime": "UNVERIFIED"
+}

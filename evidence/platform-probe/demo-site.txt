@@ -1,0 +1,15 @@
+Provisioning your demo site...
+
+ℹ You can press Ctrl+C to stop watching — provisioning will continue in the background.
+ℹ Status: RUNNING
+
+✔ Still provisioning — continuing in the background.
+
+Provisioning timed out. You can close this window — the job will continue in the background.
+✔ You already have a demo site. Here are its details:
+
+┌────────────────┬──────────────────────────────────────┬────────┬────────────┐
+│ Site name      │ Site URL                             │ Status │ Expires    │
+├────────────────┼──────────────────────────────────────┼────────┼────────────┤
+│ one-atlas-vrjv │ https://one-atlas-vrjv.atlassian.net │ active │ 2027-03-14 │
+└────────────────┴──────────────────────────────────────┴────────┴────────────┘
