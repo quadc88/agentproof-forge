@@ -1,64 +1,37 @@
-# AgentProof V1.2.1 • Human Gate 1
+# Human Gate 1 • remaining browser actions
 
-**BLOCKED pending separate deployment and installation authorization.** [Demo site](https://one-atlas-vrjv.atlassian.net) is assigned to the authenticated developer, active and expires 2027-03-14. Jira Cloud responded at this URL. Do not register or provision again. [Evidence](../evidence/platform-probe/probe-results.md)
+[AgentProofProbe development 2.0.0](../evidence/platform-probe/probe-results.md) is installed on [one-atlas-vrjv.atlassian.net](https://one-atlas-vrjv.atlassian.net). Do not provision, register, deploy or install again. The installer warning reflects the Enterprise offering on this Forge-assigned demo site. Confirm the hostname before each change. Stop on any different target, paid seat, billing request or unexpected permission.
 
-## 1. Confirm scope
+The Forge login returned HTTP 401 for direct Jira REST requests. There is no connected Jira admin browser here. Use Account A in the browser. Keep secrets, OAuth links and callbacks local.
 
-Request approval to deploy the canonical AgentProofProbe to development and install it on Jira only at one-atlas-vrjv.atlassian.net. Use AgentProof Developer Space a868cc8a-8815-42f2-be7b-56effd1ae060 and app 61cdba7c-53d4-4e32-b9e0-f3a98f3adf4b. This creates development Custom Entity schema ap-issue-state and installs two MCP actions and one workflow validator. Expect only read:jira-work and storage:app. External exposure and workflow attachment are separate site changes.
+## 1. Prepare the isolated project
 
-Account A should confirm Jira admin access. The operator observed zero usage, USD 0 extra and forecast charges at approximately 11:40 MYT on 2026-12-14. Verify current headroom and any billing restrictions before proceeding. Refresh time and account billing settings are unverified. Stop on any payment, subscription, billing commitment, unexpected scope, validation error or target mismatch.
+1. In Developer Console → AgentProof → AgentProofProbe check Usage and costs, refresh time, free headroom and owner access. Confirm distribution prerequisites without activating Sharing. In Jira confirm A has Jira admin rights on the demo site.
+2. Create a **company-managed** Kanban software project (space) named AgentProof Sandbox, key APTEST. Do not use shared settings. If that key exists choose a fresh key. Create two Task issues with nonempty descriptions such as “REQ-1 Preserve the sample text.” Leave both outside Done.
+3. Register Account B as a distinct Atlassian identity if needed. Invite B to this demo site with Jira access only if free. Give no admin rights. Accept in a separate browser profile.
+4. Copy the permission scheme and associate the copy only with APTEST. Grant A browse, edit, create, transition and administer projects. Give B Browse Projects only. Remove inherited broad grants from this copy, including grants via product access, groups, roles, reporter and assignee. Use Permission Helper on both test issues to check A and B. Do not edit other projects or global groups.
+5. Use an isolated workflow and workflow scheme for APTEST Tasks. Copy them first if shared. On every transition into Done add the **AgentProof development gate** validator (Validate details in the new editor). Add Description to a dedicated transition screen where supported. Publish the workflow for APTEST only. Record whether the screen passes edits.
 
-## 2. Development only after explicit authorization
+## 2. Enable just the two tools
 
-Run from the repository root in Bash. Use canonical nodejs22.x and apforge. CLI lint passed. The standalone SDK still rejects app.rovo. Preserve the metadata and stop if official validation fails. Never skip checks or automatically switch manifests.
+[Atlassian Administration](https://admin.atlassian.com/) → Apps → Sites → one-atlas-vrjv.atlassian.net → Connected apps → AgentProofProbe (development) → External MCP. Enable only **Inspect Jira permissions** (probe-permissions) and **Race conditional writes** (probe-race). Do not enable unrelated tools. Review app and site identity if either tool is absent.
 
-```bash
-set -euo pipefail
-ROOT="$PWD"
-export ATL_FORGE_ATTRIBUTION_SKILL_NAME=forge-app-builder
-FORGE_APP_ID="$(node scripts/registered-id.cjs)"
-export FORGE_APP_ID
-readonly SITE=one-atlas-vrjv.atlassian.net
-node -e 'if (Date.now() >= Date.parse("2027-03-14T00:00:00Z")) process.exit(1)'
-npm run typecheck
-npm run build
-npm test
-forge lint -e development
-forge deploy -e development
-forge version list -e development --json | tee evidence/platform-probe/probe-versions.json
-forge eligibility -e development | tee evidence/platform-probe/probe-eligibility.txt
-```
+## 3. Consent independently
 
-Before installation confirm the new version matches the deployment output, contains the expected functions and modules and is eligible for Runs on Atlassian. Empty version 1.1.0 does not count. With installation authorization, run in the same shell and review the consent screen.
+From this repository run one command at a time. Open the first authorization URL in A's browser profile and the second in B's. Select the demo site each time. Return each callback only to its own local terminal if prompted. The helper uses separate local Codex homes and requests read:jira-work. Stop if prompted for unexpected access. No broad OAuth defaults or new Forge app registration are needed.
 
 ```bash
-forge install -e development -p Jira -s "${SITE:?missing approved demo hostname}"
+bash scripts/probe-login.sh a
+bash scripts/probe-login.sh b
 ```
 
-Verify the installed app in Connected apps and check usage again. Only with site configuration authorization create a disposable company-managed Jira project and an issue with a nonempty description. Give Account A browse, edit, create, transition and project administration. Give Account B Jira access and browse only. Check inherited permissions.
-
-## 3. Workflow and dual consent
-
-On the approved test workflow attach **AgentProof development gate** to Done, include Description on the transition screen where supported and activate for the test project only. In Atlassian Administration → Apps → Sites → demo site → Connected apps → AgentProofProbe, enable External MCP only for probe-permissions and probe-race.
-
-Use separate browser profiles. Approve the demo site as A for the first add and B for the second. If add does not launch consent, run the corresponding login command.
-
-```bash
-url="https://mcp.atlassian.com/forge/${FORGE_APP_ID##*/}"
-codex mcp add agentproof-a --url "$url"
-# If needed: codex mcp login agentproof-a
-codex mcp add agentproof-b --url "$url"
-# If needed: codex mcp login agentproof-b
-cd "$ROOT"
-```
-
-Return the demo hostname, issue key, ARI, profile names and sandbox probe authorization. Review logs for secrets before sharing. No production, Sharing or Marketplace actions.
+Return the two issue keys, project key, transition screen availability, console findings and whether both logins succeeded. Never send tokens or callback URLs. Keep both local profiles available. A failed consent or missing tool leaves P-02 blocked.
 
 ## Resume M1.4
 
 Save timestamped, credential-free raw outputs under evidence/platform-probe/ and index them in probe-results.md. Keep failures and uncertain results BLOCKED.
 
-- P-01 and P-06a capture eligibility, usage before/after, scope and console distribution prerequisites without enabling Sharing.
+- P-01 and P-06a retain v2 eligibility and capture post-install usage and console distribution prerequisites without enabling Sharing.
 - P-02 and P-05 call probe-permissions with the same issueKeyOrId in both profiles. Require distinct account IDs and the expected five permission flags. Verify B cannot run probe-race.
 - P-03 as A invoke probe-race with issueKeyOrId and mode BLOCK. Require exactly one commit and one confirmed conditional conflict, matching winner, version increment of one, array/object preservation and omitted optional field. Investigate unknown error codes.
 - P-04 require Done denial before and after independently setting agentproof_projection to {"readyForDone":true} and deleting it. Use Jira REST PUT then DELETE on /rest/api/3/issue/{id}/properties/agentproof_projection as A. Run BASELINE on the same issue, edit description and require denial. Rebaseline, change description on transition and require denial. Finally confirm unchanged baseline allows Done. Capture development logs, timing and field presence. This fixture tests platform behavior only and grants no E2 verdict. Never reuse this probe installation as the product.

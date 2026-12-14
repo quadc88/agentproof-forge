@@ -1,15 +1,21 @@
 # Stage 1 evidence index • 2026-12-14
 
-All live probes remain BLOCKED. The following partial results supersede the unregistered diagnostics.
+## Canonical deployment • 2026-12-14
 
-| Gate | Observed | Remaining evidence |
+All live gates remain BLOCKED pending full evidence. This entry supersedes the earlier pre-deployment snapshots.
+
+| Gate | Observed | Remaining |
 | --- | --- | --- |
-| P-01 | [CLI lint and eligibility](auth-check.txt), [empty existing version](development-version.json), [registered SDK checks](registered-checks.txt), [Node 24](node24.txt) | Actual usage and cost headroom, development probe deployment, eligibility for that version, live storage behavior |
-| P-02 | No site or OAuth tests | External exposure and two distinct authenticated callers |
-| P-03 | Local code compiled | Real conditional race and entity round trip |
-| P-04 | Local drift and failure checks only | Attached validator, positive control, tamper and drift tests with timing |
-| P-05 | Local authorization tests only | Five Jira flags for each account and restricted write rejection |
-| P-06a | Canonical CLI lint clean, SDK rejects metadata | Deployed canonical compatibility and console prerequisites, without Sharing |
+| P-01 | [Clean lint](predeploy-lint.txt), [deployment](deploy.txt), [eligible 2.0.0](probe-eligibility.txt), [operator usage](operator-usage.json), [Jira install](installations.json) | Post-install usage, storage mapping and standalone SDK discrepancy |
+| P-02 | [401 challenge](mcp-challenge.txt), [public metadata](oauth-resource.json) | Admin enablement, two independent OAuth sessions and distinct context IDs |
+| P-03 | [Active key index](entity-indexes.json) | Live conditional race and round trip |
+| P-04 | [Validator and handler deployed](development-v2.json) | Live attachment, positive control, tamper and drift checks with timings |
+| P-05 | [Operator Jira REST scope failure](jira-access.txt) | Real asUser checks for both accounts |
+| P-06a | [Deployed modules and zero egress](development-v2.json) | Developer Console distribution prerequisites and metadata check without Sharing |
+
+The [installer warning](install.txt) says production site. The [CLI 16.1.0 check](install-warning.txt) tests whether the offering label includes free, developer or sandbox. [Forge demo sites](https://developer.atlassian.com/platform/forge/provision-a-demo-development-site/) use Enterprise editions. The [assignment](demo-site.txt) and installation record match the exact authorized demo hostname. No production environment deployment was requested. The CLI confirmed the two preverified scopes only. No paid plan was selected.
+
+Run `node scripts/check-deployment.cjs` to compare snapshots with the canonical manifest. The v2 CLI output omits top-level app.rovo. It confirms the deployed tools and validator, while the standalone SDK issue remains open. Advertised OAuth scopes are capabilities, not grants. Neither the unauthenticated challenge nor the admin REST 401 is an MCP user permission test.
 
 ## Human Gate 1 site checkpoint • 2026-12-14 11:47 MYT
 

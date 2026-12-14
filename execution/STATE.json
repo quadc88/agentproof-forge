@@ -30,7 +30,7 @@
       "scope": "Only app.rovo.tag changes from agentproof to apforge. No metadata or acceptance waiver."
     }
   ],
-  "lastUpdated": "2026-12-14T11:47:38+08:00",
+  "lastUpdated": "2026-12-14T12:01:55+08:00",
   "milestones": {
     "M1.1": "BLOCKED",
     "M1.2": "BLOCKED",
@@ -49,24 +49,36 @@
     "canonicalRovoCompatibility": "BLOCKED",
     "authenticatedForgeLint": "PASS",
     "temporaryForgeLint": "PASS_WITH_WARNING: missing app.rovo",
-    "canonicalSdkAudit": "BLOCKED"
+    "canonicalSdkAudit": "BLOCKED",
+    "deployedCanonicalModules": "PASS",
+    "canonicalPlatformDeployment": "PASS",
+    "standaloneSdkCompatibility": "BLOCKED"
   },
   "developmentProbe": {
-    "file": "probe/manifest.dev.yml",
-    "expires": "2027-01-05",
-    "deployment": "NOT_AUTHORIZED",
-    "purpose": "Stage 1 only. Cannot satisfy canonical P-06a or T-19.",
+    "deployment": "DEPLOYED",
+    "purpose": "Canonical Stage 1 development probes only",
     "preferredManifest": "manifest.yml",
-    "existingVersion": "1.1.0",
-    "existingVersionEligibility": "Eligible but empty. No probe credit.",
     "usageAndCosts": "Operator observed zero usage and charges at approximately 11:40 MYT on 2026-12-14. Billing settings and refresh time unverified.",
     "siteProvisioning": "ACTIVE",
-    "installation": "NOT_AUTHORIZED",
+    "installation": "UP_TO_DATE",
     "site": "one-atlas-vrjv.atlassian.net",
     "siteExpires": "2027-03-14",
     "assignment": "Authenticated developer confirmed by Forge CLI",
     "jiraCloud": "HTTP 200, matching base URL",
-    "jiraAdmin": "UNVERIFIED"
+    "jiraAdmin": "UNVERIFIED: Jira REST 401 scope mismatch",
+    "temporaryManifest": {
+      "file": "probe/manifest.dev.yml",
+      "expires": "2027-01-05",
+      "status": "UNUSED"
+    },
+    "file": "manifest.yml",
+    "version": "2.0.0",
+    "product": "Jira",
+    "runsOnAtlassian": "ELIGIBLE",
+    "entityIndex": "ACTIVE",
+    "project": "BLOCKED",
+    "externalMcp": "BLOCKED",
+    "dualConsent": "BLOCKED"
   },
   "registration": {
     "name": "AgentProofProbe",

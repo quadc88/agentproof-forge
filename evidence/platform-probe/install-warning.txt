@@ -1,0 +1,7 @@
+    async checkProductEntitlementOffering(site, product) {
+        const entitlementOffering = await this.installationService.getEntitlementOfferingProduct(site, product);
+        const entitlementOfferingName = this.getEntitlementOfferingName(entitlementOffering)?.toLowerCase();
+        if (!entitlementOfferingName)
+            return false;
+        const nonProductionLicenseTypes = ['free', 'developer', 'sandbox'];
+        return !nonProductionLicenseTypes.some((nonProductionLicenseType) => entitlementOfferingName.includes(nonProductionLicenseType));

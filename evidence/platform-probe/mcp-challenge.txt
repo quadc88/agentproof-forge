@@ -1,0 +1,4 @@
+HTTP/2 401
+content-type: application/json; charset=utf-8
+www-authenticate: Bearer resource_metadata="https://mcp.atlassian.com/.well-known/oauth-protected-resource/forge/61cdba7c-53d4-4e32-b9e0-f3a98f3adf4b"
+{"error":"invalid_token"}

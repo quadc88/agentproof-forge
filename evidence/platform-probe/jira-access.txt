@@ -1,0 +1,9 @@
+Account A, Jira REST read-only checks, 2026-12-14
+one-atlas-vrjv.atlassian.net/rest/api/3/myself
+GET myself 401
+one-atlas-vrjv.atlassian.net/_edge/tenant_info
+{"cloudId":"97a2e2bd-bab7-41bc-b194-9a856e948667"}
+api.atlassian.com/ex/jira/97a2e2bd-bab7-41bc-b194-9a856e948667/rest/api/3/
+GET myself 401 Unauthorized; scope does not match
+GET mypermissions 401 Unauthorized; scope does not match
+GET project/search 401 Unauthorized; scope does not match
