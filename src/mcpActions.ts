@@ -50,7 +50,7 @@ function integer(value: unknown) {
   requireThat(typeof value === 'number' && Number.isSafeInteger(value))
   return value
 }
-function array<T>(raw: unknown): T[] {
+function parseJson(raw: unknown): unknown {
   const json = str(raw)
   let parsed
   try {
@@ -58,7 +58,24 @@ function array<T>(raw: unknown): T[] {
   } catch {
     throw new ProtocolError(400, 'INVALID_INPUT')
   }
+  // JSON.parse silently retains only the final duplicate. Scan validated tokens
+  // before using the object, decoding escaped property names for comparison.
+  const objects: Set<string>[] = []
+  for (const [token, key] of json.matchAll(/("(?:[^"\\]|\\.)*")\s*:?|[{}]/g)) {
+    if (token === '{') objects.push(new Set())
+    else if (token === '}') objects.pop()
+    else if (token.endsWith(':')) {
+      const name = JSON.parse(key)
+      const names = objects.at(-1)
+      requireThat(names && !names.has(name))
+      names.add(name)
+    }
+  }
   payload(parsed)
+  return parsed
+}
+function array<T>(raw: unknown): T[] {
+  const parsed = parseJson(raw)
   requireThat(Array.isArray(parsed))
   return parsed
 }
@@ -82,7 +99,18 @@ function binding(p: Input) {
 function proofs(p: Input, vote: boolean) {
   return array<Input>(vote ? p.verdictsJson : p.requirementProofsJson).map(
     (row) => {
-      requireThat(row && typeof row === 'object')
+      requireThat(row && typeof row === 'object' && !Array.isArray(row))
+      const keys = vote ? ['reqId', 'note', 'status'] : ['reqId', 'note']
+      requireThat(
+        Object.keys(row).length === keys.length &&
+          keys.every((k) => Object.hasOwn(row, k)),
+      )
+      if (vote)
+        requireThat(
+          row.status === 'PASS' ||
+            row.status === 'FAIL' ||
+            row.status === 'INCOMPLETE',
+        )
       const reqId = str(row.reqId, 16),
         note = str(row.note, 1000)
       requireThat(/^REQ-[1-9]\d*$/.test(reqId))
@@ -562,22 +590,34 @@ export function unpack(op: Action, p: Input) {
       ? 'changedFilesJson testCommand exitCode testsPassed testsFailed testsSkipped logSha256 testOutputExcerpt requirementProofsJson'
       : 'reproductionCommand reproductionExitCode reproductionSummary verdictsJson'
   ).split(' ')
-  const raw = str(reportJson)
-  let values
-  try {
-    values = JSON.parse(raw)
-  } catch {
-    throw new ProtocolError(400, 'INVALID_INPUT')
-  }
-  payload(values)
+  const allowed = [
+    'context',
+    'issueKeyOrId',
+    'leaseId',
+    'idempotencyKey',
+    'contractVersion',
+    'contractHash',
+    'gitCommitSha',
+    'runId',
+    'agentLabel',
+    op === SUBMIT ? 'repoId' : 'runNumber',
+  ]
+  requireThat(Object.keys(explicit).every((key) => allowed.includes(key)))
+  const values = parseJson(reportJson)
   requireThat(
     values &&
       typeof values === 'object' &&
+      !Array.isArray(values) &&
       Object.keys(values).length === fields.length &&
-      fields.every(
-        (k) => Object.hasOwn(values, k) && !Object.hasOwn(explicit, k),
-      ),
+      fields.every((k) => Object.hasOwn(values, k)),
   )
+  const report = values as Input
+  for (const key of fields) {
+    if (['exitCode', 'reproductionExitCode'].includes(key)) integer(report[key])
+    else if (['testsPassed', 'testsFailed', 'testsSkipped'].includes(key))
+      requireThat(integer(report[key]) >= 0)
+    else str(report[key])
+  }
   return { ...explicit, ...values }
 }
 export async function register(p: Input, ctx: Context) {

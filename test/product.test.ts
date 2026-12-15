@@ -618,3 +618,118 @@ test('actual Forge HTTP 400 conflict code maps to a version conflict, never gene
     spy.mockRestore()
   }
 })
+
+test('MCP-10 rejects missing, extra, duplicate, disguised or mistyped fields without consuming the lease', async () => {
+  const { deliver, review } = await import('../src/mcpActions')
+  const { delivery, vote } = await evidence()
+  const {
+    changedFilesJson,
+    testCommand,
+    exitCode,
+    testsPassed,
+    testsFailed,
+    testsSkipped,
+    logSha256,
+    testOutputExcerpt,
+    requirementProofsJson,
+    ...top
+  } = delivery
+  const body = {
+    changedFilesJson,
+    testCommand,
+    exitCode,
+    testsPassed,
+    testsFailed,
+    testsSkipped,
+    logSha256,
+    testOutputExcerpt,
+    requirementProofsJson,
+  }
+  const send = (reportJson: string, extra = {}) =>
+    deliver({ issueKeyOrId: '10', ...top, reportJson, ...extra }, A)
+  const raw = JSON.stringify(body)
+  const before = await store.state('10')
+  const bad = [
+    raw.replace('{', '{"exitCode":1,'),
+    raw.replace('{', '{"exit\\u0043ode":1,'),
+    'null',
+    '[]',
+    ...[
+      { testsSkipped: undefined },
+      { testsSkipped: -1 },
+      { testsFailed: 0.25 },
+      { exitCode: '0' },
+      { testCommand: null },
+      { changedFilesJson: [1] },
+      { leaseId: 'override' },
+      {
+        requirementProofsJson: '[{"reqId":"REQ-1","note":"one","note":"two"}]',
+      },
+      {
+        requirementProofsJson: JSON.stringify([
+          { ...proof, accountId: 'fake' },
+        ]),
+      },
+    ].map((patch) => JSON.stringify({ ...body, ...patch })),
+  ]
+  for (const invalid of bad)
+    expect(await send(invalid)).toMatchObject({ statusCode: 400 })
+  for (const name of [
+    'accountId',
+    'principal',
+    'panel',
+    'exitCode',
+    'testCommand',
+  ])
+    expect(await send(raw, { [name]: 'forged' })).toMatchObject({
+      statusCode: 400,
+    })
+  expect(await store.state('10')).toEqual(before)
+  expect(await send(raw, { context: { accountId: 'fake' } })).toMatchObject({
+    statusCode: 200,
+  })
+  expect((await store.run('10', 1))?.submitterAccountId).toBe('a')
+  const { activeLease } = await claim('verifier', B)
+  const {
+    reproductionCommand,
+    reproductionExitCode,
+    reproductionSummary,
+    verdictsJson,
+    ...binding
+  } = vote
+  const verdict = {
+    reproductionCommand,
+    reproductionExitCode,
+    reproductionSummary,
+    verdictsJson,
+  }
+  const submit = (patch: object) =>
+    review(
+      {
+        issueKeyOrId: '10',
+        ...binding,
+        leaseId: activeLease.leaseId,
+        reportJson: JSON.stringify({ ...verdict, ...patch }),
+      },
+      B,
+    )
+  for (const patch of [
+    { reproductionExitCode: false },
+    {
+      verdictsJson: JSON.stringify([
+        { ...proof, status: 'PASS', extra: 'ignored' },
+      ]),
+    },
+    {
+      verdictsJson:
+        '[{"reqId":"REQ-1","status":"FAIL","status":"PASS","note":"a sufficiently long note"}]',
+    },
+  ])
+    expect(await submit(patch)).toMatchObject({ statusCode: 400 })
+  expect((await store.state('10'))?.activeLease?.leaseId).toBe(
+    activeLease.leaseId,
+  )
+  expect(await submit({})).toMatchObject({
+    lifecycleState: 'VERIFIED_READY_FOR_DONE',
+  })
+})

@@ -13,6 +13,7 @@ import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import assert from 'node:assert/strict'
+import { target as authorizedTarget, verifyActors } from './target.mjs'
 const root = fileURLToPath(new URL('../', import.meta.url))
 const tools = [
   'register-acceptance-contract',
@@ -91,7 +92,13 @@ function tests(dir, fail) {
   console.log(JSON.stringify({ gitCommitSha, ...report }))
   return { gitCommitSha, report }
 }
-export async function loop(issueKeyOrId, clients, sessions) {
+export async function loop(issueKeyOrId, clients, sessions, fixture) {
+  if (fixture)
+    assert.deepEqual(
+      fixture.requirements,
+      requirements.map((r) => r.description),
+    )
+  const issue = fixture?.id ?? issueKeyOrId
   const folder = mkdtempSync(join(tmpdir(), 'agentproof-'))
   const builder = join(folder, 'builder'),
     verifier = join(folder, 'verifier')
@@ -99,7 +106,7 @@ export async function loop(issueKeyOrId, clients, sessions) {
     symlinkSync(join(root, 'node_modules'), join(path, 'node_modules'), 'dir')
   }
   async function call(who, index, params = {}) {
-    const target = index === 2 ? { projectKeyOrId: 'APTEST' } : { issueKeyOrId }
+    const target = index === 2 ? { projectKeyOrId: 'APTEST' } : { issueKeyOrId: issue }
     if ([0, 3, 4, 5, 6].includes(index)) target.idempotencyKey = randomUUID()
     const result = await clients[who].call(tools[index], { ...target, ...params })
     assert.equal(result.statusCode, 200, tools[index] + ' failed')
@@ -108,8 +115,14 @@ export async function loop(issueKeyOrId, clients, sessions) {
   }
   async function claim(who) {
     const role = who ? 'verifier' : 'builder'
-    const { items } = await call(who, 2, { role })
-    assert.ok(items.some((i) => i.issueKey === issueKeyOrId))
+    // The project index is eventually consistent. Only retry read-only discovery.
+    for (const delay of [0, 250, 750, 1500, 3000]) {
+      if (delay) await new Promise((resolve) => setTimeout(resolve, delay))
+      const { items } = await call(who, 2, { role })
+      if (items.some((i) => i.issueKey === issueKeyOrId && (!fixture || i.issueId === fixture.id)))
+        break
+      if (delay === 3000) throw Error('Issue unavailable for claim')
+    }
     const { activeLease } = await call(who, 3, { action: 'CLAIM', role })
     assert.ok(activeLease.leaseId)
     return activeLease.leaseId
@@ -131,6 +144,7 @@ export async function loop(issueKeyOrId, clients, sessions) {
           a.projectId === b.projectId &&
           (issueKeyOrId.startsWith('APTEST-') ? a.projectId === '10202' : true),
       )
+      if (fixture) verifyActors([a, b])
       const c = await call(0, 0, {
         expectedVersion: 0,
         requestedMode: 'STRICT_AUTHENTICATED',
@@ -230,7 +244,7 @@ async function main() {
   const [flag, issue] = process.argv.slice(2)
   assert.ok(['--development', '--level2'].includes(flag) && /^APTEST-[1-9]\d*$/.test(issue))
   const state = JSON.parse(readFileSync(join(root, 'execution/STATE.json')))
-  assert.equal(state.priorityGates.productDevelopmentAuthorized, true)
+  const fixture = authorizedTarget(state, issue)
   const sessions =
     flag === '--level2' ? (await import('./agents.mjs')).agents(state.priorityGates) : undefined
   const profiles = [process.env.BUILDER_MCP_PROFILE, process.env.VERIFIER_MCP_PROFILE]
@@ -239,7 +253,7 @@ async function main() {
   const clients = []
   try {
     for (const profile of profiles) clients.push(await connect(profile, tools))
-    const record = await loop(issue, clients, sessions)
+    const record = await loop(issue, clients, sessions, fixture)
     writeFileSync(
       join(root, 'evidence/live-tests', issue + '-' + randomUUID() + '.json'),
       JSON.stringify(record),

@@ -1,0 +1,20 @@
+{
+  "role": "formal",
+  "id": "66402",
+  "key": "APTEST-3",
+  "label": "agentproof-v121-formal",
+  "summary": "AgentProof | Independent shipping verification",
+  "projectId": "10202",
+  "initialStatus": "Backlog",
+  "requirements": [
+    "Charge 500 cents for orders below 5000 cents.",
+    "Ship for free at and above 5000 cents.",
+    "Reject negative and non-integer subtotals."
+  ],
+  "doneTransitions": [
+    {
+      "id": "41",
+      "descriptionScreen": true
+    }
+  ]
+}

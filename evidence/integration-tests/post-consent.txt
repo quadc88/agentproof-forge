@@ -1,0 +1,202 @@
+> agentproof-forge@0.0.1 typecheck
+> tsc --noEmit
+
+
+> agentproof-forge@0.0.1 build
+> tsc && esbuild src/copy.ts --bundle --minify --outfile=static/copy/bundle.js
+
+
+  static/copy/bundle.js  94.7kb
+
+⚡ Done in 13ms
+
+> agentproof-forge@0.0.1 test
+> vitest run --dir test --reporter=verbose
+
+
+ RUN  v5.1.2 <repository>
+
+stdout | test/probe.test.ts > validator denies read failure
+{
+  reason: 'entity-read',
+  issueIdType: 'string',
+  elapsedMs: 0,
+  hasFields: true,
+  descriptionEdited: false
+}
+
+stdout | test/probe.test.ts > validator normalizes numeric Jira IDs and rejects unsafe numbers
+{
+  reason: 'untracked',
+  issueIdType: 'number',
+  elapsedMs: 0,
+  hasFields: false,
+  descriptionEdited: false
+}
+
+stdout | test/probe.test.ts > validator normalizes numeric Jira IDs and rejects unsafe numbers
+{
+  reason: 'issue-id',
+  issueIdType: 'number',
+  elapsedMs: 0,
+  hasFields: false,
+  descriptionEdited: false
+}
+
+stdout | test/probe.test.ts > validator normalizes numeric Jira IDs and rejects unsafe numbers
+{
+  reason: 'issue-id',
+  issueIdType: 'number',
+  elapsedMs: 0,
+  hasFields: false,
+  descriptionEdited: false
+}
+
+stdout | test/probe.test.ts > validator normalizes numeric Jira IDs and rejects unsafe numbers
+{
+  reason: 'issue-id',
+  issueIdType: 'number',
+  elapsedMs: 0,
+  hasFields: false,
+  descriptionEdited: false
+}
+
+ ✓ test/probe.test.ts > description key order is stable, live and transition drift each deny 3ms
+ ✓ test/probe.test.ts > UTF-8 ceiling includes JSON quotes 3ms
+ ✓ test/probe.test.ts > missing identity cannot reach Jira 2ms
+ ✓ test/probe.test.ts > browse-only permission flags stop the race before storage 2ms
+ ✓ test/probe.test.ts > validator denies read failure 2ms
+ ✓ test/probe.test.ts > T-19 probe subset only: approved tag, two actions, wiring and egress 4ms
+ ✓ test/probe.test.ts > reject injected external access, licensing, remotes and providers 5ms
+ ✓ test/probe.test.ts > no Forge LLM imports or dependencies 3ms
+ ✓ test/probe.test.ts > development manifest differs only by the temporary metadata omission 7ms
+ ✓ test/probe.test.ts > the probe keeps the frozen runtime and interpolates the registered identity 1ms
+ ✓ test/probe.test.ts > validator normalizes numeric Jira IDs and rejects unsafe numbers 2ms
+ ✓ test/probe.test.ts > backend principal only, conflicting identities rejected 1ms
+ ✓ test/core.test.ts > contract and payload boundaries > ADF marks, lists and breaks preserve requirement text 5ms
+ ✓ test/core.test.ts > contract and payload boundaries > T-18 secret values cannot reach a record or an error message 4ms
+ ✓ test/core.test.ts > contract and payload boundaries > T-18 nesting, UTF-8 and collection limits 4ms
+ ✓ test/core.test.ts > identity and leases > T-01 both transports reject self-certification regardless of label 2ms
+ ✓ test/core.test.ts > identity and leases > T-02 admin without the verifier role cannot vote 1ms
+ ✓ test/core.test.ts > identity and leases > T-03 and T-16 resolve access before exposing records 1ms
+ ✓ test/core.test.ts > identity and leases > T-07 local second claim denied even for same account 0ms
+ ✓ test/core.test.ts > identity and leases > T-08 lease boundaries, renewal and release 1ms
+ ✓ test/core.test.ts > identity and leases > T-09 permission recheck precedes replay, account isolation and payload binding 4ms
+ ✓ test/core.test.ts > formal and demo outcomes > T-04 strict cannot downgrade 1ms
+ ✓ test/core.test.ts > formal and demo outcomes > T-05 demo stays watermarked and cannot pass Done 2ms
+ ✓ test/core.test.ts > formal and demo outcomes > T-06, T-11 authoritative gate checks both live and transition edits 1ms
+ ✓ test/core.test.ts > formal and demo outcomes > T-10 stale run, hash, version, or commit cannot count 2ms
+ ✓ test/core.test.ts > formal and demo outcomes > T-12 move requires destination access and invalidates approval 1ms
+ ✓ test/core.test.ts > formal and demo outcomes > T-13 fabricated digest is E1 only, malformed PASS fails 2ms
+ ✓ test/core.test.ts > formal and demo outcomes > T-17 five failed attempts escalate and close leases 3ms
+ ✓ test/core.test.ts > T-14 and T-15 ambiguous dispatch cannot become a blind retry 1ms
+ ✓ test/core.test.ts > T-03 browse cannot change project policy or dispatch remediation 0ms
+ ✓ test/core.test.ts > records reject a verdict whose binding differs from stored E1 1ms
+ ✓ test/core.test.ts > duplicate requirements and nonzero test runs are not evidence of complete delivery 0ms
+ ✓ test/core.test.ts > outbox grouping and historical approval bounds 1ms
+ ✓ test/product.test.ts > T-01/02/06/09/11/12/15 authenticated flow, property ignored, gate fail closed 26ms
+ ✓ test/product.test.ts > T-03/16 permission revocation before cache or state read 2ms
+ ✓ test/product.test.ts > T-07 local competing conditional writes 1ms
+ ✓ test/product.test.ts > T-14/15 ambiguous dispatch, bounded polls, no repeat create 3ms
+ ✓ test/product.test.ts > T-19 product manifest is Jira only with eight concise actions 21ms
+ ✓ test/product.test.ts > transport preserves frozen report fields and rejects identity or lease overrides 3ms
+ ✓ test/product.test.ts > identical concurrent requests receive one lease receipt 1ms
+ ✓ test/product.test.ts > T-15 fallback link fails separately from confirmed creation 3ms
+ ✓ test/product.test.ts > T-19 every declared action maps to a product handler 15ms
+ ✓ test/access.test.ts > T-16 blocked Jira access prevents every storage read 7ms
+ ✓ test/access.test.ts > consent error 401 never retries as app 1ms
+ ✓ test/access.test.ts > consent error 403 never retries as app 1ms
+ ✓ test/access.test.ts > T-03 uses immutable IDs and empty default roles after Jira resolution 3ms
+stdout | test/product.test.ts > local protocol loop runs Git, failing test, fix, independent checkout and eight handlers
+{"gitCommitSha":"ee8f8a79894048a217023a4b1ab407e4ee64e8fe","changedFilesJson":"[\"package.json\",\"shipping.test.ts\",\"shipping.ts\"]","testCommand":"npm test","exitCode":1,"testsPassed":2,"testsFailed":1,"testsSkipped":0,"logSha256":"24b6474c2f9c3df17c68b4cfe1fdfc9cf035334014234aaef92c458293804391","testOutputExcerpt":"REQ-1 charge 500 cents below the threshold passed\nREQ-2 free shipping from 5000 cents inclusive failed\nREQ-3 reject negative or fractional cents passed","requirementProofsJson":"[{\"reqId\":\"REQ-1\",\"note\":\"REQ-1 charge 500 cents below the threshold · passed\"},{\"reqId\":\"REQ-2\",\"note\":\"REQ-2 free shipping from 5000 cents inclusive · failed\"},{\"reqId\":\"REQ-3\",\"note\":\"REQ-3 reject negative or fractional cents · passed\"}]"}
+
+stdout | test/product.test.ts > local protocol loop runs Git, failing test, fix, independent checkout and eight handlers
+{"gitCommitSha":"00d89e82c78d2b49cfcb2b71f5a8a8b2e801087d","changedFilesJson":"[\"shipping.ts\"]","testCommand":"npm test","exitCode":0,"testsPassed":3,"testsFailed":0,"testsSkipped":0,"logSha256":"50b9b6664af4157870a6bc499eeca869d07390f3eab75f6a4b717a3919e28b67","testOutputExcerpt":"REQ-1 charge 500 cents below the threshold passed\nREQ-2 free shipping from 5000 cents inclusive passed\nREQ-3 reject negative or fractional cents passed","requirementProofsJson":"[{\"reqId\":\"REQ-1\",\"note\":\"REQ-1 charge 500 cents below the threshold · passed\"},{\"reqId\":\"REQ-2\",\"note\":\"REQ-2 free shipping from 5000 cents inclusive · passed\"},{\"reqId\":\"REQ-3\",\"note\":\"REQ-3 reject negative or fractional cents · passed\"}]"}
+
+stdout | test/product.test.ts > local protocol loop runs Git, failing test, fix, independent checkout and eight handlers
+{"gitCommitSha":"00d89e82c78d2b49cfcb2b71f5a8a8b2e801087d","changedFilesJson":"[\"shipping.ts\"]","testCommand":"npm test","exitCode":0,"testsPassed":3,"testsFailed":0,"testsSkipped":0,"logSha256":"8162bc6b60f6464e887391344d9e59028ea0e5c00bc8589f3e85f1277a20486c","testOutputExcerpt":"REQ-1 charge 500 cents below the threshold passed\nREQ-2 free shipping from 5000 cents inclusive passed\nREQ-3 reject negative or fractional cents passed","requirementProofsJson":"[{\"reqId\":\"REQ-1\",\"note\":\"REQ-1 charge 500 cents below the threshold · passed\"},{\"reqId\":\"REQ-2\",\"note\":\"REQ-2 free shipping from 5000 cents inclusive · passed\"},{\"reqId\":\"REQ-3\",\"note\":\"REQ-3 reject negative or fractional cents · passed\"}]"}
+
+ ✓ test/product.test.ts > local protocol loop runs Git, failing test, fix, independent checkout and eight handlers 1812ms
+ ✓ test/product.test.ts > T-05 demo UI never clears gate 2ms
+ ✓ test/product.test.ts > T-04/08/13 deny missing lease, invalid reproduction and downgrade 3ms
+ ✓ test/product.test.ts > T-17 fifth failed submission closes the lease and blocks discovery 8ms
+ ✓ test/product.test.ts > missing or corrupt storage metadata cannot authorize a protected issue 2ms
+ ✓ test/product.test.ts > UI resolver ignores payload principal and target, rejects self and respects another verifier lease 7ms
+ ✓ test/product.test.ts > T-14 duplicate JQL matches stop reconciliation and never retry creation 2ms
+ ✓ test/product.test.ts > T-03/15 missing creation permission is recoverable and never calls Jira create 1ms
+ ✓ test/product.test.ts > UI requires a trusted runtime principal and a registered method 0ms
+ ✓ test/product.test.ts > Forge entry points cannot bundle local runners, OAuth or host process and filesystem APIs 60ms
+ ✓ test/product.test.ts > existing installation keeps its gate and all entity fields, never a fixture approval 14ms
+ ✓ test/product.test.ts > live runtime principal shape accepted on MCP, conflicts fail before storage 2ms
+ ✓ test/product.test.ts > actual Forge HTTP 400 conflict code maps to a version conflict, never generic validation errors 1ms
+ ✓ test/product.test.ts > MCP-10 rejects missing, extra, duplicate, disguised or mistyped fields without consuming the lease 6ms
+
+ Test Files  4 passed (4)
+      Tests  60 passed (60)
+   Start at  10:11:35
+   Duration  2.24s (tests 89%, import 8%, transform 2%, worker 1%)
+
+TAP version 13
+# Subtest: require all base scopes and only read access to Jira
+ok 1 - require all base scopes and only read access to Jira
+  ---
+  duration_ms: 5.28728
+  type: 'test'
+  ...
+# Subtest: drop refresh, ID tokens and unrelated response fields before storage
+ok 2 - drop refresh, ID tokens and unrelated response fields before storage
+  ---
+  duration_ms: 4.726895
+  type: 'test'
+  ...
+# Subtest: callback checks exact URI, state, duplicates, issuer, PKCE and denial
+ok 3 - callback checks exact URI, state, duplicates, issuer, PKCE and denial
+  ---
+  duration_ms: 0.779104
+  type: 'test'
+  ...
+# Subtest: hidden reader restores TTY, handles fragmented paste and accepts once
+ok 4 - hidden reader restores TTY, handles fragmented paste and accepts once
+  ---
+  duration_ms: 0.930429
+  type: 'test'
+  ...
+# Subtest: profile verification checks exact project, issue, identity separation and permissions
+ok 5 - profile verification checks exact project, issue, identity separation and permissions
+  ---
+  duration_ms: 1.222082
+  type: 'test'
+  ...
+# Subtest: level two cannot start before P0, P1 and explicit no-cost authorization
+ok 6 - level two cannot start before P0, P1 and explicit no-cost authorization
+  ---
+  duration_ms: 0.527014
+  type: 'test'
+  ...
+# Subtest: allow only development tools and private Atlassian consent origin
+ok 7 - allow only development tools and private Atlassian consent origin
+  ---
+  duration_ms: 0.29594
+  type: 'test'
+  ...
+# Subtest: conditional grant alone cannot start a product run, even if one approval flag changes
+ok 8 - conditional grant alone cannot start a product run, even if one approval flag changes
+  ---
+  duration_ms: 1.474604
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 211.771521
+P-03 and P-04 fixture evidence verified. 4 races. 7 gate invocations. 521 ms maximum handler time.
+P-02 PASS. Distinct authenticated account hashes for the same project and issue.
+P-05 PASS. All five flags match both roles. A committed, B denied at ADMINISTER_PROJECTS.
+evidence/platform-probe/oauth/permissions-70695987-03a9-42c4-9d79-c29bb1395c86.json: OK
+evidence/platform-probe/hg1/a-APTEST-2-BLOCK-1797299104251.json: OK
+evidence/platform-probe/hg1/b-APTEST-2-BLOCK-1797300325327.json: OK

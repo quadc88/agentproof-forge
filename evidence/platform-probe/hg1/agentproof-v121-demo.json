@@ -1,0 +1,20 @@
+{
+  "role": "demo",
+  "id": "66404",
+  "key": "APTEST-5",
+  "label": "agentproof-v121-demo",
+  "summary": "AgentProof | Demo isolation",
+  "projectId": "10202",
+  "initialStatus": "Backlog",
+  "requirements": [
+    "Charge 500 cents for orders below 5000 cents.",
+    "Ship for free at and above 5000 cents.",
+    "Reject negative and non-integer subtotals."
+  ],
+  "doneTransitions": [
+    {
+      "id": "41",
+      "descriptionScreen": true
+    }
+  ]
+}

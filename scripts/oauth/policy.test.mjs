@@ -25,9 +25,7 @@ test('drop refresh, ID tokens and unrelated response fields before storage', () 
   const kept = JSON.parse(JSON.stringify(sessionTokens(value, 'local')))
   assert.deepEqual(kept, { access_token: 'local-test', issuer: 'local', scope })
   assert.throws(() => sessionTokens(value, 'different'))
-  assert.throws(() =>
-    sessionTokens({ ...value, scope: scope + ' email' }, 'local'),
-  )
+  assert.throws(() => sessionTokens({ ...value, scope: scope + ' email' }, 'local'))
 })
 
 import { callbackCode, hiddenCallback } from './callback.mjs'
@@ -54,14 +52,8 @@ test('callback checks exact URI, state, duplicates, issuer, PKCE and denial', ()
     ok.replace('/callback', '/a/../callback'),
   ])
     assert.equal(callbackCode(input, ctx), undefined)
-  assert.equal(
-    callbackCode(ok, { ...ctx, verifier: 'b'.repeat(64) }),
-    undefined,
-  )
-  assert.equal(
-    callbackCode(ctx.callback + '?state=localOnly&error=access_denied', ctx),
-    null,
-  )
+  assert.equal(callbackCode(ok, { ...ctx, verifier: 'b'.repeat(64) }), undefined)
+  assert.equal(callbackCode(ctx.callback + '?state=localOnly&error=access_denied', ctx), null)
 })
 test('hidden reader restores TTY, handles fragmented paste and accepts once', () => {
   const tty = new PassThrough()
@@ -111,11 +103,7 @@ test('profile verification checks exact project, issue, identity separation and 
 import { agents } from '../../reference-runner/agents.mjs'
 test('level two cannot start before P0, P1 and explicit no-cost authorization', () => {
   const gates = {}
-  for (const field of [
-    'P0_coreAndLevel1Runner',
-    'P1_uiAndExports',
-    'level2NoCostAuthorized',
-  ]) {
+  for (const field of ['P0_coreAndLevel1Runner', 'P1_uiAndExports', 'level2NoCostAuthorized']) {
     assert.throws(() => agents(gates))
     gates[field] = 'PASS'
   }
@@ -125,20 +113,12 @@ test('level two cannot start before P0, P1 and explicit no-cost authorization', 
 import { permissionLink, developmentTools } from './client.mjs'
 test('allow only development tools and private Atlassian consent origin', () => {
   const list = {
-    tools: [
-      { name: 'probe-permissions_development' },
-      { name: 'probe-race_development' },
-    ],
+    tools: [{ name: 'probe-permissions_development' }, { name: 'probe-race_development' }],
   }
   const keys = ['probe-permissions', 'probe-race']
   assert.ok(developmentTools(list, keys))
   assert.ok(!developmentTools({ ...list, nextCursor: 'more' }, keys))
-  assert.ok(
-    !developmentTools(
-      { tools: [list.tools[0], { name: 'probe-race_production' }] },
-      keys,
-    ),
-  )
+  assert.ok(!developmentTools({ tools: [list.tools[0], { name: 'probe-race_production' }] }, keys))
   const msg = 'MCP_UNAUTHENTICATED: User consent required\nConsent URL: '
   assert.equal(
     permissionLink(msg + 'https://id.atlassian.com/list'),
@@ -150,4 +130,25 @@ test('allow only development tools and private Atlassian consent origin', () => 
     'http://id.atlassian.com/',
   ])
     assert.equal(permissionLink(msg + bad), undefined)
+})
+
+import { target, verifyActors } from '../../reference-runner/target.mjs'
+import { readFileSync } from 'node:fs'
+test('conditional grant alone cannot start a product run, even if one approval flag changes', () => {
+  const state = JSON.parse(readFileSync(new URL('../../execution/STATE.json', import.meta.url)))
+  state.conditionalProductUpgrade.status = 'BLOCKED'
+  state.priorityGates.productDevelopmentAuthorized = true
+  assert.throws(() => target(state, 'APTEST-3'))
+  state.conditionalProductUpgrade.status = 'READY'
+  assert.equal(target(state, 'APTEST-3').id, '66402')
+  for (const wrong of ['APTEST-1', 'APTEST-2', 'APTEST-4', 'OTHER-3'])
+    assert.throws(() => target(state, wrong))
+  state.conditionalProductUpgrade.environment = 'production'
+  assert.throws(() => target(state, 'APTEST-3'))
+  assert.throws(() =>
+    verifyActors([
+      { projectId: '10202', actorAccountId: 'wrong' },
+      { projectId: '10202', actorAccountId: 'other' },
+    ]),
+  )
 })
