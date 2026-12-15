@@ -27,6 +27,6 @@ SEQ-01 (operator approved 2026-12-15) permits independent Stage 2 code and local
 - [ ] **M2.8 [P1+]** Implement **Level 2 Autonomous Agent Runner** (`codex exec` + `skill.md` Builder/Verifier loop against `demo-target-repo/` and live dual-account MCP); execute & save raw transcript to `evidence/live-tests/level2-runner.log`.
 
 ## Stage 3 — Independent Acceptance & Authorized Submission
-- [ ] **M3.1** Compile `execution/HANDOFF.md` and complete evidence bundle for independent GPT audit.
+- [x] **M3.1** Prepare [handoff](HANDOFF.md), [review brief and evidence bundle](REVIEW.md) for independent GPT audit. Packaging only. Independent review and release remain pending.
 - [ ] **M3.2** Fix all independent review findings and re-run affected automated + live verification checks.
 - [ ] **M3.3 [HUMAN GATE 2 — `P-06b`]** Authorized `forge deploy -e production`, enable Sharing installation link, verify 1-click install on a separate clean Jira site, record <4 min demo video, submit Devpost before 2026-12-22 12:00 PM PT.

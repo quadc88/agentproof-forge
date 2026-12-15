@@ -68,7 +68,7 @@
       "scope": "Development integration allowed with canonical app.rovo. Require authenticated validation and actual platform verification. Keep standalone SDK test BLOCKED."
     }
   ],
-  "lastUpdated": "2026-12-15T15:23:00+08:00",
+  "lastUpdated": "2026-12-15T15:24:59+08:00",
   "milestones": {
     "M1.1": "BLOCKED",
     "M1.2": "BLOCKED",
@@ -81,7 +81,7 @@
   "localChecks": {
     "typecheck": "PASS",
     "build": "PASS",
-    "vitest": "66 passed",
+    "vitest": "68 passed",
     "forgeLint": "PASS",
     "manifestAudit": "BLOCKED",
     "T19": "BLOCKED",
@@ -100,7 +100,8 @@
     "productManifest": "manifest.yml",
     "securityReview": "evidence/security-tests/local-review.md",
     "securityRetest": "evidence/integration-tests/security-local.txt",
-    "sdkRetest": "evidence/integration-tests/review-sdk.txt"
+    "sdkRetest": "evidence/integration-tests/review-sdk.txt",
+    "uiReport": "evidence/integration-tests/review-ui.txt"
   },
   "developmentProbe": {
     "deployment": "SUPERSEDED",
@@ -167,7 +168,7 @@
     "M2.1": "Implemented and locally tested. No live acceptance credit.",
     "M2.2": "Live conditional commits and two-builder race passed.",
     "M2.3": "Live APTEST dispatch, operation permissions and restricted APISO isolation verified.",
-    "M2.5": "66 Vitest and 9 OAuth policy checks passed. T-19 standalone audit BLOCKED.",
+    "M2.5": "68 Vitest and 9 OAuth policy checks passed. T-19 standalone audit BLOCKED.",
     "M2.4": "All eight actions and protected workflow verified.",
     "M2.7": "E2 badge, demo Backlog, board, policy and remediation visibility confirmed by operator. Matrix, clipboard and demo panel watermark BLOCKED.",
     "M2.6": "Live Level 1 and required security controls passed, including T-16.",
@@ -259,5 +260,13 @@
     },
     "isolationEvidence": "evidence/live-tests/t16/",
     "operatorUiEvidence": "evidence/live-tests/development/operator-ui-2026-12-15.json"
+  },
+  "reviewPreparation": {
+    "status": "PREPARED_FOR_INDEPENDENT_REVIEW",
+    "brief": "execution/REVIEW.md",
+    "bundle": "python3 scripts/review-bundle.py",
+    "reviewed": false,
+    "releaseAuthorized": false,
+    "uxIntake": "execution/UI-UX.md"
   }
 }

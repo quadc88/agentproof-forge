@@ -6,6 +6,10 @@ Development 3.2.0 is installed on one-atlas-vrjv.atlassian.net. Both identities 
 
 [Restricted project evidence](../evidence/live-tests/t16/README.md) confirms A can read the stored APISO-1 contract. B received exactly the expected browse denial on four requests. Scheme 10104 is exclusive to APISO. Keep this fixture isolated and preserve both independent sessions. No APTEST settings changed.
 
+## Independent review
+
+The [review brief](REVIEW.md) maps the frozen requirements to the evidence. The [UI/UX sprint intake](UI-UX.md) tracks the discrepancy between successful remediation creation and subtasks still in Backlog. No permissions were changed to close them. The two additional local panel tests reconstruct archived rows with a simulated bridge. They do not verify the live rendering.
+
 ## Remaining browser check
 
 The [operator observations](../evidence/live-tests/development/operator-ui-2026-12-15.json) confirm the formal E2 badge, Jira statuses, Control Tower, persisted policy and visible subtasks. On [APTEST-3](https://one-atlas-vrjv.atlassian.net/browse/APTEST-3) and [APTEST-5](https://one-atlas-vrjv.atlassian.net/browse/APTEST-5), open AgentProof. Check REQ-1 through REQ-3 for builder evidence and PASS reviews. Verify the demo-only panel warning on APTEST-5. Copy each record and paste privately, checking the formal title and non-authoritative demo watermark. Report only missing rows, warning visibility and whether each copy succeeded or needed a fallback. Do not send the clipboard contents.
