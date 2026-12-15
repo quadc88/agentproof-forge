@@ -14,12 +14,12 @@
     {
       "id": "HG1",
       "status": "BLOCKED",
-      "reason": "Corrected four-scope OAuth and hidden callback tested locally. Both independent consents, exchanges and live profile verification remain BLOCKED. See execution/HANDOFF.md."
+      "reason": "P-02 and P-05 BLOCKED. Both OAuth sessions accepted. B needs separate Forge user consent before independent permission and denial verification."
     },
     {
       "id": "M1.4",
       "status": "BLOCKED",
-      "reason": "P-01 through P-06a and unverified mandatory acceptance tests remain BLOCKED. SEQ-01 allows independent local development and tests only."
+      "reason": "P-03 and P-04 passed on probe 2.2.0. P-01, P-02, P-05, P-06a and live product acceptance remain BLOCKED. Refreshed billing, console prerequisites, independent B results and SDK compatibility outstanding."
     },
     {
       "id": "MCP-10",
@@ -67,6 +67,11 @@
       "id": "external-mcp",
       "status": "RESOLVED",
       "reason": "Operator confirmed exposure enabled. No inference of successful login."
+    },
+    {
+      "id": "P03-P04",
+      "status": "RESOLVED",
+      "reason": "Live fixture races and protected workflow controls verified. See evidence/platform-probe/hg1/README.md."
     }
   ]
 }

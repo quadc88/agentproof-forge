@@ -166,3 +166,11 @@ test('validator normalizes numeric Jira IDs and rejects unsafe numbers', async (
   }
   expect(get).toHaveBeenCalledTimes(1)
 })
+test('backend principal only, conflicting identities rejected', async () => {
+  const { principal } = await import('../src/principal')
+  expect(principal({ principal: { accountId: 'A' } })).toBe('A')
+  expect(
+    principal({ accountId: 'B', principal: { accountId: 'A' } }),
+  ).toBeUndefined()
+  expect(principal({ principal: { accountId: ' ' } })).toBeUndefined()
+})

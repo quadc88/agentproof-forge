@@ -1,10 +1,10 @@
 import api, { getAppContext, route, type Response } from '@forge/api'
 import { kvs, Filter, FilterConditions, ForgeKvsAPIError } from '@forge/kvs'
 import { bounded, digest, matches, type Fixture } from './checks'
+import { principal, type Caller } from './principal'
 
 const entityName = 'ap-issue-state'
 const read = (id: string) => kvs.entity<Fixture>(entityName).get(id)
-type Caller = { accountId?: string }
 type Input = { issueKeyOrId: string; mode?: string }
 const numeric = (id: unknown): id is string =>
   typeof id === 'string' && /^\d{1,30}$/.test(id)
@@ -35,7 +35,8 @@ async function resolveIssue(key: string, validator = false) {
 }
 
 async function inspect(input: Input, context: Caller) {
-  if (getAppContext().environmentType !== 'DEVELOPMENT' || !context?.accountId)
+  const accountId = principal(context)
+  if (getAppContext().environmentType !== 'DEVELOPMENT' || !accountId)
     throw Error('FORBIDDEN')
   const key = input?.issueKeyOrId
   if (
@@ -70,7 +71,7 @@ async function inspect(input: Input, context: Caller) {
   if (!flags.BROWSE_PROJECTS)
     throw Error('403 UNAUTHORIZED_JIRA_PERMISSION BROWSE_PROJECTS')
   return {
-    report: { accountId: context.accountId, issueId, projectId, flags },
+    report: { accountId, issueId, projectId, flags },
     description,
   }
 }

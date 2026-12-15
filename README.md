@@ -20,7 +20,7 @@ The build generates the copy frame bundle. The local runner creates a disposable
 
 ## Forge and Jira
 
-The installed development app uses [the preserved probe manifest](probe/manifest.yml). Follow the [single operator procedure](execution/HANDOFF.md) for OAuth. The root manifest describes the local product and uses AGENTPROOF_PRODUCT_ID. Never deploy it over the probe. Authenticated lint found a major scope upgrade for write:jira-work. Approval is outstanding. Standalone manifest validation rejects app.rovo.
+The installed development app uses [the preserved probe manifest](probe/manifest.yml). Follow the [single operator procedure](execution/HANDOFF.md) for remaining Forge app consent. The root manifest describes the local product and uses AGENTPROOF_PRODUCT_ID. Never deploy it over the probe. Authenticated lint found a major scope upgrade for write:jira-work. Approval is outstanding. Standalone manifest validation rejects app.rovo.
 
 After an authorized product installation, a project administrator configures account IDs and remediation limits in the Control Tower. Roles default to empty. The board summarizes up to 25 visible issues. Set the AgentProof Done Gate on every transition to Done in the isolated workflow. An authorized contract administrator locks sequential REQ-1 through REQ-N lines or explicit requirements. The issue panel displays evidence, leases and fixes, and lets authorized verifiers record reproduction and copy the server-generated record.
 

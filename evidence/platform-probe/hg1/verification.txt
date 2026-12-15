@@ -1,0 +1,80 @@
+
+> agentproof-forge@0.0.1 typecheck
+> tsc --noEmit
+
+
+> agentproof-forge@0.0.1 build
+> tsc && esbuild src/copy.ts --bundle --minify --outfile=static/copy/bundle.js
+
+
+  static/copy/bundle.js  94.7kb
+
+⚡ Done in 15ms
+
+> agentproof-forge@0.0.1 test
+> vitest run --dir test
+
+
+ RUN  v5.1.2 /home/agentproof/projects/agentproof-forge
+
+
+ Test Files  4 passed (4)
+      Tests  59 passed (59)
+   Start at  09:49:41
+   Duration  2.29s (tests 76%, transform 13%, import 10%, worker 1%)
+
+TAP version 13
+# Subtest: require all base scopes and only read access to Jira
+ok 1 - require all base scopes and only read access to Jira
+  ---
+  duration_ms: 3.753967
+  type: 'test'
+  ...
+# Subtest: drop refresh, ID tokens and unrelated response fields before storage
+ok 2 - drop refresh, ID tokens and unrelated response fields before storage
+  ---
+  duration_ms: 4.585765
+  type: 'test'
+  ...
+# Subtest: callback checks exact URI, state, duplicates, issuer, PKCE and denial
+ok 3 - callback checks exact URI, state, duplicates, issuer, PKCE and denial
+  ---
+  duration_ms: 0.792261
+  type: 'test'
+  ...
+# Subtest: hidden reader restores TTY, handles fragmented paste and accepts once
+ok 4 - hidden reader restores TTY, handles fragmented paste and accepts once
+  ---
+  duration_ms: 0.947337
+  type: 'test'
+  ...
+# Subtest: profile verification checks exact project, issue, identity separation and permissions
+ok 5 - profile verification checks exact project, issue, identity separation and permissions
+  ---
+  duration_ms: 1.306651
+  type: 'test'
+  ...
+# Subtest: level two cannot start before P0, P1 and explicit no-cost authorization
+ok 6 - level two cannot start before P0, P1 and explicit no-cost authorization
+  ---
+  duration_ms: 0.525039
+  type: 'test'
+  ...
+# Subtest: allow only development tools and private Atlassian consent origin
+ok 7 - allow only development tools and private Atlassian consent origin
+  ---
+  duration_ms: 0.359013
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 188.615561
+Verified APTEST snapshots for both users, project-only bindings, Done validator and Description screens.
+Development v2 snapshot matches canonical modules, handlers, scopes, Jira installation and active entity index.
+P-03 and P-04 fixture evidence verified. 4 races. 7 gate invocations. 521 ms maximum handler time.

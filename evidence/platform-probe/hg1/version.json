@@ -1,0 +1,113 @@
+{
+  "requiresLicense": false,
+  "egresses": [],
+  "analytics": [],
+  "scopes": [
+    "read:jira-work",
+    "storage:app"
+  ],
+  "policies": [],
+  "connectKeys": [],
+  "appVersion": 2,
+  "deploymentDateTime": "2026-12-14T03:57:49.250Z",
+  "environmentType": "DEVELOPMENT",
+  "functions": [
+    {
+      "key": "permissions",
+      "runtimeName": "nodejs22.x",
+      "handler": "index.permissions"
+    },
+    {
+      "key": "race",
+      "runtimeName": "nodejs22.x",
+      "handler": "index.race"
+    },
+    {
+      "key": "gate",
+      "runtimeName": "nodejs22.x",
+      "handler": "index.gate"
+    }
+  ],
+  "modules": [
+    {
+      "type": "rovo:mcp",
+      "items": [
+        {
+          "key": "agentproof-mcp",
+          "type": "rovo:mcp",
+          "properties": {
+            "name": "AgentProof development probes",
+            "tools": [
+              "probe-permissions",
+              "probe-race"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "action",
+      "items": [
+        {
+          "key": "probe-permissions",
+          "type": "core:action",
+          "properties": {
+            "name": "Inspect Jira permissions",
+            "inputs": {
+              "issueKeyOrId": {
+                "type": "string",
+                "title": "Test issue",
+                "required": true,
+                "description": "Jira issue key or numeric ID"
+              }
+            },
+            "function": "permissions",
+            "actionVerb": "GET",
+            "description": "Check what the signed in user can do on a Jira test issue. Read the user ID and the flags for view, edit, create, transition and admin access. Compare two users on the same issue. This tool does not write data.\n"
+          }
+        },
+        {
+          "key": "probe-race",
+          "type": "core:action",
+          "properties": {
+            "name": "Race conditional writes",
+            "inputs": {
+              "mode": {
+                "type": "string",
+                "title": "Fixture mode",
+                "required": true,
+                "description": "BLOCK or BASELINE"
+              },
+              "issueKeyOrId": {
+                "type": "string",
+                "title": "Test issue",
+                "required": true,
+                "description": "Jira issue key or numeric ID"
+              }
+            },
+            "function": "race",
+            "actionVerb": "UPDATE",
+            "description": "Race two writes to a test issue as a project admin. Use BLOCK to deny Done or BASELINE to check the current text on Done. Read both results and the stored version. Use only on a disposable Jira dev site.\n"
+          }
+        }
+      ]
+    },
+    {
+      "type": "jira:workflowValidator",
+      "items": [
+        {
+          "key": "probe-done",
+          "type": "jira:workflowValidator",
+          "properties": {
+            "name": "AgentProof development gate",
+            "function": "gate",
+            "description": "Check a disposable issue against its stored description baseline."
+          }
+        }
+      ]
+    }
+  ],
+  "remotes": [],
+  "services": [],
+  "environment": "development"
+}

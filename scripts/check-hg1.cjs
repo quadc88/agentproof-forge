@@ -1,0 +1,81 @@
+// Replay the recorded Stage 1 evidence. Never infer live product acceptance.
+const fs = require('node:fs')
+const assert = require('node:assert/strict')
+const path = 'evidence/platform-probe/hg1/'
+const read = (name) => fs.readFileSync(path + name, 'utf8')
+const files = fs.readdirSync(path).sort()
+const races = files
+  .filter((f) => f.startsWith('a-APTEST-'))
+  .map((f) => JSON.parse(read(f)))
+assert.ok(races.length >= 4)
+for (const { before, result: r, mode } of races) {
+  assert.equal(r.projectId, '10202')
+  assert.equal(r.issueId, before.issueId)
+  assert.deepEqual(Object.values(before.flags), [true, true, true, true, true])
+  assert.equal(r.outcomes.length, 2)
+  assert.equal(r.outcomes.filter((o) => o.committed).length, 1)
+  assert.equal(r.outcomes.find((o) => o.committed).winner, r.stored.winner)
+  assert.ok(
+    r.outcomes.some(
+      (o) =>
+        !o.committed &&
+        o.code === 'CONDITIONAL_CHECK_FAILED' &&
+        o.status === 400,
+    ),
+  )
+  assert.equal(r.stored.version, r.expectedVersion + 1)
+  assert.equal(r.stored.allowFixture, mode === 'BASELINE')
+  assert.ok(r.omitted && r.stored.details.nested.enabled)
+  assert.deepEqual(r.stored.samples, ['one', 'two'])
+}
+const fixture = races.filter((x) => x.issueKeyOrId === 'APTEST-1')
+assert.equal(fixture.at(-1).mode, 'BLOCK')
+const hash = fixture.at(-1).result.stored.descriptionHash
+const rows = files
+  .filter((f) => f.endsWith('.jsonl'))
+  .flatMap((f) =>
+    read(f)
+      .trim()
+      .split('\n')
+      .map((line) => JSON.parse(line)),
+  )
+const step = (name) => rows.find((r) => r.step === name)
+for (const name of [
+  'protected',
+  'tamper',
+  'deleted',
+  'screen drift',
+  'persisted drift',
+]) {
+  const r = step(name)
+  assert.equal(r.status, 400)
+  assert.match(r.response.errorMessages[0], /Probe blocked by stored state/)
+  assert.equal(step(name + ' check').state, 'Backlog')
+}
+assert.equal(step('read forged').response.value.readyForDone, true)
+assert.equal(step('confirm absence').status, 404)
+assert.equal(step('matching baseline check').state, 'Done')
+assert.notEqual(step('persisted drift check').descriptionHash, hash)
+assert.equal(step('screen drift check').descriptionHash, hash)
+assert.ok(
+  rows.filter(
+    (r) =>
+      r.step === 'restored' &&
+      r.state === 'Backlog' &&
+      r.descriptionHash === hash,
+  ).length >= 3,
+)
+const gate = read('gate.txt')
+assert.match(gate, /reason: 'baseline'/)
+assert.match(gate, /descriptionEdited: true/)
+const elapsed = [...gate.matchAll(/elapsedMs: (\d+)/g)].map((m) => Number(m[1]))
+assert.ok(elapsed.length >= 6)
+console.log(
+  'P-03 and P-04 fixture evidence verified.',
+  races.length,
+  'races.',
+  elapsed.length,
+  'gate invocations.',
+  Math.max(...elapsed),
+  'ms maximum handler time.',
+)

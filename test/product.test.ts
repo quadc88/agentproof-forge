@@ -555,3 +555,66 @@ test('Forge entry points cannot bundle local runners, OAuth or host process and 
         )
   }
 })
+
+test('existing installation keeps its gate and all entity fields, never a fixture approval', async () => {
+  const probe = parse(readFileSync('probe/manifest.yml', 'utf8'))
+  const product = parse(readFileSync('manifest.yml', 'utf8'))
+  const gate = product.modules['jira:workflowValidator'][0]
+  expect(gate.key).toBe(probe.modules['jira:workflowValidator'][0].key)
+  expect(
+    product.modules.function.find((f: any) => f.key === gate.function).handler,
+  ).toBe('workflowValidator.validate')
+  for (const entity of probe.app.storage.entities) {
+    const target = product.app.storage.entities.find(
+      (e: any) => e.name === entity.name,
+    )
+    expect(target.attributes).toMatchObject(entity.attributes)
+  }
+  rows.set('ap-issue-state10', {
+    version: 2,
+    projectId: '20',
+    winner: 'left',
+    allowFixture: true,
+    descriptionHash: 'f'.repeat(64),
+  })
+  expect((await validate(event)).result).toBe(false)
+  await expect(lock()).rejects.toThrow('CORRUPT_STATE')
+})
+test('live runtime principal shape accepted on MCP, conflicts fail before storage', async () => {
+  const { register, statusAction } = await import('../src/mcpActions')
+  expect(
+    await register(
+      { issueKeyOrId: '10', idempotencyKey: 'new' },
+      { principal: A },
+    ),
+  ).toMatchObject({ statusCode: 200 })
+  expect(
+    await statusAction(
+      { issueKeyOrId: '10', accountId: 'a' },
+      { accountId: 'a', principal: B },
+    ),
+  ).toMatchObject({ statusCode: 403 })
+})
+
+test('actual Forge HTTP 400 conflict code maps to a version conflict, never generic validation errors', async () => {
+  const { ForgeKvsAPIError, kvs } = await import('@forge/kvs')
+  const tx = kvs.transact()
+  const spy = vi.spyOn(kvs, 'transact').mockReturnValue(tx)
+  try {
+    const execute = vi.spyOn(tx, 'execute')
+    const error = (code: string) =>
+      new ForgeKvsAPIError(
+        { status: 400, statusText: 'Bad Request' },
+        { code, message: code },
+      )
+    execute.mockRejectedValueOnce(error('CONDITIONAL_CHECK_FAILED'))
+    await expect(lock()).rejects.toMatchObject({
+      status: 409,
+      code: 'CONCURRENT_STATE_CONFLICT',
+    })
+    execute.mockRejectedValueOnce(error('INVALID_ENTITY'))
+    await expect(lock()).rejects.toThrow('INVALID_ENTITY')
+  } finally {
+    spy.mockRestore()
+  }
+})

@@ -147,7 +147,8 @@ export async function commit(change: Commit) {
     if (
       e instanceof ForgeKvsAPIError &&
       (e.responseDetails.status === 409 ||
-        /CONDITION.*FAIL|TRANSACTION_CONFLICT/.test(e.code))
+        e.code === 'CONDITIONAL_CHECK_FAILED' ||
+        e.code === 'TRANSACTION_CONFLICT')
     )
       throw new ProtocolError(409, 'CONCURRENT_STATE_CONFLICT')
     throw e

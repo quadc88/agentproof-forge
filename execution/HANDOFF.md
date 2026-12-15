@@ -1,23 +1,21 @@
-# AgentProof • independent OAuth consent
+# Human Gate 1 • remaining operator actions
 
-SEQ-01 allows independent Stage 2 implementation and local tests. Live acceptance remains BLOCKED. The demo site, APTEST configuration and External MCP exposure are already set up. [Corrected preflight](../evidence/platform-probe/oauth/v2/README.md)
+AgentProofProbe 2.2.0 is installed on one-atlas-vrjv.atlassian.net in development. [P-03 and P-04 passed](../evidence/platform-probe/hg1/README.md). Both existing OAuth sessions reached the MCP service. A returned all five Jira permissions. B needs separate Forge app consent.
 
-1. In a private interactive Bash terminal on the repository host run `bash scripts/probe-login.sh both`. Node 22 is required on that host only. Do not record the terminal.
-2. Open A’s fresh link in A’s browser profile. Choose only one-atlas-vrjv.atlassian.net and AgentProofProbe. Confirm read:me, read:account, offline_access and read:jira-work. If the browser cannot connect to 127.0.0.1 after consent, copy the full address from the address bar into the waiting hidden prompt and press Enter. Clear the clipboard. If the callback completes automatically, no paste is needed.
-3. Repeat for B in B’s own browser profile after A’s exchange succeeds. Stop on unexpected access, cost prompts or provider errors. Report stage, time and error code only. No Windows tools, SSH forwarding or posting callbacks in chat. Refresh tokens are discarded.
+1. On the repository host run the following in a private interactive terminal.
 
-## Autonomous resume
+   ```bash
+   node scripts/oauth/resume.mjs
+   ```
 
-Verify two distinct identities and five flags on APTEST-2 before mutation. Test B rejection, A's race and entity round trip. Run protected tamper and drift controls on APTEST-1, preserve original values and collect timings. Confirm usage and console distribution prerequisites. Keep all unverified gates blocked.
+   Open the displayed Atlassian link in B’s browser profile only. Check the development probe, site and expected read access. Stop on any mismatch, payment prompt or new scope. Approve the app consent and press Enter in the terminal. No callback paste or new OAuth login is needed. The helper rechecks both identities, checks B is browse-only, then tests denial of the protected race. Report the final status only. Never send the link or sessions.
 
-## Independent Stage 2 checkpoint
+2. In Developer Console check the refreshed usage time, remaining free headroom, forecast, extra charges, billing settings and distribution prerequisites for AgentProofProbe. Report any unavailable fields. Keep Sharing off.
 
-M2.1 is implemented locally in src/types and src/core. Contract extraction recognizes sequential REQ-1 through REQ-N lines or explicit requirements. Approval and lease times use Unix milliseconds. Pure transitions return proposed values. They neither persist state nor certify that external tests actually ran.
+3. Decide whether to approve the reportJson transport for actions 5 and 6 and the subsequent development-only major upgrade on the existing app and site. The upgrade adds write:jira-work, installs the eight product actions in place of the two probes, and requires product-only APTEST fixtures, workflow checks and role configuration. Authorize those tests only after outstanding Stage 1 checks are resolved. A decision on the transport does not waive live acceptance or the standalone SDK discrepancy.
 
-M2.2–M2.5 and M2.7 now include the conditional store, eight tools, validator, dispatcher, UI Kit and local integration tests. Use npm run build before lint. The root manifest is for the local product. Never deploy it over AgentProofProbe. The exact installed probe manifest is preserved in probe/manifest.yml.
+## Engineering resume
 
-Authenticated development lint against the registration reports one scope upgrade approval for write:jira-work. No approval was given. The standalone SDK still rejects app.rovo. Forge rejects the frozen 18 and 13 top-level fields. The local reportJson transport preserves the fields inside ten inputs. Keep wire compatibility BLOCKED pending operator review. Tests simulate Jira and storage. They cannot certify platform behavior.
+Verify the new evidence under evidence/platform-probe/oauth and evidence/platform-probe/hg1 before crediting P-02 or P-05. Keep the installation unchanged until authorization and gates permit the upgrade. Verify the exact current registration, installation, billing, scope diff and index readiness. Recheck every Done binding and eight-tool exposure. Keep legacy rows blocked. Use fresh issues in APTEST. Use only independent asUser sessions. Stop if expanded consent is required. Do not infer product acceptance from probe tests.
 
-The login command now makes one read-only probe-permissions request per profile after both exchanges. It checks the exact tool inventory, distinct accounts, APTEST-2 (66401), project 10202 and the five expected flags. Successful checks write a new JSON file under evidence/platform-probe/oauth with hashed identities. Report success or the failing stage only. Do not send tokens, callbacks or browser URLs.
-
-[Local results](../evidence/unit-tests/product-local.txt) cover 55 Vitest cases and six OAuth, identity and execution-policy checks. [Runner evidence](../evidence/integration-tests/runner-local.txt) records actual Git and test results. [Security review](../evidence/security-tests/local-review.md) documents the four host-only findings. Level 1 live and Level 2 remain gated. No product installation, scope change, paid call or release is authorized by SEQ-01.
+The local product uses AGENTPROOF_PRODUCT_ID. The installed manifest is probe/manifest.yml. [Local verification](../evidence/platform-probe/hg1/verification.txt) and [security review](../evidence/security-tests/local-review.md) are separate from product acceptance. No production, paid services, Sharing, new registration, site or Level 2 execution is authorized.

@@ -4,25 +4,59 @@ import { open, lstat, constants } from 'node:fs/promises'
 import { homedir } from 'node:os'
 import { join } from 'node:path'
 import { verifyScope } from './policy.mjs'
-const endpoint = 'https://mcp.atlassian.com/forge/61cdba7c-53d4-4e32-b9e0-f3a98f3adf4b'
+const endpoint =
+  'https://mcp.atlassian.com/forge/61cdba7c-53d4-4e32-b9e0-f3a98f3adf4b'
 const issuer = 'https://auth.atlassian.com/VCeDsk8ZHncYF1g234fKtc4lNipbBhu3'
 function check(ok) {
   if (!ok) throw Error('Invalid or expired MCP session')
 }
-export async function connect(profile, tools) {
+export function permissionLink(text) {
+  if (!text?.startsWith('MCP_UNAUTHENTICATED: User consent required')) return
+  const link = text.match(
+    /Consent URL: (https:\/\/id\.atlassian\.com\/[^\s\x00-\x1f\x7f]+)/,
+  )?.[1]
+  if (!link) return
+  const url = new URL(link)
+  if (
+    url.origin === 'https://id.atlassian.com' &&
+    !url.username &&
+    !url.password
+  )
+    return url.href
+}
+export function developmentTools(list, tools) {
+  return (
+    !list.nextCursor &&
+    list.tools.length === tools.length &&
+    tools.every((k) =>
+      list.tools.some((item) => item.name === k + '_development'),
+    )
+  )
+}
+export async function connect(profile, tools, consent) {
   check(['a', 'b'].includes(profile))
   const root = join(homedir(), '.agentproof-probe'),
     dir = join(root, 'sdk-' + profile)
   for (const p of [root, dir]) {
     const info = await lstat(p)
-    check(info.isDirectory() && info.uid === process.getuid() && !(info.mode & 0o077))
+    check(
+      info.isDirectory() &&
+        info.uid === process.getuid() &&
+        !(info.mode & 0o077),
+    )
   }
-  const f = await open(join(dir, 'session.json'), constants.O_RDONLY | constants.O_NOFOLLOW)
+  const f = await open(
+    join(dir, 'session.json'),
+    constants.O_RDONLY | constants.O_NOFOLLOW,
+  )
   let session
   try {
     const info = await f.stat()
     check(
-      info.isFile() && info.uid === process.getuid() && !(info.mode & 0o077) && info.size < 32768,
+      info.isFile() &&
+        info.uid === process.getuid() &&
+        !(info.mode & 0o077) &&
+        info.size < 32768,
     )
     session = JSON.parse(await f.readFile('utf8'))
   } finally {
@@ -58,18 +92,28 @@ export async function connect(profile, tools) {
   try {
     await client.connect(transport)
     const list = await client.listTools()
-    check(
-      !list.nextCursor &&
-        list.tools.length === tools.length &&
-        tools.every((k) => list.tools.some((item) => item.name === k)),
-    )
+    check(developmentTools(list, tools))
     return {
       close: () => client.close(),
       async call(name, args) {
         check(tools.includes(name))
-        const reply = await client.callTool({ name, arguments: args })
-        check(!reply.isError)
-        const data = reply.structuredContent ?? JSON.parse(reply.content[0].text)
+        const reply = await client.callTool({
+          name: name + '_development',
+          arguments: args,
+        })
+        if (reply.isError) {
+          const link = permissionLink(reply.content?.[0]?.text)
+          if (link) {
+            if (profile === 'b' && name === 'probe-permissions') consent?.(link)
+            throw Error('FORGE_USER_CONSENT_REQUIRED')
+          }
+          const code = reply.content?.[0]?.text?.match(
+            /403 UNAUTHORIZED_JIRA_PERMISSION ADMINISTER_PROJECTS|FORGE_USER_CONSENT_REQUIRED|FORBIDDEN|INVALID_INPUT|JIRA_REQUEST_FAILED|INVALID_ISSUE/,
+          )?.[0]
+          throw Error(code ?? 'MCP_OPERATION_FAILED')
+        }
+        const data =
+          reply.structuredContent ?? JSON.parse(reply.content[0].text)
         check(data && typeof data === 'object')
         return data
       },

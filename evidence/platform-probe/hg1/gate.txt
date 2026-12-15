@@ -1,0 +1,49 @@
+INFO    2026-12-15T01:45:48.101Z 08f52c10-9174-459f-bf11-9c2898af6089 {
+  reason: 'blocked',
+  issueIdType: 'number',
+  elapsedMs: 521,
+  hasFields: true,
+  descriptionEdited: false
+}
+INFO    2026-12-15T01:45:53.158Z e8361b6c-4279-4797-8097-cae6ee620e17 {
+  reason: 'blocked',
+  issueIdType: 'number',
+  elapsedMs: 516,
+  hasFields: true,
+  descriptionEdited: false
+}
+INFO    2026-12-15T01:45:57.297Z 020494b8-c69b-4c8f-9c4c-3e035f4fde49 {
+  reason: 'blocked',
+  issueIdType: 'number',
+  elapsedMs: 206,
+  hasFields: true,
+  descriptionEdited: false
+}
+INFO    2026-12-15T01:46:08.357Z 0b86e24b-bf16-4b37-8348-dc6985930cd4 {
+  reason: 'baseline',
+  issueIdType: 'number',
+  elapsedMs: 338,
+  hasFields: true,
+  descriptionEdited: false
+}
+INFO    2026-12-15T01:46:13.131Z 3d1d8749-3b8d-4bea-8a19-19e2ff869b50 {
+  reason: 'blocked',
+  issueIdType: 'number',
+  elapsedMs: 220,
+  hasFields: true,
+  descriptionEdited: true
+}
+INFO    2026-12-15T01:46:18.060Z 311b64fa-d0d3-42ff-89d4-62d0ba1234f8 {
+  reason: 'blocked',
+  issueIdType: 'number',
+  elapsedMs: 220,
+  hasFields: true,
+  descriptionEdited: false
+}
+INFO    2026-12-15T01:46:52.167Z 71a9f55d-8644-4dbb-82e7-46caf7708126 {
+  reason: 'blocked',
+  issueIdType: 'number',
+  elapsedMs: 287,
+  hasFields: true,
+  descriptionEdited: false
+}

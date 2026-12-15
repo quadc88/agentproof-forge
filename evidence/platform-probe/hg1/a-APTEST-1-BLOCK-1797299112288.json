@@ -1,0 +1,59 @@
+{
+  "at": "2026-12-15T01:45:10.148Z",
+  "profile": "a",
+  "issueKeyOrId": "APTEST-1",
+  "mode": "BLOCK",
+  "accountHash": "85c4c5df163e8c8843c98f2f9c25d006a0ab1acd605784a95cc83053e7f87ca1",
+  "before": {
+    "issueId": "66400",
+    "projectId": "10202",
+    "flags": {
+      "BROWSE_PROJECTS": true,
+      "EDIT_ISSUES": true,
+      "TRANSITION_ISSUES": true,
+      "CREATE_ISSUES": true,
+      "ADMINISTER_PROJECTS": true
+    }
+  },
+  "result": {
+    "issueId": "66400",
+    "projectId": "10202",
+    "flags": {
+      "BROWSE_PROJECTS": true,
+      "EDIT_ISSUES": true,
+      "TRANSITION_ISSUES": true,
+      "CREATE_ISSUES": true,
+      "ADMINISTER_PROJECTS": true
+    },
+    "expectedVersion": 1,
+    "outcomes": [
+      {
+        "winner": "left",
+        "committed": true
+      },
+      {
+        "winner": "right",
+        "committed": false,
+        "code": "CONDITIONAL_CHECK_FAILED",
+        "status": 400
+      }
+    ],
+    "stored": {
+      "allowFixture": false,
+      "descriptionHash": "d4ac7da37eab08f8620abadd1f41ca55cae42b58a5a7542922806e68659912ff",
+      "details": {
+        "nested": {
+          "enabled": true
+        }
+      },
+      "projectId": "10202",
+      "samples": [
+        "one",
+        "two"
+      ],
+      "version": 2,
+      "winner": "left"
+    },
+    "omitted": true
+  }
+}

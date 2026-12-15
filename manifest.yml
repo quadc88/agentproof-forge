@@ -19,6 +19,13 @@ app:
     entities:
     - name: ap-issue-state
       attributes:
+        # Already deployed Stage 1 attributes. Product code never treats them as approval.
+        descriptionHash: { type: string }
+        allowFixture: { type: boolean }
+        winner: { type: string }
+        samples: { type: any }
+        details: { type: any }
+        optional: { type: string }
         issueId:
           type: string
         projectId:
@@ -337,7 +344,7 @@ modules:
         required: true
         description: Issue key or id
   jira:workflowValidator:
-  - key: agentproof-done
+  - key: probe-done
     name: AgentProof Done Gate
     description: Require formal independent verification for tracked issues.
     function: gate

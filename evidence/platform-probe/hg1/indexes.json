@@ -1,0 +1,9 @@
+[
+  {
+    "entityName": "ap-issue-state",
+    "indexName": "by-key (default)",
+    "indexStatus": "ACTIVE",
+    "partition": "None",
+    "range": "key (data key)"
+  }
+]

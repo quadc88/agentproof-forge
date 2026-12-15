@@ -1,0 +1,11 @@
+{
+  "at": "2026-12-15T01:47:45.086Z",
+  "profile": "b",
+  "tools": [
+    "probe-permissions_development",
+    "probe-race_development"
+  ],
+  "issue": "APTEST-2",
+  "error": "MCP_UNAUTHENTICATED: User consent required",
+  "consentOrigin": "https://id.atlassian.com"
+}

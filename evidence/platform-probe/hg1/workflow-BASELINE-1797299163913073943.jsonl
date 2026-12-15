@@ -1,0 +1,15 @@
+{"at": "2026-12-15T01:46:04.948622+00:00", "step": "before", "method": "GET", "status": 200, "ms": 1035, "state": "Backlog", "descriptionHash": "d4ac7da37eab08f8620abadd1f41ca55cae42b58a5a7542922806e68659912ff"}
+{"at": "2026-12-15T01:46:06.039061+00:00", "step": "screen", "method": "GET", "status": 200, "ms": 1090, "transitions": [["11", "Backlog", []], ["21", "Selected for Development", []], ["31", "In Progress", []], ["41", "Done", ["description"]]]}
+{"at": "2026-12-15T01:46:07.037126+00:00", "step": "initial projection", "method": "GET", "status": 404, "ms": 998, "response": {"errors": {}, "errorMessages": ["The property agentproof_projection does not exist."], "httpStatusCode": {"empty": false, "present": true}}}
+{"at": "2026-12-15T01:46:09.123055+00:00", "step": "matching baseline", "method": "POST", "status": 204, "ms": 2086, "response": null}
+{"at": "2026-12-15T01:46:09.966329+00:00", "step": "matching baseline check", "method": "GET", "status": 200, "ms": 843, "state": "Done", "descriptionHash": "d4ac7da37eab08f8620abadd1f41ca55cae42b58a5a7542922806e68659912ff"}
+{"at": "2026-12-15T01:46:10.717765+00:00", "step": "return to Backlog", "method": "POST", "status": 204, "ms": 751, "response": null}
+{"at": "2026-12-15T01:46:11.762337+00:00", "step": "pre-edit", "method": "GET", "status": 200, "ms": 1044, "state": "Backlog", "descriptionHash": "d4ac7da37eab08f8620abadd1f41ca55cae42b58a5a7542922806e68659912ff"}
+{"at": "2026-12-15T01:46:13.314484+00:00", "step": "screen drift", "method": "POST", "status": 400, "ms": 1552, "response": {"errorMessages": ["Probe blocked by stored state, project or description drift."], "errors": {}}}
+{"at": "2026-12-15T01:46:14.157668+00:00", "step": "screen drift check", "method": "GET", "status": 200, "ms": 843, "state": "Backlog", "descriptionHash": "d4ac7da37eab08f8620abadd1f41ca55cae42b58a5a7542922806e68659912ff"}
+{"at": "2026-12-15T01:46:14.569255+00:00", "step": "screen rejected", "method": "GET", "status": 200, "ms": 411, "state": "Backlog", "descriptionHash": "d4ac7da37eab08f8620abadd1f41ca55cae42b58a5a7542922806e68659912ff"}
+{"at": "2026-12-15T01:46:16.066267+00:00", "step": "persist drift", "method": "PUT", "status": 204, "ms": 1497}
+{"at": "2026-12-15T01:46:16.917582+00:00", "step": "verify drift", "method": "GET", "status": 200, "ms": 851, "state": "Backlog", "descriptionHash": "dc710f0c1e4295f31f79b592fcf9411afd5fb5e082f8c9d3c25f5d2bd1bb26fa"}
+{"at": "2026-12-15T01:46:35.994956+00:00", "step": "cleanup", "method": "GET", "status": 200, "ms": 1068, "state": "Backlog", "descriptionHash": "dc710f0c1e4295f31f79b592fcf9411afd5fb5e082f8c9d3c25f5d2bd1bb26fa"}
+{"at": "2026-12-15T01:46:37.420782+00:00", "step": "restore description", "method": "PUT", "status": 204, "ms": 1426}
+{"at": "2026-12-15T01:46:38.452155+00:00", "step": "restored", "method": "GET", "status": 200, "ms": 1031, "state": "Backlog", "descriptionHash": "d4ac7da37eab08f8620abadd1f41ca55cae42b58a5a7542922806e68659912ff"}

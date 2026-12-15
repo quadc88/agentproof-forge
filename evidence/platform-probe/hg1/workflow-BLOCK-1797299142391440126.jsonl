@@ -1,0 +1,15 @@
+{"at": "2026-12-15T01:45:43.236980+00:00", "step": "before", "method": "GET", "status": 200, "ms": 845, "state": "Backlog", "descriptionHash": "d4ac7da37eab08f8620abadd1f41ca55cae42b58a5a7542922806e68659912ff"}
+{"at": "2026-12-15T01:45:44.377614+00:00", "step": "screen", "method": "GET", "status": 200, "ms": 1140, "transitions": [["11", "Backlog", []], ["21", "Selected for Development", []], ["31", "In Progress", []], ["41", "Done", ["description"]]]}
+{"at": "2026-12-15T01:45:45.416622+00:00", "step": "initial projection", "method": "GET", "status": 404, "ms": 1039, "response": {"errors": {}, "errorMessages": ["The property agentproof_projection does not exist."], "httpStatusCode": {"empty": false, "present": true}}}
+{"at": "2026-12-15T01:45:48.514125+00:00", "step": "protected", "method": "POST", "status": 400, "ms": 3097, "response": {"errorMessages": ["Probe blocked by stored state, project or description drift."], "errors": {}}}
+{"at": "2026-12-15T01:45:49.615901+00:00", "step": "protected check", "method": "GET", "status": 200, "ms": 1102, "state": "Backlog", "descriptionHash": "d4ac7da37eab08f8620abadd1f41ca55cae42b58a5a7542922806e68659912ff"}
+{"at": "2026-12-15T01:45:50.576861+00:00", "step": "forge projection", "method": "PUT", "status": 201, "ms": 960}
+{"at": "2026-12-15T01:45:51.437159+00:00", "step": "read forged", "method": "GET", "status": 200, "ms": 860, "response": {"key": "agentproof_projection", "value": {"readyForDone": true}}}
+{"at": "2026-12-15T01:45:53.377406+00:00", "step": "tamper", "method": "POST", "status": 400, "ms": 1940, "response": {"errorMessages": ["Probe blocked by stored state, project or description drift."], "errors": {}}}
+{"at": "2026-12-15T01:45:54.433779+00:00", "step": "tamper check", "method": "GET", "status": 200, "ms": 1056, "state": "Backlog", "descriptionHash": "d4ac7da37eab08f8620abadd1f41ca55cae42b58a5a7542922806e68659912ff"}
+{"at": "2026-12-15T01:45:55.552320+00:00", "step": "delete projection", "method": "DELETE", "status": 204, "ms": 1118}
+{"at": "2026-12-15T01:45:56.582255+00:00", "step": "confirm absence", "method": "GET", "status": 404, "ms": 1030, "response": {"errors": {}, "errorMessages": ["The property agentproof_projection does not exist."], "httpStatusCode": {"empty": false, "present": true}}}
+{"at": "2026-12-15T01:45:57.475619+00:00", "step": "deleted", "method": "POST", "status": 400, "ms": 893, "response": {"errorMessages": ["Probe blocked by stored state, project or description drift."], "errors": {}}}
+{"at": "2026-12-15T01:45:58.510171+00:00", "step": "deleted check", "method": "GET", "status": 200, "ms": 1034, "state": "Backlog", "descriptionHash": "d4ac7da37eab08f8620abadd1f41ca55cae42b58a5a7542922806e68659912ff"}
+{"at": "2026-12-15T01:45:59.525413+00:00", "step": "cleanup", "method": "GET", "status": 200, "ms": 1015, "state": "Backlog", "descriptionHash": "d4ac7da37eab08f8620abadd1f41ca55cae42b58a5a7542922806e68659912ff"}
+{"at": "2026-12-15T01:46:00.743139+00:00", "step": "restored", "method": "GET", "status": 200, "ms": 1217, "state": "Backlog", "descriptionHash": "d4ac7da37eab08f8620abadd1f41ca55cae42b58a5a7542922806e68659912ff"}

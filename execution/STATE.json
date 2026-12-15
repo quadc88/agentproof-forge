@@ -9,8 +9,8 @@
   "platformProbe": {
     "P01_sandboxEligibilityQuotas": "BLOCKED",
     "P02_dualAccountMcp": "BLOCKED",
-    "P03_customEntityConditionalTx": "BLOCKED",
-    "P04_functionWorkflowValidator": "BLOCKED",
+    "P03_customEntityConditionalTx": "PASS",
+    "P04_functionWorkflowValidator": "PASS",
     "P05_operationPermissions": "BLOCKED",
     "P06a_distributionPrerequisites": "BLOCKED"
   },
@@ -38,7 +38,7 @@
       "scope": "Execution sequence only. Implement independent Stage 2 components and local tests while live gates remain BLOCKED. No acceptance waiver or release authority."
     }
   ],
-  "lastUpdated": "2026-12-15T09:21:29+08:00",
+  "lastUpdated": "2026-12-15T09:50:45+08:00",
   "milestones": {
     "M1.1": "BLOCKED",
     "M1.2": "BLOCKED",
@@ -48,7 +48,7 @@
   "localChecks": {
     "typecheck": "PASS",
     "build": "PASS",
-    "vitest": "55 passed under Node 22, including 19 local product integration and policy tests",
+    "vitest": "59 passed",
     "forgeLint": "PASS",
     "manifestAudit": "BLOCKED",
     "T19": "BLOCKED",
@@ -61,8 +61,8 @@
     "deployedCanonicalModules": "PASS",
     "canonicalPlatformDeployment": "PASS",
     "standaloneSdkCompatibility": "BLOCKED",
-    "oauthPolicy": "6 passed including role separation and Level 2 guard",
-    "localReport": "evidence/unit-tests/product-local.txt",
+    "oauthPolicy": "7 passed",
+    "localReport": "evidence/platform-probe/hg1/verification.txt",
     "productForgeLint": "BLOCKED. Exit 1 with zero errors, zero warnings and one major scope approval.",
     "productManifest": "manifest.yml",
     "securityReview": "evidence/security-tests/local-review.md"
@@ -85,7 +85,7 @@
       "status": "UNUSED"
     },
     "file": "probe/manifest.yml",
-    "version": "2.1.0",
+    "version": "2.2.0",
     "product": "Jira",
     "runsOnAtlassian": "ELIGIBLE",
     "entityIndex": "ACTIVE",
@@ -100,16 +100,21 @@
       "APTEST-1",
       "APTEST-2"
     ],
-    "effectivePermissions": "A all five required, B browse only (Jira bulk check)",
-    "workflowControl": "Untracked Done and Description transition succeeded. Protected checks BLOCKED.",
+    "effectivePermissions": "A all five via live MCP. B browse-only via Jira snapshot, live Forge consent pending.",
+    "workflowControl": "P-04 PASS. Protected controls and drift verified. Jira restored. Both fixtures BLOCK.",
     "oauth": {
       "attempts": "CIMD and DCR rejected before callback with Jira-only scope",
       "scope": "read:me read:account offline_access read:jira-work",
       "refreshTokens": "Discarded, no automatic refresh",
-      "sdkDcr": "Both corrected profiles reached sign-in only",
-      "codeExchange": "UNVERIFIED",
-      "manualCallback": "Local hidden input and strict callback tests pass. Live consent BLOCKED."
-    }
+      "sdkDcr": "Both stored profiles connected and listed development tools.",
+      "codeExchange": "Operator confirmed both OAuth exchanges. Both sessions accepted for discovery.",
+      "manualCallback": "Local checks passed. No new authorization requested.",
+      "appConsent": {
+        "A": "Verified by live asUser permission call",
+        "B": "BLOCKED. Separate Forge app consent required."
+      }
+    },
+    "evidence": "evidence/platform-probe/hg1/README.md"
   },
   "registration": {
     "name": "AgentProofProbe",

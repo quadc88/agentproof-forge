@@ -28,7 +28,7 @@ import type {
   Config,
 } from './types/protocol'
 
-type Context = { accountId?: string }
+import { principal, type Caller as Context } from './principal'
 type Input = Record<string, unknown>
 export const operations = [
   'register-acceptance-contract',
@@ -275,6 +275,7 @@ export async function operate(
   panel = false,
   retry = false,
 ): Promise<Reply> {
+  ctx = { accountId: principal(ctx) }
   requireThat(p && typeof p === 'object')
   if (op === NEXT) return listProject(p, ctx, false, db)
   const {

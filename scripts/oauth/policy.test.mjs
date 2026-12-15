@@ -121,3 +121,33 @@ test('level two cannot start before P0, P1 and explicit no-cost authorization', 
   }
   assert.throws(() => agents(gates))
 })
+
+import { permissionLink, developmentTools } from './client.mjs'
+test('allow only development tools and private Atlassian consent origin', () => {
+  const list = {
+    tools: [
+      { name: 'probe-permissions_development' },
+      { name: 'probe-race_development' },
+    ],
+  }
+  const keys = ['probe-permissions', 'probe-race']
+  assert.ok(developmentTools(list, keys))
+  assert.ok(!developmentTools({ ...list, nextCursor: 'more' }, keys))
+  assert.ok(
+    !developmentTools(
+      { tools: [list.tools[0], { name: 'probe-race_production' }] },
+      keys,
+    ),
+  )
+  const msg = 'MCP_UNAUTHENTICATED: User consent required\nConsent URL: '
+  assert.equal(
+    permissionLink(msg + 'https://id.atlassian.com/list'),
+    'https://id.atlassian.com/list',
+  )
+  for (const bad of [
+    'https://id.atlassian.com.example.org/',
+    'https://id.atlassian.com@other.test/',
+    'http://id.atlassian.com/',
+  ])
+    assert.equal(permissionLink(msg + bad), undefined)
+})
