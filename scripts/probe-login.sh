@@ -6,11 +6,12 @@ cd "$(dirname "$0")/oauth"
 case "${1:-both}" in
   a|b) users=("$1") ;;
   both) users=(a b) ;;
-  *) echo 'Usage: bash scripts/probe-login.sh [a|b|both] [--preflight]' >&2; exit 2 ;;
+  *) echo 'Usage: bash scripts/probe-login.sh [a|b|both] [--preflight|--manual|--sdk]' >&2; exit 2 ;;
 esac
 case "${2:-}" in
   --preflight) options=(--preflight) ;;
-  ''|--sdk) options=() ;;
+  ''|--manual) options=(--manual) ;;
+  --sdk) options=() ;;
   *) exit 2 ;;
 esac
 if [[ ! -f node_modules/@modelcontextprotocol/sdk/package.json ]]; then

@@ -36,7 +36,7 @@
       "scope": "Execution sequence only. Implement independent Stage 2 components and local tests while live gates remain BLOCKED. No acceptance waiver or release authority."
     }
   ],
-  "lastUpdated": "2026-12-15T08:46:25+08:00",
+  "lastUpdated": "2026-12-15T09:01:56+08:00",
   "milestones": {
     "M1.1": "BLOCKED",
     "M1.2": "BLOCKED",
@@ -59,7 +59,7 @@
     "deployedCanonicalModules": "PASS",
     "canonicalPlatformDeployment": "PASS",
     "standaloneSdkCompatibility": "BLOCKED",
-    "oauthPolicy": "2 passed",
+    "oauthPolicy": "4 passed",
     "localReport": "evidence/unit-tests/stage2-local.txt"
   },
   "developmentProbe": {
@@ -102,7 +102,8 @@
       "scope": "read:me read:account offline_access read:jira-work",
       "refreshTokens": "Discarded, no automatic refresh",
       "sdkDcr": "Both corrected profiles reached sign-in only",
-      "codeExchange": "UNVERIFIED"
+      "codeExchange": "UNVERIFIED",
+      "manualCallback": "Local hidden input and strict callback tests pass. Live consent BLOCKED."
     }
   },
   "registration": {

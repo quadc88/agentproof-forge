@@ -15,7 +15,10 @@ const metadata = new URL(
 import { scopes, scope, verifyScope, sessionTokens } from './policy.mjs'
 const issuer = 'https://auth.atlassian.com/VCeDsk8ZHncYF1g234fKtc4lNipbBhu3'
 const [profile, flag] = process.argv.slice(2)
+import {callbackCode,hiddenCallback} from './callback.mjs'
 const check = flag === '--preflight'
+const manual = flag === '--manual'
+let restore
 const nonce = () => randomBytes(32).toString('base64url')
 const state = nonce()
 let stage = 'profile'
@@ -67,7 +70,6 @@ const safeFetch = async (input, init) => {
   if (u.pathname.endsWith('/dcr/register')) {
     console.log('DCR HTTP', response.status)
     const data = await response.clone().json()
-    console.log('Public client method', data.token_endpoint_auth_method)
     assert.equal(data.token_endpoint_auth_method, 'none')
     assert.deepEqual(data.redirect_uris, [callback])
     if (data.scope !== undefined) verifyScope(data.scope)
@@ -114,8 +116,8 @@ const opts = {
 }
 
 async function run() {
-  assert.ok(['a', 'b'].includes(profile) && (check || !flag))
-  if (!check) assert.ok(process.stdout.isTTY)
+  assert.ok(['a', 'b'].includes(profile) && (check || manual || !flag))
+  if (!check) assert.ok(process.stdout.isTTY && (!manual || process.stdin.isTTY))
   process.umask(0o077)
   stage = 'loopback bind'
   listener.listen(48831, '127.0.0.1')
@@ -150,6 +152,7 @@ async function run() {
     finish = resolve
   })
   let used = false
+  const validate = raw => callbackCode(raw,{callback,state,issuer,verifier,challenge:expected.code_challenge})
   listener.on('request', (req, res) => {
     res.setHeader('Cache-Control', 'no-store')
     res.setHeader('Referrer-Policy', 'no-referrer')
@@ -164,22 +167,16 @@ async function run() {
       req.url?.split('?')[0] !== '/callback'
     )
       return bad()
-    const p = new URL(req.url, callback).searchParams
-    if (
-      p.getAll('state').length !== 1 ||
-      p.get('state') !== state ||
-      (p.has('iss') && p.get('iss') !== issuer)
-    )
-      return bad()
-    if (p.has('error')) {
-      used = true
-      res.end('Authorization declined. Return to terminal.')
+    const accepted = validate(callback+req.url.slice('/callback'.length))
+    if (accepted === undefined) return bad()
+    if (accepted === null) {
+      used=true
+      res.end('Authorization declined.')
       return finish(null)
     }
-    if (p.getAll('code').length !== 1 || !p.get('code')) return bad()
     used = true
     res.end('Callback received. Check the local terminal for exchange status.')
-    finish(p.get('code'))
+    finish(accepted)
   })
   stage = 'callback and sign-in preflight'
   const ready = new URL('/ready',callback)
@@ -224,16 +221,15 @@ async function run() {
   }
   assert.ok(process.stdout.isTTY)
   stage = 'browser consent'
-  console.log('Check '+ready.href+' in the browser first. Stop if profile '+profile.toUpperCase()+' is not shown.')
-  console.log(
-    'Open locally in browser profile ' +
-      profile.toUpperCase() +
-      '. Use the verified browser. Do not share this URL.\n' +
-      authorization.href,
-  )
+  if (manual) {
+    restore=hiddenCallback(process.stdin,validate,finish)
+    console.log('Profile '+profile.toUpperCase()+': open the private URL below in its own browser profile. If loopback does not connect, paste the complete redirected 127.0.0.1 URL here and press Enter. Input is hidden.')
+  } else console.log('Profile '+profile.toUpperCase()+': confirm '+ready.href+' in the local browser first.')
+  console.log(authorization.href)
   const timer = setTimeout(() => finish(null), 600000)
   const code = await completion
   clearTimeout(timer)
+  restore?.();restore=undefined
   assert.ok(code)
   stage = 'code exchange'
   assert.equal(
@@ -264,6 +260,7 @@ try {
   console.error('Stopped at ' + stage + '. Keep login URLs and callbacks private.')
   process.exitCode = 1
 } finally {
+  restore?.()
   listener.close()
   listener.closeAllConnections()
 }

@@ -2,15 +2,9 @@
 
 SEQ-01 allows independent Stage 2 implementation and local tests. Live acceptance remains BLOCKED. The demo site, APTEST configuration and External MCP exposure are already set up. [Corrected preflight](../evidence/platform-probe/oauth/v2/README.md)
 
-1. Use a private terminal on the computer running your browser. If the repository is on a remote SSH host, connect from the browser computer with `ssh -o ExitOnForwardFailure=yes -L 127.0.0.1:48831:127.0.0.1:48831 user@host` using your own SSH destination. Keep this connection open. Do not publish the port.
-2. From the repository run once with Node 22.
-
-```bash
-bash scripts/probe-login.sh both
-```
-
-3. For A, check http://127.0.0.1:48831/ready in the same browser. Confirm profile A appears, then open the fresh authorization URL from the terminal. Select only one-atlas-vrjv.atlassian.net and AgentProofProbe. Review read:me, read:account, offline_access and read:jira-work. After the terminal confirms exchange, repeat for B in B's independent browser profile. No code copying. If B alone fails, use `bash scripts/probe-login.sh b` when retrying. Stop on unexpected access or costs.
-4. Report the result promptly. Share only stage, time and error code on failure. Never send URLs, callbacks, tokens or session files. Refresh tokens are discarded. Access sessions expire.
+1. In a private interactive Bash terminal on the repository host run `bash scripts/probe-login.sh both`. Node 22 is required on that host only. Do not record the terminal.
+2. Open A’s fresh link in A’s browser profile. Choose only one-atlas-vrjv.atlassian.net and AgentProofProbe. Confirm read:me, read:account, offline_access and read:jira-work. If the browser cannot connect to 127.0.0.1 after consent, copy the full address from the address bar into the waiting hidden prompt and press Enter. Clear the clipboard. If the callback completes automatically, no paste is needed.
+3. Repeat for B in B’s own browser profile after A’s exchange succeeds. Stop on unexpected access, cost prompts or provider errors. Report stage, time and error code only. No Windows tools, SSH forwarding or posting callbacks in chat. Refresh tokens are discarded.
 
 ## Autonomous resume
 
@@ -23,3 +17,5 @@ M2.1 is implemented locally in src/types and src/core. Contract extraction recog
 M2.2 and M2.3 have partial local implementations in src/services. The Jira resolver uses asUser before project configuration access. The authorization callback must derive cache identity from trusted context. No Stage 2 handler is connected to the probe deployment. [Local report](../evidence/unit-tests/stage2-local.txt) includes mocks for Jira response handling and local assertions for concurrency preconditions. No platform pass is implied.
 
 Next integration work includes the Custom Entity repository and conditional writes for state, run and cache, real conflict mapping, Jira side effects and live role checks. Preserve APTEST probe data isolation. Do not substitute the Stage 1 fixture for product state.
+
+Manual callback update: the default helper accepts the full redirected loopback URL in hidden terminal input. No forwarding is needed. Never share the URL in chat.
