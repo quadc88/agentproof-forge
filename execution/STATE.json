@@ -36,7 +36,7 @@
       "scope": "Execution sequence only. Implement independent Stage 2 components and local tests while live gates remain BLOCKED. No acceptance waiver or release authority."
     }
   ],
-  "lastUpdated": "2026-12-15T08:39:56+08:00",
+  "lastUpdated": "2026-12-15T08:46:25+08:00",
   "milestones": {
     "M1.1": "BLOCKED",
     "M1.2": "BLOCKED",
@@ -46,7 +46,7 @@
   "localChecks": {
     "typecheck": "PASS",
     "build": "PASS",
-    "vitest": "11 passed on Node 22 for 2.1.0",
+    "vitest": "36 passed under Node 22",
     "forgeLint": "PASS",
     "manifestAudit": "BLOCKED",
     "T19": "BLOCKED",
@@ -58,7 +58,9 @@
     "canonicalSdkAudit": "BLOCKED",
     "deployedCanonicalModules": "PASS",
     "canonicalPlatformDeployment": "PASS",
-    "standaloneSdkCompatibility": "BLOCKED"
+    "standaloneSdkCompatibility": "BLOCKED",
+    "oauthPolicy": "2 passed",
+    "localReport": "evidence/unit-tests/stage2-local.txt"
   },
   "developmentProbe": {
     "deployment": "DEPLOYED",
@@ -114,6 +116,9 @@
     "probeRuntime": "nodejs22.x"
   },
   "parallelLocalWork": {
-    "M2.1": "IN_PROGRESS"
+    "M2.1": "Implemented and locally tested. No live acceptance credit.",
+    "M2.2": "Partial. Lease rules, replay preparation and outbox reducer. Atomic persistence and Jira dispatcher outstanding.",
+    "M2.3": "Partial. User Jira resolver, authorization, cross-project invalidation logic. Live integration outstanding.",
+    "M2.5": "Partial local tests only. Full matrix BLOCKED."
   }
 }

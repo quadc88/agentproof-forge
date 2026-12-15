@@ -1,0 +1,125 @@
+2026-12-15T08:46:03+08:00
+
+> agentproof-forge@0.0.1 typecheck
+> tsc --noEmit
+
+
+> agentproof-forge@0.0.1 build
+> tsc
+
+
+> agentproof-forge@0.0.1 test
+> vitest run --dir test --reporter=verbose
+
+
+ RUN  v5.1.2 /home/agentproof/projects/agentproof-forge
+
+ ✓ test/access.test.ts > T-16 blocked Jira access prevents every storage read 8ms
+ ✓ test/access.test.ts > consent error 401 never retries as app 1ms
+ ✓ test/access.test.ts > consent error 403 never retries as app 1ms
+ ✓ test/access.test.ts > T-03 uses immutable IDs and empty default roles after Jira resolution 5ms
+stdout | test/probe.test.ts > validator denies read failure
+{
+  reason: 'entity-read',
+  issueIdType: 'string',
+  elapsedMs: 0,
+  hasFields: true,
+  descriptionEdited: false
+}
+
+ ✓ test/core.test.ts > contract and payload boundaries > ADF marks, lists and breaks preserve requirement text 4ms
+ ✓ test/core.test.ts > contract and payload boundaries > T-18 secret values cannot reach a record or an error message 4ms
+ ✓ test/core.test.ts > contract and payload boundaries > T-18 nesting, UTF-8 and collection limits 2ms
+ ✓ test/core.test.ts > identity and leases > T-01 both transports reject self-certification regardless of label 2ms
+ ✓ test/core.test.ts > identity and leases > T-02 admin without the verifier role cannot vote 1ms
+ ✓ test/core.test.ts > identity and leases > T-03 and T-16 resolve access before exposing records 1ms
+ ✓ test/core.test.ts > identity and leases > T-07 local second claim denied even for same account 1ms
+ ✓ test/core.test.ts > identity and leases > T-08 lease boundaries, renewal and release 4ms
+ ✓ test/core.test.ts > identity and leases > T-09 permission recheck precedes replay, account isolation and payload binding 5ms
+ ✓ test/core.test.ts > formal and demo outcomes > T-04 strict cannot downgrade 1ms
+ ✓ test/core.test.ts > formal and demo outcomes > T-05 demo stays watermarked and cannot pass Done 2ms
+ ✓ test/core.test.ts > formal and demo outcomes > T-06, T-11 authoritative gate checks both live and transition edits 2ms
+ ✓ test/core.test.ts > formal and demo outcomes > T-10 stale run, hash, version, or commit cannot count 3ms
+ ✓ test/core.test.ts > formal and demo outcomes > T-12 move requires destination access and invalidates approval 1ms
+ ✓ test/core.test.ts > formal and demo outcomes > T-13 fabricated digest is E1 only, malformed PASS fails 1ms
+ ✓ test/core.test.ts > formal and demo outcomes > T-17 five failed attempts escalate and close leases 2ms
+ ✓ test/core.test.ts > T-14 and T-15 ambiguous dispatch cannot become a blind retry 1ms
+ ✓ test/core.test.ts > T-03 browse cannot change project policy or dispatch remediation 0ms
+ ✓ test/core.test.ts > records reject a verdict whose binding differs from stored E1 1ms
+ ✓ test/core.test.ts > duplicate requirements and nonzero test runs are not evidence of complete delivery 0ms
+ ✓ test/core.test.ts > outbox grouping and historical approval bounds 1ms
+stdout | test/probe.test.ts > validator normalizes numeric Jira IDs and rejects unsafe numbers
+{
+  reason: 'untracked',
+  issueIdType: 'number',
+  elapsedMs: 0,
+  hasFields: false,
+  descriptionEdited: false
+}
+
+stdout | test/probe.test.ts > validator normalizes numeric Jira IDs and rejects unsafe numbers
+{
+  reason: 'issue-id',
+  issueIdType: 'number',
+  elapsedMs: 0,
+  hasFields: false,
+  descriptionEdited: false
+}
+
+stdout | test/probe.test.ts > validator normalizes numeric Jira IDs and rejects unsafe numbers
+{
+  reason: 'issue-id',
+  issueIdType: 'number',
+  elapsedMs: 0,
+  hasFields: false,
+  descriptionEdited: false
+}
+
+stdout | test/probe.test.ts > validator normalizes numeric Jira IDs and rejects unsafe numbers
+{
+  reason: 'issue-id',
+  issueIdType: 'number',
+  elapsedMs: 0,
+  hasFields: false,
+  descriptionEdited: false
+}
+
+ ✓ test/probe.test.ts > description key order is stable, live and transition drift each deny 4ms
+ ✓ test/probe.test.ts > UTF-8 ceiling includes JSON quotes 3ms
+ ✓ test/probe.test.ts > missing identity cannot reach Jira 2ms
+ ✓ test/probe.test.ts > browse-only permission flags stop the race before storage 3ms
+ ✓ test/probe.test.ts > validator denies read failure 2ms
+ ✓ test/probe.test.ts > T-19 probe subset only: approved tag, two actions, wiring and egress 5ms
+ ✓ test/probe.test.ts > reject injected external access, licensing, remotes and providers 3ms
+ ✓ test/probe.test.ts > no Forge LLM imports or dependencies 2ms
+ ✓ test/probe.test.ts > development manifest differs only by the temporary metadata omission 4ms
+ ✓ test/probe.test.ts > the probe keeps the frozen runtime and interpolates the registered identity 1ms
+ ✓ test/probe.test.ts > validator normalizes numeric Jira IDs and rejects unsafe numbers 2ms
+
+ Test Files  3 passed (3)
+      Tests  36 passed (36)
+   Start at  08:46:06
+   Duration  285ms (transform 42%, import 31%, tests 24%, worker 3%)
+
+TAP version 13
+# Subtest: require all base scopes and only read access to Jira
+ok 1 - require all base scopes and only read access to Jira
+  ---
+  duration_ms: 2.93595
+  type: 'test'
+  ...
+# Subtest: drop refresh, ID tokens and unrelated response fields before storage
+ok 2 - drop refresh, ID tokens and unrelated response fields before storage
+  ---
+  duration_ms: 3.74415
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 55.470559

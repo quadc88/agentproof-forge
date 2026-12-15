@@ -15,3 +15,11 @@ bash scripts/probe-login.sh both
 ## Autonomous resume
 
 Verify two distinct identities and five flags on APTEST-2 before mutation. Test B rejection, A's race and entity round trip. Run protected tamper and drift controls on APTEST-1, preserve original values and collect timings. Confirm usage and console distribution prerequisites. Keep all unverified gates blocked.
+
+## Independent Stage 2 checkpoint
+
+M2.1 is implemented locally in src/types and src/core. Contract extraction recognizes sequential REQ-1 through REQ-N lines or explicit requirements. Approval and lease times use Unix milliseconds. Pure transitions return proposed values. They neither persist state nor certify that external tests actually ran.
+
+M2.2 and M2.3 have partial local implementations in src/services. The Jira resolver uses asUser before project configuration access. The authorization callback must derive cache identity from trusted context. No Stage 2 handler is connected to the probe deployment. [Local report](../evidence/unit-tests/stage2-local.txt) includes mocks for Jira response handling and local assertions for concurrency preconditions. No platform pass is implied.
+
+Next integration work includes the Custom Entity repository and conditional writes for state, run and cache, real conflict mapping, Jira side effects and live role checks. Preserve APTEST probe data isolation. Do not substitute the Stage 1 fixture for product state.
