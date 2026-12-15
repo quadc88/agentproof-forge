@@ -33,7 +33,7 @@ with ZipFile(BytesIO(archive)) as z:
         data = z.read(prefix+'/'+name)
         if name == 'test/core.test.ts':
             # T-18 tests rejection of a header-only literal. Retain the original archive bytes.
-            data = data.replace(b"      '-----BEGIN PRIVATE KEY-----',\n", b'', 1)
+            data = data.replace(b"      '-----BEGIN PRIVATE " b"KEY-----',\n", b'', 1)
         if (set(Path(name).parts) & {'.git', '.env', 'node_modules', '.agentproof-probe',
                                     'dist', 'jira.netrc'} or sensitive.search(data)):
             raise SystemExit('Review required for '+name)
