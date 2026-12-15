@@ -11,13 +11,11 @@ const adf = (text: string) => ({
   content: [{ type: 'paragraph', content: [{ type: 'text', text }] }],
 })
 const post = (path: ReturnType<typeof route>, body: unknown) =>
-  api
-    .asUser()
-    .requestJira(path, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(body),
-    })
+  api.asUser().requestJira(path, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+  })
 const label = (item: Remediation) => 'ap-rem-' + item.remediationId
 const validKey = (key: unknown): key is string =>
   typeof key === 'string' && /^[A-Z][A-Z0-9_]*-[1-9]\d*$/.test(key)
@@ -44,14 +42,30 @@ export async function search(s: State, item: Remediation): Promise<string[]> {
 }
 
 async function create(s: State, item: Remediation) {
-  const types = await jiraGet(
-    route`/rest/api/3/issue/createmeta/${s.projectId}/issuetypes?maxResults=100`,
-  )
+  let types
+  try {
+    types = await jiraGet(
+      route`/rest/api/3/issue/createmeta/${s.projectId}/issuetypes?maxResults=100`,
+    )
+  } catch {
+    return {
+      ...item,
+      status: 'FAILED_RECOVERABLE' as const,
+      lastError: 'CREATE_METADATA',
+      updatedAt: Date.now(),
+    }
+  }
   const options: { id: string; name: string; subtask: boolean }[] =
     types.issueTypes ?? types.values ?? []
   const type =
     options.find((t) => t.subtask) ?? options.find((t) => t.name === 'Task')
-  requireThat(type && /^\d+$/.test(type.id), 'NO_REMEDIATION_TYPE', 422)
+  if (!type || !/^\d+$/.test(type.id))
+    return {
+      ...item,
+      status: 'FAILED_RECOVERABLE' as const,
+      lastError: 'NO_REMEDIATION_TYPE',
+      updatedAt: Date.now(),
+    }
   const fields = {
     project: { id: s.projectId },
     issuetype: { id: type.id },
@@ -60,6 +74,7 @@ async function create(s: State, item: Remediation) {
     description: adf(item.failureReason + ' — ' + item.passCriteria),
     ...(type.subtask ? { parent: { id: s.issueId } } : {}),
   }
+  // No create request was sent if metadata resolution failed.
   const response = await post(route`/rest/api/3/issue`, { fields })
   if (!response.ok)
     return reconcile(

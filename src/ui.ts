@@ -33,4 +33,19 @@ for (const name of ['status', 'review', 'record', 'board', 'config']) {
     }),
   )
 }
-export const handler = resolver.getDefinitions()
+const resolve = resolver.getDefinitions()
+
+// Reject a missing trusted principal before dispatch, including on cache hits.
+export async function handler(...args: Parameters<typeof resolve>) {
+  const [request, runtime] = args
+  const principal = runtime?.principal as { accountId?: unknown } | undefined
+  if (typeof principal?.accountId !== 'string' || !principal.accountId.trim())
+    return { statusCode: 403, error: 'UNAUTHORIZED_JIRA_PERMISSION' }
+  if (
+    !['status', 'review', 'record', 'board', 'config'].includes(
+      request.call.functionKey,
+    )
+  )
+    return { statusCode: 400, error: 'INVALID_INPUT' }
+  return resolve(...args)
+}

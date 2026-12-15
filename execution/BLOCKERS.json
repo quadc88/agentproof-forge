@@ -14,7 +14,7 @@
     {
       "id": "HG1",
       "status": "BLOCKED",
-      "reason": "CIMD and DCR failed before callback. Corrected four-scope SDK sign-in preflight verified only. Both independent exchanges and console checks outstanding."
+      "reason": "Corrected four-scope OAuth and hidden callback tested locally. Both independent consents, exchanges and live profile verification remain BLOCKED. See execution/HANDOFF.md."
     },
     {
       "id": "M1.4",

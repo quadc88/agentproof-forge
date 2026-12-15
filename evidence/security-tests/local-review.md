@@ -1,0 +1,7 @@
+# Local Forge security review • SEQ-01
+
+The [scanner summary](static-analysis-summary.json) and raw [FSRT](fsrt.json) and [OpenGrep](opengrep.json) results cover the local checkout. FSRT reported zero findings. Its log warned about loop targets and Jira API type resolution. Static coverage is incomplete.
+
+OpenGrep reported two errors for child_process imports and two warnings for filesystem imports. All four are in reference-runner/run.mjs or reference-runner/agents.mjs. The Forge sandbox rules assume these files execute inside deployed functions. They are host-only executables. The esbuild dependency graph test checks every manifest entry point and the copy resource. All bundled project sources must reside under src, and external imports must match a fixed allowlist. None can import the runner, Node filesystem, child processes or OAuth helper. The host runner uses fixed executable arguments without a shell and a temporary workspace. The optional agent path is gated. These findings are retained for review.
+
+The [integration suite](../integration-tests/handlers-local.txt) tests runtime principal binding, self-certification, permission revocation, competing leases, stale commits, uncertain creates and property tampering with simulated adapters. The read-only Jira lookup for APTEST-2 matched issue 66401 in project 10202. Administrative REST access provides no independent MCP proof. Live identities, storage isolation, workflow enforcement, UI clipboard behavior and cost headroom remain unverified.

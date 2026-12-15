@@ -10,12 +10,12 @@ See [Human Gate 1](HANDOFF.md). Registration, authenticated lint, operator usage
 SEQ-01 (operator approved 2026-12-15) permits independent Stage 2 code and local tests while Stage 1 live gates remain blocked. No acceptance criteria changed.
 
 ## Stage 2 — Autonomous MVP Development (`P0` -> `P1` -> `P1+`)
-[Local checkpoint](../evidence/unit-tests/stage2-local.txt) covers the pure core and portions of M2.2, M2.3 and M2.5. Platform-dependent acceptance remains BLOCKED.
+[Local tests](../evidence/unit-tests/product-local.txt) and [integration results](../evidence/integration-tests/handlers-local.txt) cover M2.1–M2.7 locally. Checkboxes for implementation alone do not grant acceptance. MCP-10, the standalone SDK audit and all live gates remain BLOCKED.
 
 ### Track A: `P0` Mandatory Core & Level 1 Runner
 - [x] **M2.1 [P0]** Implement `src/types/protocol.ts` and pure deterministic core (`adfParser`, `contractExtractor`, `antiGamingEngine`, `stateMachine`, `recordBuilder`, payload size guards).
-- [ ] **M2.2 [P0]** Implement Custom Entity Store repository (`entityStore.ts` keyed by immutable `issueId`/`projectId`), atomic authenticated `idempotencyService.ts`, closed Lease manager, and `outboxReconciler.ts` (`DISPATCHING` expiry -> `UNKNOWN`, JQL polling without blind retry, `RECONCILIATION_ANOMALY`, `MANUAL_RECOVERY_REQUIRED`).
-- [ ] **M2.3 [P0]** Implement operation-level `authzService.ts` (`asUser()` `/mypermissions` + `ap-project-config`), cross-project move detection/invalidation, and `jiraClient.ts`.
+- [x] **M2.2 [P0]** Implement Custom Entity Store repository (`entityStore.ts` keyed by immutable `issueId`/`projectId`), atomic authenticated `idempotencyService.ts`, closed Lease manager, and `outboxReconciler.ts` (`DISPATCHING` expiry -> `UNKNOWN`, JQL polling without blind retry, `RECONCILIATION_ANOMALY`, `MANUAL_RECOVERY_REQUIRED`).
+- [x] **M2.3 [P0]** Implement operation-level `authzService.ts` (`asUser()` `/mypermissions` + `ap-project-config`), cross-project move detection/invalidation, and `jiraClient.ts`.
 - [ ] **M2.4 [P0]** Implement all 8 `rovo:mcp` handlers (`mcpActions.ts`) + function-based `jira:workflowValidator` (`workflowValidator.ts`).
 - [ ] **M2.5 [P0]** Implement & pass complete Vitest suite covering `T-01`..`T-19`; save raw reports to `evidence/unit-tests/` and `evidence/integration-tests/`.
 - [ ] **M2.6 [P0]** Build `demo-target-repo/` and **Level 1 Protocol Runner** (`reference-runner/`); deploy to dev site, execute live dual-account end-to-end & security tamper suite (`T-01`, `T-02`, `T-03`, `T-05`, `T-06`, `T-07`, `T-11`, `T-16`, `T-20 Level 1`), and save raw logs to `evidence/live-tests/` and `evidence/security-tests/`.

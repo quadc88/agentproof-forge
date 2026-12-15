@@ -20,3 +20,6 @@ fi
 for user in "${users[@]}"; do
   node login.mjs "$user" "${options[@]}"
 done
+if [[ ${1:-both} == both && ${2:-} != --preflight ]]; then
+  node --input-type=module -e "import {verify} from './verify.mjs';verify().catch(()=>{console.error('Stopped during read-only profile verification. Keep sessions private.');process.exitCode=1})"
+fi

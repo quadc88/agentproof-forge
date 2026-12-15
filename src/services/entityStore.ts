@@ -48,7 +48,8 @@ function encode(value: unknown) {
   return JSON.stringify(entity(value))
 }
 function decode<T>(row: { data: string } | undefined): T | undefined {
-  if (!row) return undefined
+  if (row === undefined) return undefined
+  requireThat(row && typeof row.data === 'string', 'CORRUPT_STATE', 503)
   return JSON.parse(row.data) as T
 }
 export async function commit(change: Commit) {
@@ -169,14 +170,39 @@ export const store: Repository = {
     return state
   },
   async config(id) {
-    return decode<Config>(
-      await kvs.entity<{ data: string }>(names.config).get(id),
+    const row = await kvs
+      .entity<{ version: number; data: string }>(names.config)
+      .get(id)
+    if (row === undefined) return undefined
+    const config = decode<Config>(row)
+    requireThat(
+      config &&
+        config.projectId === id &&
+        config.version === row.version &&
+        Array.isArray(config.builderAccountIds) &&
+        Array.isArray(config.verifierAccountIds) &&
+        Array.isArray(config.contractAdminAccountIds),
+      'CORRUPT_CONFIG',
+      503,
     )
+    return config
   },
   async run(id, n) {
-    return decode<Run>(
-      await kvs.entity<{ data: string }>(names.run).get(runKey(id, n)),
+    const row = await kvs
+      .entity<{ runId: string; finalized: boolean; data: string }>(names.run)
+      .get(runKey(id, n))
+    if (row === undefined) return undefined
+    const run = decode<Run>(row)
+    requireThat(
+      run &&
+        run.issueId === id &&
+        run.runNumber === n &&
+        run.runId === row.runId &&
+        !!run.verdict === row.finalized,
+      'CORRUPT_RUN',
+      503,
     )
+    return run
   },
   async cache(key) {
     return decode<Entry<Reply>>(

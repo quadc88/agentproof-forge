@@ -25,6 +25,12 @@ export function gateAllows(
       a.runNumber !== s.latestRunNumber ||
       a.contractVersion !== c.version ||
       a.contractHash !== c.contractHash ||
+      !a.runId ||
+      !a.repoId ||
+      !/^[a-f0-9]{40}$/.test(a.gitCommitSha) ||
+      !Number.isSafeInteger(a.runNumber) ||
+      a.runNumber < 1 ||
+      !/^[a-f0-9]{64}$/.test(c.contractHash) ||
       !a.builderAccountId ||
       !a.verifierAccountId ||
       a.builderAccountId === a.verifierAccountId
@@ -53,6 +59,12 @@ export function gateAllows(
 
 export function record(s: State, x: Access, description: unknown, runs: Run[]) {
   authorize(s, x)
+  requireThat(
+    !s.contract.derivedFromDescription ||
+      digest(description) === s.contract.sourceDescriptionHash,
+    'RECORD_UNAVAILABLE',
+    409,
+  )
   const demo = s.protectionMode === 'DEMO_SANDBOX'
   const proof = demo ? s.demoVerification : s.activeApproval
   requireThat(

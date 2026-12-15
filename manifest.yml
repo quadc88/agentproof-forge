@@ -170,17 +170,7 @@ modules:
         title: Lease id
         type: string
         required: false
-        description: Lease id
-      RENEW:
-        title: ' r e n e w'
-        type: string
-        required: true
-        description: ' r e n e w'
-      RELEASE:
-        title: ' r e l e a s e'
-        type: string
-        required: true
-        description: ' r e l e a s e'
+        description: Required when renewing or releasing a lease
       leaseTtlSeconds:
         title: Lease ttl seconds
         type: integer

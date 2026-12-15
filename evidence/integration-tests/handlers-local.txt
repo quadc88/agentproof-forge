@@ -5,16 +5,36 @@
 
  RUN  v5.1.2 /home/agentproof/projects/agentproof-forge
 
- ✓ test/product.test.ts > T-01/02/06/09/11/12/15 authenticated flow, property ignored, gate fail closed 17ms
+stdout | test/product.test.ts > local protocol loop runs Git, failing test, fix, independent checkout and eight handlers
+{"gitCommitSha":"e08d71ae037fc53bf0332977c4d650ddfc2ff882","changedFilesJson":"[\"package.json\",\"shipping.test.ts\",\"shipping.ts\"]","testCommand":"npm test","exitCode":1,"testsPassed":2,"testsFailed":1,"testsSkipped":0,"logSha256":"62fa7cf26e9dc7bc8ed0c0992a3fc358eb4a86d4ef6c4588e361e9b0e64a7867","testOutputExcerpt":"REQ-1 charge 500 cents below the threshold passed\nREQ-2 free shipping from 5000 cents inclusive failed\nREQ-3 reject negative or fractional cents passed","requirementProofsJson":"[{\"reqId\":\"REQ-1\",\"note\":\"REQ-1 charge 500 cents below the threshold · passed\"},{\"reqId\":\"REQ-2\",\"note\":\"REQ-2 free shipping from 5000 cents inclusive · failed\"},{\"reqId\":\"REQ-3\",\"note\":\"REQ-3 reject negative or fractional cents · passed\"}]"}
+
+stdout | test/product.test.ts > local protocol loop runs Git, failing test, fix, independent checkout and eight handlers
+{"gitCommitSha":"cfb56b1ac8beed5c4305408bc442e0f7610eaadc","changedFilesJson":"[\"shipping.ts\"]","testCommand":"npm test","exitCode":0,"testsPassed":3,"testsFailed":0,"testsSkipped":0,"logSha256":"da8e071aff16ef799850ab2dff6f9e9dac57383da6535f4212ebcaf8c01ad419","testOutputExcerpt":"REQ-1 charge 500 cents below the threshold passed\nREQ-2 free shipping from 5000 cents inclusive passed\nREQ-3 reject negative or fractional cents passed","requirementProofsJson":"[{\"reqId\":\"REQ-1\",\"note\":\"REQ-1 charge 500 cents below the threshold · passed\"},{\"reqId\":\"REQ-2\",\"note\":\"REQ-2 free shipping from 5000 cents inclusive · passed\"},{\"reqId\":\"REQ-3\",\"note\":\"REQ-3 reject negative or fractional cents · passed\"}]"}
+
+stdout | test/product.test.ts > local protocol loop runs Git, failing test, fix, independent checkout and eight handlers
+{"gitCommitSha":"cfb56b1ac8beed5c4305408bc442e0f7610eaadc","changedFilesJson":"[\"shipping.ts\"]","testCommand":"npm test","exitCode":0,"testsPassed":3,"testsFailed":0,"testsSkipped":0,"logSha256":"1752189edb7c02e4aab32dd6eb10a619347383c09cd0569eead16f3998a677df","testOutputExcerpt":"REQ-1 charge 500 cents below the threshold passed\nREQ-2 free shipping from 5000 cents inclusive passed\nREQ-3 reject negative or fractional cents passed","requirementProofsJson":"[{\"reqId\":\"REQ-1\",\"note\":\"REQ-1 charge 500 cents below the threshold · passed\"},{\"reqId\":\"REQ-2\",\"note\":\"REQ-2 free shipping from 5000 cents inclusive · passed\"},{\"reqId\":\"REQ-3\",\"note\":\"REQ-3 reject negative or fractional cents · passed\"}]"}
+
+ ✓ test/product.test.ts > T-01/02/06/09/11/12/15 authenticated flow, property ignored, gate fail closed 16ms
  ✓ test/product.test.ts > T-03/16 permission revocation before cache or state read 2ms
  ✓ test/product.test.ts > T-07 local competing conditional writes 1ms
  ✓ test/product.test.ts > T-14/15 ambiguous dispatch, bounded polls, no repeat create 3ms
- ✓ test/product.test.ts > T-19 product manifest is Jira only with eight concise actions 19ms
+ ✓ test/product.test.ts > T-19 product manifest is Jira only with eight concise actions 29ms
  ✓ test/product.test.ts > transport preserves frozen report fields and rejects identity or lease overrides 2ms
  ✓ test/product.test.ts > identical concurrent requests receive one lease receipt 1ms
  ✓ test/product.test.ts > T-15 fallback link fails separately from confirmed creation 2ms
+ ✓ test/product.test.ts > T-19 every declared action maps to a product handler 11ms
+ ✓ test/product.test.ts > local protocol loop runs Git, failing test, fix, independent checkout and eight handlers 1587ms
+ ✓ test/product.test.ts > T-05 demo UI never clears gate 2ms
+ ✓ test/product.test.ts > T-04/08/13 deny missing lease, invalid reproduction and downgrade 2ms
+ ✓ test/product.test.ts > T-17 fifth failed submission closes the lease and blocks discovery 4ms
+ ✓ test/product.test.ts > missing or corrupt storage metadata cannot authorize a protected issue 0ms
+ ✓ test/product.test.ts > UI resolver ignores payload principal and target, rejects self and respects another verifier lease 5ms
+ ✓ test/product.test.ts > T-14 duplicate JQL matches stop reconciliation and never retry creation 1ms
+ ✓ test/product.test.ts > T-03/15 missing creation permission is recoverable and never calls Jira create 1ms
+ ✓ test/product.test.ts > UI requires a trusted runtime principal and a registered method 0ms
+ ✓ test/product.test.ts > Forge entry points cannot bundle local runners, OAuth or host process and filesystem APIs 44ms
 
  Test Files  1 passed (1)
-      Tests  8 passed (8)
-   Start at  09:12:36
-   Duration  221ms (tests 40%, import 40%, transform 18%, worker 3%)
+      Tests  19 passed (19)
+   Start at  09:20:41
+   Duration  1.90s (tests 95%, import 3%, transform 1%)

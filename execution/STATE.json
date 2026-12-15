@@ -20,7 +20,9 @@
   "priorityGates": {
     "P0_coreAndLevel1Runner": "BLOCKED",
     "P1_uiAndExports": "BLOCKED",
-    "P1_plus_level2CodexRunner": "PENDING_P0_AND_P1"
+    "P1_plus_level2CodexRunner": "PENDING_P0_AND_P1",
+    "productDevelopmentAuthorized": false,
+    "level2NoCostAuthorized": false
   },
   "authorizedScopeExceptions": [
     {
@@ -36,7 +38,7 @@
       "scope": "Execution sequence only. Implement independent Stage 2 components and local tests while live gates remain BLOCKED. No acceptance waiver or release authority."
     }
   ],
-  "lastUpdated": "2026-12-15T09:12:31+08:00",
+  "lastUpdated": "2026-12-15T09:21:29+08:00",
   "milestones": {
     "M1.1": "BLOCKED",
     "M1.2": "BLOCKED",
@@ -46,7 +48,7 @@
   "localChecks": {
     "typecheck": "PASS",
     "build": "PASS",
-    "vitest": "36 passed under Node 22",
+    "vitest": "55 passed under Node 22, including 19 local product integration and policy tests",
     "forgeLint": "PASS",
     "manifestAudit": "BLOCKED",
     "T19": "BLOCKED",
@@ -59,13 +61,16 @@
     "deployedCanonicalModules": "PASS",
     "canonicalPlatformDeployment": "PASS",
     "standaloneSdkCompatibility": "BLOCKED",
-    "oauthPolicy": "4 passed",
-    "localReport": "evidence/unit-tests/stage2-local.txt"
+    "oauthPolicy": "6 passed including role separation and Level 2 guard",
+    "localReport": "evidence/unit-tests/product-local.txt",
+    "productForgeLint": "BLOCKED. Exit 1 with zero errors, zero warnings and one major scope approval.",
+    "productManifest": "manifest.yml",
+    "securityReview": "evidence/security-tests/local-review.md"
   },
   "developmentProbe": {
     "deployment": "DEPLOYED",
     "purpose": "Canonical Stage 1 development probes only",
-    "preferredManifest": "manifest.yml",
+    "preferredManifest": "probe/manifest.yml",
     "usageAndCosts": "Operator observed zero usage and charges at approximately 11:40 MYT on 2026-12-14. Billing settings and refresh time unverified.",
     "siteProvisioning": "ACTIVE",
     "installation": "UP_TO_DATE",
@@ -79,7 +84,7 @@
       "expires": "2027-01-05",
       "status": "UNUSED"
     },
-    "file": "manifest.yml",
+    "file": "probe/manifest.yml",
     "version": "2.1.0",
     "product": "Jira",
     "runsOnAtlassian": "ELIGIBLE",
@@ -120,8 +125,10 @@
     "M2.1": "Implemented and locally tested. No live acceptance credit.",
     "M2.2": "Conditional entity transactions, cache, leases and outbox implemented locally. Live BLOCKED.",
     "M2.3": "User-scoped Jira checks, configuration, move handling and dispatch implemented locally. Live BLOCKED.",
-    "M2.5": "Local Vitest and OAuth tests only. Live acceptance BLOCKED.",
+    "M2.5": "Local T-01 through T-19 coverage. Live acceptance and standalone SDK audit BLOCKED.",
     "M2.4": "Eight actions and validator implemented locally. Wire compatibility BLOCKED under MCP-10.",
-    "M2.7": "UI Kit panel, Control Tower and copy frame compiled. Live BLOCKED."
+    "M2.7": "UI Kit panel, Control Tower and copy frame compiled. Live BLOCKED.",
+    "M2.6": "Real local Git and tests with detached reproduction. Eight handlers exercised using simulated services. Live T-20 BLOCKED.",
+    "M2.8": "Dormant wrapper and lockout test only. Execution deferred until P0 and P1 pass and no-cost use is authorized."
   }
 }

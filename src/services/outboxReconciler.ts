@@ -79,7 +79,12 @@ export function reconcile(
   }
   if (event.kind === 'created')
     return change('CREATED', { subTaskKey: event.key })
-  if (event.kind === 'rejected' && [400, 401, 403, 404].includes(event.http))
+  if (
+    event.kind === 'rejected' &&
+    event.http >= 400 &&
+    event.http < 500 &&
+    event.http !== 408
+  )
     return change('FAILED_RECOVERABLE', { lastError: String(event.http) })
   return change('UNKNOWN')
 }

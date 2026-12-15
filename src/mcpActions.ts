@@ -99,6 +99,7 @@ function status(
   latest: Run | undefined,
   description: unknown,
   caller: string,
+  admin: boolean,
 ) {
   const drift =
     s.contract.derivedFromDescription &&
@@ -115,7 +116,7 @@ function status(
     activeLease: s.activeLease && {
       ...s.activeLease,
       leaseId:
-        s.activeLease.holderAccountId === caller
+        admin || s.activeLease.holderAccountId === caller
           ? s.activeLease.leaseId
           : undefined,
     },
@@ -149,6 +150,7 @@ export async function listProject(
   const items: Reply[] = []
   do {
     const page = await db.page(project.projectId, cursor)
+    requireThat(!page.next || page.next !== cursor, 'INVALID_CURSOR', 503)
     for (const id of page.ids) {
       try {
         const { issue, access, description } = await resolveAccess(
@@ -206,6 +208,7 @@ export async function listProject(
   } while (cursor && items.length < max)
   return {
     items,
+    actorAccountId: project.accountId,
     projectId: project.projectId,
     admin: project.admin,
     ...(board && project.admin
@@ -234,6 +237,7 @@ export async function configure(p: Input, ctx: Context, db = store) {
     )
     return [...new Set<string>(values)]
   }
+  const updatedAt = Date.now()
   const config: Config = {
     projectId,
     projectKey,
@@ -243,10 +247,10 @@ export async function configure(p: Input, ctx: Context, db = store) {
     builderAccountIds: accounts(p.builderAccountIds),
     verifierAccountIds: accounts(p.verifierAccountIds),
     contractAdminAccountIds: accounts(p.contractAdminAccountIds),
-    updatedAt: Date.now(),
+    updatedAt,
     updatedByAccountId: accountId,
   }
-  const { updatedAt, updatedByAccountId, ...body } = config
+  const { updatedAt: timestamp, updatedByAccountId, ...body } = config
   const plan = await prepare<Reply>(
     { operation: 'configure', idempotencyKey: str(p.idempotencyKey, 128) },
     body,
@@ -258,7 +262,7 @@ export async function configure(p: Input, ctx: Context, db = store) {
   await db.commit({
     config,
     configVersion: version,
-    cache: { key: plan.key, value: plan.entry(200, response, updatedAt!) },
+    cache: { key: plan.key, value: plan.entry(200, response, updatedAt) },
   })
   return response
 }
@@ -295,9 +299,23 @@ export async function operate(
   const run = s?.latestRunNumber
     ? await db.run(issue.issueId, s.latestRunNumber)
     : undefined
+  if (s?.latestRunNumber)
+    requireThat(
+      run &&
+        run.issueId === issue.issueId &&
+        run.runNumber === s.latestRunNumber,
+      'MISSING_RUN',
+      503,
+    )
   if (op === STATUS)
     return {
-      ...status(s!, run, description, accountId),
+      ...status(
+        s!,
+        run,
+        description,
+        accountId,
+        x.actor.permissions.ADMINISTER_PROJECTS === true,
+      ),
       actorAccountId: accountId,
       canReview:
         !!run &&
@@ -316,7 +334,13 @@ export async function operate(
       requireThat(r, 'MISSING_RUN', 503)
       runs.push(r)
     }
-    return record(s!, x, description, runs)
+    const result = record(s!, x, description, runs)
+    requireThat(
+      (await db.state(issue.issueId))?.version === s!.version,
+      'CONCURRENT_STATE_CONFLICT',
+      409,
+    )
+    return result
   }
   // Role and operation checks precede any idempotency lookup, including retries.
   if (op === LOCK) canLock(issue, x)
@@ -343,6 +367,30 @@ export async function operate(
   )
   if (plan.kind === 'replay') return plan.response
   requireThat(!retry, 'CONCURRENT_STATE_CONFLICT', 409)
+  if (op === RECONCILE) {
+    requireThat(
+      !s!.outbox.some((o) => o.status === 'RECONCILIATION_ANOMALY'),
+      'OUTBOX_RECONCILIATION_ANOMALY',
+      503,
+    )
+    requireThat(
+      !s!.outbox.some((o) => o.status === 'MANUAL_RECOVERY_REQUIRED'),
+      'OUTBOX_MANUAL_RECOVERY_REQUIRED',
+      503,
+    )
+  }
+  if (
+    op === SUBMIT ||
+    (op === VOTE && !panel) ||
+    (op === LEASE && p.action !== 'CLAIM')
+  ) {
+    requireThat(
+      typeof p.leaseId === 'string' && p.leaseId.trim(),
+      'LEASE_MISMATCH',
+      409,
+    )
+  }
+  x.now = Date.now()
   const label = str(p.agentLabel ?? '', 128)
   if (
     op !== LOCK &&
@@ -438,6 +486,15 @@ export async function operate(
     contractHash: next.contract.contractHash,
     runNumber: next.latestRunNumber,
     ...(op === LEASE ? { activeLease: next.activeLease } : {}),
+    ...(op === RECONCILE
+      ? {
+          outbox: next.outbox.map(({ remediationId, status }) => ({
+            remediationId,
+            status,
+          })),
+          snapshot: 'before-dispatch',
+        }
+      : {}),
     ...(written
       ? { runId: written.runId, precheckFindings: written.precheckFindings }
       : {}),
@@ -522,13 +579,27 @@ export function unpack(op: Action, p: Input) {
   )
   return { ...explicit, ...values }
 }
-const action = (op: Action) => (p: Input, ctx: Context) =>
-  boundary(() => operate(op, unpack(op, p), ctx))
-export const register = action(LOCK),
-  statusAction = action(STATUS),
-  discover = action(NEXT),
-  claim = action(LEASE),
-  deliver = action(SUBMIT),
-  review = action(VOTE),
-  recover = action(RECONCILE),
-  exportRecord = action(EXPORT)
+export async function register(p: Input, ctx: Context) {
+  return boundary(() => operate(LOCK, p, ctx))
+}
+export async function statusAction(p: Input, ctx: Context) {
+  return boundary(() => operate(STATUS, p, ctx))
+}
+export async function discover(p: Input, ctx: Context) {
+  return boundary(() => operate(NEXT, p, ctx))
+}
+export async function claim(p: Input, ctx: Context) {
+  return boundary(() => operate(LEASE, p, ctx))
+}
+export async function deliver(p: Input, ctx: Context) {
+  return boundary(() => operate(SUBMIT, unpack(SUBMIT, p), ctx))
+}
+export async function review(p: Input, ctx: Context) {
+  return boundary(() => operate(VOTE, unpack(VOTE, p), ctx))
+}
+export async function recover(p: Input, ctx: Context) {
+  return boundary(() => operate(RECONCILE, p, ctx))
+}
+export async function exportRecord(p: Input, ctx: Context) {
+  return boundary(() => operate(EXPORT, p, ctx))
+}

@@ -1,7 +1,7 @@
 import { auth, fetchToken } from '@modelcontextprotocol/sdk/client/auth.js'
 import { createServer } from 'node:http'
 import { randomBytes, createHash } from 'node:crypto'
-import { mkdir, writeFile, rename } from 'node:fs/promises'
+import { lstat, mkdir, writeFile, rename } from 'node:fs/promises'
 import { homedir } from 'node:os'
 import { join } from 'node:path'
 import { once } from 'node:events'
@@ -15,7 +15,7 @@ const metadata = new URL(
 import { scopes, scope, verifyScope, sessionTokens } from './policy.mjs'
 const issuer = 'https://auth.atlassian.com/VCeDsk8ZHncYF1g234fKtc4lNipbBhu3'
 const [profile, flag] = process.argv.slice(2)
-import {callbackCode,hiddenCallback} from './callback.mjs'
+import { callbackCode, hiddenCallback } from './callback.mjs'
 const check = flag === '--preflight'
 const manual = flag === '--manual'
 let restore
@@ -65,7 +65,7 @@ const safeFetch = async (input, init) => {
     const resource = await response.clone().json()
     assert.equal(resource.resource, endpoint)
     assert.deepEqual(resource.authorization_servers, [issuer])
-    assert.ok(scopes.every(s => resource.scopes_supported.includes(s)))
+    assert.ok(scopes.every((s) => resource.scopes_supported.includes(s)))
   }
   if (u.pathname.endsWith('/dcr/register')) {
     console.log('DCR HTTP', response.status)
@@ -98,7 +98,7 @@ const provider = {
   },
   tokens: () => tokens,
   saveTokens: (value) => {
-    tokens = sessionTokens(value,issuer)
+    tokens = sessionTokens(value, issuer)
   },
   codeVerifier: () => verifier,
   saveCodeVerifier: (value) => {
@@ -117,7 +117,8 @@ const opts = {
 
 async function run() {
   assert.ok(['a', 'b'].includes(profile) && (check || manual || !flag))
-  if (!check) assert.ok(process.stdout.isTTY && (!manual || process.stdin.isTTY))
+  if (!check)
+    assert.ok(process.stdout.isTTY && (!manual || process.stdin.isTTY))
   process.umask(0o077)
   stage = 'loopback bind'
   listener.listen(48831, '127.0.0.1')
@@ -145,19 +146,33 @@ async function run() {
   for (const [key, value] of Object.entries(expected))
     assert.deepEqual(authorization.searchParams.getAll(key), [value])
   console.log(
-    'Checked exact loopback redirect, custom resource, issuer, state, S256, consent and scopes',scope,
+    'Checked exact loopback redirect, custom resource, issuer, state, S256, consent and scopes',
+    scope,
   )
   let finish
   const completion = new Promise((resolve) => {
     finish = resolve
   })
   let used = false
-  const validate = raw => callbackCode(raw,{callback,state,issuer,verifier,challenge:expected.code_challenge})
+  const validate = (raw) =>
+    callbackCode(raw, {
+      callback,
+      state,
+      issuer,
+      verifier,
+      challenge: expected.code_challenge,
+    })
   listener.on('request', (req, res) => {
     res.setHeader('Cache-Control', 'no-store')
     res.setHeader('Referrer-Policy', 'no-referrer')
-    if (req.method === 'GET' && req.url === '/ready' && req.headers.host === new URL(callback).host) {
-      return res.end('AgentProof loopback ready for profile ' + profile.toUpperCase())
+    if (
+      req.method === 'GET' &&
+      req.url === '/ready' &&
+      req.headers.host === new URL(callback).host
+    ) {
+      return res.end(
+        'AgentProof loopback ready for profile ' + profile.toUpperCase(),
+      )
     }
     const bad = () => res.writeHead(400).end('Invalid callback.')
     if (
@@ -167,10 +182,10 @@ async function run() {
       req.url?.split('?')[0] !== '/callback'
     )
       return bad()
-    const accepted = validate(callback+req.url.slice('/callback'.length))
+    const accepted = validate(callback + req.url.slice('/callback'.length))
     if (accepted === undefined) return bad()
     if (accepted === null) {
-      used=true
+      used = true
       res.end('Authorization declined.')
       return finish(null)
     }
@@ -179,8 +194,11 @@ async function run() {
     finish(accepted)
   })
   stage = 'callback and sign-in preflight'
-  const ready = new URL('/ready',callback)
-  assert.equal(await (await fetch(ready)).text(),'AgentProof loopback ready for profile ' + profile.toUpperCase())
+  const ready = new URL('/ready', callback)
+  assert.equal(
+    await (await fetch(ready)).text(),
+    'AgentProof loopback ready for profile ' + profile.toUpperCase(),
+  )
   assert.equal((await fetch(callback + '?state=invalid')).status, 400)
   if (check) {
     // Inspect serialization only. Never send a test code to Atlassian.
@@ -222,14 +240,26 @@ async function run() {
   assert.ok(process.stdout.isTTY)
   stage = 'browser consent'
   if (manual) {
-    restore=hiddenCallback(process.stdin,validate,finish)
-    console.log('Profile '+profile.toUpperCase()+': open the private URL below in its own browser profile. If loopback does not connect, paste the complete redirected 127.0.0.1 URL here and press Enter. Input is hidden.')
-  } else console.log('Profile '+profile.toUpperCase()+': confirm '+ready.href+' in the local browser first.')
+    restore = hiddenCallback(process.stdin, validate, finish)
+    console.log(
+      'Profile ' +
+        profile.toUpperCase() +
+        ': open the private URL below in its own browser profile. If loopback does not connect, paste the complete redirected 127.0.0.1 URL here and press Enter. Input is hidden.',
+    )
+  } else
+    console.log(
+      'Profile ' +
+        profile.toUpperCase() +
+        ': confirm ' +
+        ready.href +
+        ' in the local browser first.',
+    )
   console.log(authorization.href)
   const timer = setTimeout(() => finish(null), 600000)
   const code = await completion
   clearTimeout(timer)
-  restore?.();restore=undefined
+  restore?.()
+  restore = undefined
   assert.ok(code)
   stage = 'code exchange'
   assert.equal(
@@ -239,8 +269,17 @@ async function run() {
   assert.ok(tokens?.access_token && tokens.issuer === issuer)
 
   stage = 'private storage'
-  const dir = join(homedir(), '.agentproof-probe', 'sdk-' + profile)
-  await mkdir(dir, { recursive: true, mode: 0o700 })
+  const root = join(homedir(), '.agentproof-probe')
+  const dir = join(root, 'sdk-' + profile)
+  for (const p of [root, dir]) {
+    await mkdir(p, { recursive: true, mode: 0o700 })
+    const info = await lstat(p)
+    assert.ok(
+      info.isDirectory() &&
+        info.uid === process.getuid() &&
+        !(info.mode & 0o077),
+    )
+  }
   const temp = join(dir, nonce())
   await writeFile(
     temp,
@@ -257,7 +296,9 @@ async function run() {
 try {
   await run()
 } catch {
-  console.error('Stopped at ' + stage + '. Keep login URLs and callbacks private.')
+  console.error(
+    'Stopped at ' + stage + '. Keep login URLs and callbacks private.',
+  )
   process.exitCode = 1
 } finally {
   restore?.()

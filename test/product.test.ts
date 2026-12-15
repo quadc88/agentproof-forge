@@ -305,3 +305,253 @@ test('T-15 fallback link fails separately from confirmed creation', async () => 
     status: 'FAILED_NONBLOCKING',
   })
 })
+
+test('T-19 every declared action maps to a product handler', async () => {
+  const handlers = await import('../src/mcpActions')
+  const { app, modules } = parse(readFileSync('manifest.yml', 'utf8'))
+  expect(app.rovo.keywords.join('').length).toBeLessThanOrEqual(50)
+  expect(app.compatibility).toEqual({ jira: { required: true } })
+  for (const item of modules.action) {
+    const target = modules.function.find(
+      (f: any) => f.key === item.function,
+    ).handler
+    expect(target.startsWith('mcpActions.')).toBe(true)
+    expect(handlers).toHaveProperty(target.slice(11), expect.any(Function))
+    expect(Object.keys(item.inputs).length).toBeLessThanOrEqual(10)
+  }
+})
+test('local protocol loop runs Git, failing test, fix, independent checkout and eight handlers', async () => {
+  const { loop } = await import('../reference-runner/run.mjs')
+  const handlers = await import('../src/mcpActions')
+  const ordered = [
+    handlers.register,
+    handlers.statusAction,
+    handlers.discover,
+    handlers.claim,
+    handlers.deliver,
+    handlers.review,
+    handlers.recover,
+    handlers.exportRecord,
+  ]
+  const original = request.getMockImplementation()!
+  request.mockImplementation(async (path, opts) => {
+    if (path.endsWith('/issue'))
+      return {
+        ok: true,
+        json: async () => ({ key: 'AP-' + (++createCount + 1) }),
+      }
+    return original(path, opts)
+  })
+  const used = new Set<string>()
+  const actions = parse(readFileSync('manifest.yml', 'utf8')).modules.action
+  const result = await loop(
+    'AP-1',
+    [A, B].map((ctx) => ({
+      async call(name: string, p: Record<string, unknown>) {
+        used.add(name)
+        const index = operations.findIndex((op) => op === name)
+        const schema = actions[index].inputs
+        for (const key of Object.keys(p)) expect(schema).toHaveProperty(key)
+        for (const key of Object.keys(schema))
+          if (schema[key].required) expect(p).toHaveProperty(key)
+        if (index === 5)
+          expect(
+            await handlers.review({ ...p, gitCommitSha: 'e'.repeat(40) }, ctx),
+          ).toMatchObject({ error: 'STALE_RUN_VERDICT' })
+        return ordered[index](p, ctx)
+      },
+    })),
+  )
+  expect(used.size).toBe(8)
+  expect(result?.json.trust).toContain('E2')
+  expect((await validate(event)).result).toBe(true)
+}, 30000)
+test('T-05 demo UI never clears gate', async () => {
+  await configure(
+    {
+      ...config,
+      idempotencyKey: 'demo',
+      expectedVersion: 1,
+      demoModeEnabled: true,
+    },
+    A,
+  )
+  await call(0, { requestedMode: 'DEMO_SANDBOX', idempotencyKey: 'demo-lock' })
+  const { delivery, vote } = await evidence()
+  await call(4, delivery)
+  await call(5, vote, A, true)
+  expect((await call(7)).markdown).toContain('NON-AUTHORITATIVE')
+  expect((await validate(event)).result).toBe(false)
+})
+test('T-04/08/13 deny missing lease, invalid reproduction and downgrade', async () => {
+  const { delivery, vote } = await evidence()
+  await expect(
+    call(0, { requestedMode: 'DEMO_SANDBOX', idempotencyKey: 'downgrade' }),
+  ).rejects.toThrow('DEMO_DOWNGRADE_FORBIDDEN')
+  const { leaseId, ...partial } = delivery
+  await expect(call(4, partial)).rejects.toThrow('LEASE_MISMATCH')
+  await call(4, delivery)
+  expect((await call(1)).trustLevel).toBe('E1')
+  for (const override of [{ reproductionExitCode: 1 }, { verdictsJson: '[]' }])
+    await expect(call(5, { ...vote, ...override }, B, true)).rejects.toThrow(
+      'INCOMPLETE_E2_VERDICT',
+    )
+  expect((await validate(event)).result).toBe(false)
+})
+test('T-17 fifth failed submission closes the lease and blocks discovery', async () => {
+  const { delivery } = await evidence()
+  for (let i = 1; i <= 5; i++) {
+    const leaseId =
+      i === 1
+        ? delivery.leaseId
+        : (
+            await call(3, {
+              idempotencyKey: 'l' + i,
+              role: 'builder',
+              action: 'CLAIM',
+            })
+          ).activeLease.leaseId
+    await call(4, {
+      ...delivery,
+      idempotencyKey: 'f' + i,
+      runId: 'f' + i,
+      leaseId,
+      testsFailed: 1,
+    })
+  }
+  expect(await call(1)).toMatchObject({
+    lifecycleState: 'ESCALATED',
+    activeLease: null,
+    remediationAttempts: 5,
+  })
+  await expect(
+    call(3, { idempotencyKey: 'last', role: 'builder', action: 'CLAIM' }),
+  ).rejects.toThrow('RETRY_LIMIT_ESCALATED')
+  expect(
+    (await call(2, { projectKeyOrId: 'AP', role: 'builder' })).items,
+  ).toEqual([])
+})
+test('missing or corrupt storage metadata cannot authorize a protected issue', async () => {
+  await lock()
+  rows.set('ap-issue-state10', { data: 'null' })
+  expect((await validate(event)).result).toBe(false)
+  rows.set('ap-issue-state10', null)
+  expect((await validate(event)).result).toBe(false)
+})
+test('UI resolver ignores payload principal and target, rejects self and respects another verifier lease', async () => {
+  const { handler } = await import('../src/ui')
+  const { delivery, vote } = await evidence()
+  await call(4, delivery)
+  const invoke = (accountId: string, functionKey: string, payload: object) =>
+    handler(
+      {
+        call: { functionKey, payload },
+        context: {
+          accountId: 'forged',
+          extension: { issue: { id: '10' }, project: { id: '20' } },
+        } as any,
+      },
+      { principal: { accountId } },
+    )
+  expect(
+    await invoke('a', 'review', {
+      ...vote,
+      accountId: 'b',
+      context: B,
+      issueKeyOrId: '999',
+    }),
+  ).toMatchObject({ error: 'SELF_CERTIFICATION_FORBIDDEN' })
+  expect(await invoke('b', 'status', { issueKeyOrId: '999' })).toMatchObject({
+    issueId: '10',
+    canReview: true,
+  })
+  await configure(
+    {
+      ...config,
+      idempotencyKey: 'c',
+      expectedVersion: 1,
+      verifierAccountIds: ['b', 'c'],
+    },
+    A,
+  )
+  await claim('verifier', B)
+  expect(await invoke('c', 'review', vote)).toMatchObject({
+    error: 'LEASE_CONFLICT',
+  })
+  expect(await invoke('b', 'review', vote)).toMatchObject({
+    lifecycleState: 'VERIFIED_READY_FOR_DONE',
+  })
+  expect((await call(1)).activeLease).toBeNull()
+  denied = ['ADMINISTER_PROJECTS']
+  expect(await invoke('b', 'config', config)).toMatchObject({ statusCode: 403 })
+})
+test('T-14 duplicate JQL matches stop reconciliation and never retry creation', async () => {
+  const { delivery } = await evidence()
+  await call(4, { ...delivery, testsFailed: 1 })
+  const original = request.getMockImplementation()!
+  request.mockImplementation(async (path, opts) =>
+    path.includes('/search/jql')
+      ? {
+          ok: true,
+          json: async () => ({ issues: [{ key: 'AP-2' }, { key: 'AP-3' }] }),
+        }
+      : original(path, opts),
+  )
+  await call(6, { idempotencyKey: 'poll' })
+  await expect(call(6, { idempotencyKey: 'another' })).rejects.toThrow(
+    'OUTBOX_RECONCILIATION_ANOMALY',
+  )
+  expect(createCount).toBe(1)
+})
+test('T-03/15 missing creation permission is recoverable and never calls Jira create', async () => {
+  const { delivery } = await evidence()
+  denied = ['CREATE_ISSUES']
+  await call(4, { ...delivery, testsFailed: 1 })
+  expect((await call(1)).outbox[0].status).toBe('FAILED_RECOVERABLE')
+  expect(createCount).toBe(0)
+})
+
+test('UI requires a trusted runtime principal and a registered method', async () => {
+  const { handler } = await import('../src/ui')
+  const request = {
+    call: { functionKey: 'status' },
+    context: { accountId: 'forged' } as any,
+  }
+  expect(await handler(request)).toMatchObject({ statusCode: 403 })
+  request.call.functionKey = 'constructor'
+  expect(await handler(request, { principal: A })).toMatchObject({
+    statusCode: 400,
+  })
+})
+test('Forge entry points cannot bundle local runners, OAuth or host process and filesystem APIs', async () => {
+  const { build } = await import('esbuild')
+  const { modules, resources } = parse(readFileSync('manifest.yml', 'utf8'))
+  const entries = [
+    ...new Set<string>(
+      modules.function.map(
+        (f: any) => 'src/' + f.handler.split('.')[0] + '.ts',
+      ),
+    ),
+    ...resources
+      .map((r: any) => r.path)
+      .filter((p: string) => p.startsWith('src/')),
+    'src/copy.ts',
+  ]
+  const graph = await build({
+    entryPoints: entries,
+    bundle: true,
+    packages: 'external',
+    platform: 'node',
+    metafile: true,
+    write: false,
+    outdir: 'dist/check',
+  })
+  for (const [file, info] of Object.entries(graph.metafile.inputs)) {
+    expect(file.startsWith('src/')).toBe(true)
+    for (const dep of info.imports)
+      if (dep.external)
+        expect(dep.path).toMatch(
+          /^(node:crypto|@forge\/(api|kvs|bridge|react|resolver)|react(\/jsx-runtime)?)$/,
+        )
+  }
+})
