@@ -1,0 +1,4 @@
+A project discovery and seven issue actions exercised. B project call denied.
+T-01 self-certification rejected for same principal with changed label. Premature export denied.
+T-06 tampered and missing display blocked. Both drift controls blocked at E1. T-11 after E2 remains open.
+Jira confirmed three remediation sub-tasks. Same keys after reconciliation.

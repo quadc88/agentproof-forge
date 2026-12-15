@@ -19,7 +19,12 @@
     {
       "id": "M2-live",
       "status": "BLOCKED",
-      "reason": "Both profiles discovered eight tools but received 403 FORGE_USER_CONSENT_REQUIRED on project and issue reads. User grants and APTEST Control Tower policy require browser checks. Live protected workflow, security, Level 1 and UI acceptance remain BLOCKED. See HANDOFF.md."
+      "reason": "A identity, Jira admin and builder verified. B project and issue reads returned 403 FORGE_USER_CONSENT_REQUIRED. Saved policy version and full roles require Control Tower confirmation. Demo registration denied on uninitialized APTEST-5. T-02, T-03, T-05, T-07, post-E2 T-11, Level 1, protected unlock, positive exports and full UI remain BLOCKED. See HANDOFF.md."
+    },
+    {
+      "id": "T-16",
+      "status": "BLOCKED",
+      "reason": "Only APTEST is authorized. A distinct restricted project and authorized control are unavailable. Local denial tests do not establish live isolation."
     }
   ],
   "resolvedBlockers": [

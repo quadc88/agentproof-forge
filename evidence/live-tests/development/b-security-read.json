@@ -1,0 +1,9 @@
+{
+  "at": "2026-12-15T06:38:47.404Z",
+  "profile": "b",
+  "tool": "get-verification-status",
+  "issueId": "66403",
+  "statusCode": 403,
+  "error": "FORGE_USER_CONSENT_REQUIRED",
+  "identityMatched": null
+}

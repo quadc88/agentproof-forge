@@ -1,0 +1,20 @@
+{"at": "2026-12-15T06:38:28.850356+00:00", "step": "before", "method": "GET", "status": 200, "ms": 1021, "state": "Backlog", "descriptionHash": "4d5012a28070f714b733ca745b772a079f9bc955f0b80ca42e6268097ca62c57"}
+{"at": "2026-12-15T06:38:29.686597+00:00", "step": "initial projection", "method": "GET", "status": 200, "ms": 836}
+{"at": "2026-12-15T06:38:30.601046+00:00", "step": "forge display", "method": "PUT", "status": 200, "ms": 914}
+{"at": "2026-12-15T06:38:31.429528+00:00", "step": "confirm forged", "method": "GET", "status": 200, "ms": 828, "response": {"key": "agentproof_projection", "value": {"readyForDone": true}}}
+{"at": "2026-12-15T06:38:34.163348+00:00", "step": "tampered", "method": "POST", "status": 400, "ms": 2734, "response": {"errorMessages": ["AgentProof could not verify authoritative acceptance state (fail-closed)."], "errors": {}}}
+{"at": "2026-12-15T06:38:35.275119+00:00", "step": "delete display", "method": "DELETE", "status": 204, "ms": 1112}
+{"at": "2026-12-15T06:38:35.642747+00:00", "step": "absent", "method": "GET", "status": 404, "ms": 367, "response": {"errors": {}, "errorMessages": ["The property agentproof_projection does not exist."], "httpStatusCode": {"empty": false, "present": true}}}
+{"at": "2026-12-15T06:38:37.001077+00:00", "step": "deleted", "method": "POST", "status": 400, "ms": 1358, "response": {"errorMessages": ["AgentProof could not verify authoritative acceptance state (fail-closed)."], "errors": {}}}
+{"at": "2026-12-15T06:38:37.819654+00:00", "step": "check display", "method": "GET", "status": 404, "ms": 818, "response": {"errors": {}, "errorMessages": ["The property agentproof_projection does not exist."], "httpStatusCode": {"empty": false, "present": true}}}
+{"at": "2026-12-15T06:38:38.919056+00:00", "step": "restore display", "method": "PUT", "status": 201, "ms": 1099}
+{"at": "2026-12-15T06:38:39.889441+00:00", "step": "restored display", "method": "GET", "status": 200, "ms": 970}
+{"at": "2026-12-15T06:38:40.940138+00:00", "step": "before drift", "method": "GET", "status": 200, "ms": 1051, "state": "Backlog", "descriptionHash": "4d5012a28070f714b733ca745b772a079f9bc955f0b80ca42e6268097ca62c57"}
+{"at": "2026-12-15T06:38:42.634970+00:00", "step": "transition edit", "method": "POST", "status": 400, "ms": 1695, "response": {"errorMessages": ["Contract drift detected: Jira requirements changed during or after verification. Re-lock contract and re-verify."], "errors": {}}}
+{"at": "2026-12-15T06:38:43.493075+00:00", "step": "rejected edit", "method": "GET", "status": 200, "ms": 858, "state": "Backlog", "descriptionHash": "4d5012a28070f714b733ca745b772a079f9bc955f0b80ca42e6268097ca62c57"}
+{"at": "2026-12-15T06:38:45.017738+00:00", "step": "edit", "method": "PUT", "status": 204, "ms": 1524}
+{"at": "2026-12-15T06:38:46.138737+00:00", "step": "changed", "method": "GET", "status": 200, "ms": 1121, "state": "Backlog", "descriptionHash": "026d3f635de205857d9eb685aca13ed9b16d09010d2466c3d9d4f1500bc4272b"}
+{"at": "2026-12-15T06:38:48.900725+00:00", "step": "persisted drift", "method": "POST", "status": 400, "ms": 762, "response": {"errorMessages": ["Contract drift detected: Jira requirements changed during or after verification. Re-lock contract and re-verify."], "errors": {}}}
+{"at": "2026-12-15T06:38:49.278338+00:00", "step": "cleanup", "method": "GET", "status": 200, "ms": 377, "state": "Backlog", "descriptionHash": "026d3f635de205857d9eb685aca13ed9b16d09010d2466c3d9d4f1500bc4272b"}
+{"at": "2026-12-15T06:38:50.458817+00:00", "step": "restore", "method": "PUT", "status": 204, "ms": 1180}
+{"at": "2026-12-15T06:38:51.257343+00:00", "step": "restored", "method": "GET", "status": 200, "ms": 798, "state": "Backlog", "descriptionHash": "4d5012a28070f714b733ca745b772a079f9bc955f0b80ca42e6268097ca62c57"}

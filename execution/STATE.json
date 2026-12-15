@@ -67,7 +67,7 @@
       "scope": "Development integration allowed with canonical app.rovo. Require authenticated validation and actual platform verification. Keep standalone SDK test BLOCKED."
     }
   ],
-  "lastUpdated": "2026-12-15T14:21:27+08:00",
+  "lastUpdated": "2026-12-15T14:41:52+08:00",
   "milestones": {
     "M1.1": "BLOCKED",
     "M1.2": "BLOCKED",
@@ -94,7 +94,8 @@
     "localReport": "evidence/integration-tests/development-local.txt",
     "productForgeLint": "PASS. Authenticated post-upgrade development lint exited 0.",
     "productManifest": "manifest.yml",
-    "securityReview": "evidence/security-tests/local-review.md"
+    "securityReview": "evidence/security-tests/local-review.md",
+    "securityRetest": "evidence/integration-tests/security-local.txt"
   },
   "developmentProbe": {
     "deployment": "SUPERSEDED",
@@ -162,7 +163,7 @@
     "M2.2": "Conditional entity transactions, cache, leases and outbox implemented locally. Live BLOCKED.",
     "M2.3": "User-scoped Jira checks, configuration, move handling and dispatch implemented locally. Live BLOCKED.",
     "M2.5": "65 Vitest and 9 policy checks. Local eight-action loop uses the measured five-flag permissions. No live product credit.",
-    "M2.4": "Eight actions and validator implemented. MCP-10 approved. Product live validation BLOCKED.",
+    "M2.4": "All eight tools exercised live, including negative controls. Independent verdict and positive export BLOCKED.",
     "M2.7": "Local rendered UI checks passed with simulated bridge and UI Kit. Browser acceptance BLOCKED.",
     "M2.6": "Real local Git and detached tests. Runner checks fixture ID, account hashes, Stage 1 and cost prerequisites. Live T-20 BLOCKED.",
     "M2.8": "Dormant wrapper and lockout test only. Execution deferred until P0 and P1 pass and no-cost use is authorized."
@@ -209,12 +210,30 @@
     "discoveredActionsPerProfile": 8,
     "untrackedRoundTrip": "PASS",
     "projectAndIssueReads": "BLOCKED",
-    "reason": "Both profiles returned 403 FORGE_USER_CONSENT_REQUIRED. Check user grants and Control Tower policy.",
+    "reason": "A identity, Jira admin and builder verified. B project and issue reads returned 403 FORGE_USER_CONSENT_REQUIRED. Saved policy version and full roles require Control Tower confirmation. Demo registration denied on uninitialized APTEST-5.",
     "protectedWorkflow": "BLOCKED",
     "security": "BLOCKED",
     "level1": "BLOCKED",
     "ui": "BLOCKED",
     "evidence": "evidence/live-tests/development/",
-    "postRunMeter": "UNVERIFIED"
+    "postRunMeter": "UNVERIFIED",
+    "authenticatedActionsExercised": 8,
+    "policyVersion": null,
+    "formalFixture": "APTEST-3 untouched by runner",
+    "securityFixture": "APTEST-4 state 16 contract 2 run 2 EVIDENCE_REJECTED_PRECHECK. No lease. APTEST-6 through APTEST-8 created and reconciled.",
+    "demoFixture": "APTEST-5 UNINITIALIZED then 403 DEMO_DOWNGRADE_FORBIDDEN",
+    "liveResults": {
+      "T-01": "PASS",
+      "T-06": "PASS",
+      "T-11": "BLOCKED",
+      "T-02": "BLOCKED",
+      "T-03": "BLOCKED",
+      "T-05": "BLOCKED",
+      "T-07": "BLOCKED",
+      "T-16": "BLOCKED",
+      "T-20-Level1": "BLOCKED"
+    },
+    "operatorPanelA": "APTEST-3 untracked confirmed",
+    "evidenceChecks": "evidence/live-tests/development/security-checks.txt"
   }
 }
