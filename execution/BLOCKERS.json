@@ -17,14 +17,9 @@
       "reason": "P-02 through P-05 passed. P-01 and P-06a remain BLOCKED, development may proceed under recorded exceptions. Distribution checks deferred to Stage 3."
     },
     {
-      "id": "T-16",
-      "status": "BLOCKED",
-      "reason": "Only APTEST is authorized. A distinct restricted project and authorized control are unavailable. Local denial tests do not establish live isolation."
-    },
-    {
       "id": "M2.7",
       "status": "BLOCKED",
-      "reason": "Final live issue panels, clipboard and board require authenticated browser observation. Local copy tests passed."
+      "reason": "Operator confirmed E2, Backlog, Control Tower, policy and visible subtasks. Full requirement matrix, clipboard copying and demo panel watermark still need live observation."
     }
   ],
   "resolvedBlockers": [
@@ -82,6 +77,11 @@
       "id": "M2-live",
       "status": "RESOLVED",
       "reason": "Both profiles and policy v3 verified. Level 1, APTEST security controls, demo, exports and workflow passed. T-16 and UI tracked separately."
+    },
+    {
+      "id": "T-16",
+      "status": "RESOLVED",
+      "reason": "APISO-1 stored contract visible to A. B denied by key, ID, export and project discovery. Evidence in evidence/live-tests/t16/."
     }
   ]
 }

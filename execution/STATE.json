@@ -3,10 +3,11 @@
   "specStatus": "FROZEN",
   "project": "agentproof-forge",
   "currentStage": "STAGE_2_DEVELOPMENT",
-  "activeMilestone": "M2.6",
+  "activeMilestone": "M2.7",
   "status": "BLOCKED",
   "completedMilestones": [
-    "M1.3"
+    "M1.3",
+    "M2.6"
   ],
   "platformProbe": {
     "P01_sandboxEligibilityQuotas": "BLOCKED",
@@ -67,12 +68,15 @@
       "scope": "Development integration allowed with canonical app.rovo. Require authenticated validation and actual platform verification. Keep standalone SDK test BLOCKED."
     }
   ],
-  "lastUpdated": "2026-12-15T15:07:25+08:00",
+  "lastUpdated": "2026-12-15T15:23:00+08:00",
   "milestones": {
     "M1.1": "BLOCKED",
     "M1.2": "BLOCKED",
     "M1.4": "BLOCKED",
-    "M1.3": "PASS"
+    "M1.3": "PASS",
+    "M2.6": "PASS",
+    "M2.7": "BLOCKED",
+    "M2.5": "BLOCKED"
   },
   "localChecks": {
     "typecheck": "PASS",
@@ -91,11 +95,12 @@
     "canonicalPlatformDeployment": "PASS",
     "standaloneSdkCompatibility": "BLOCKED",
     "oauthPolicy": "9 passed",
-    "localReport": "evidence/integration-tests/acceptance-local.txt",
+    "localReport": "evidence/integration-tests/review-local.txt",
     "productForgeLint": "PASS. Authenticated post-upgrade development lint exited 0.",
     "productManifest": "manifest.yml",
     "securityReview": "evidence/security-tests/local-review.md",
-    "securityRetest": "evidence/integration-tests/security-local.txt"
+    "securityRetest": "evidence/integration-tests/security-local.txt",
+    "sdkRetest": "evidence/integration-tests/review-sdk.txt"
   },
   "developmentProbe": {
     "deployment": "SUPERSEDED",
@@ -161,11 +166,11 @@
   "parallelLocalWork": {
     "M2.1": "Implemented and locally tested. No live acceptance credit.",
     "M2.2": "Live conditional commits and two-builder race passed.",
-    "M2.3": "APTEST permissions and dispatch verified. T-16 blocked.",
+    "M2.3": "Live APTEST dispatch, operation permissions and restricted APISO isolation verified.",
     "M2.5": "66 Vitest and 9 OAuth policy checks passed. T-19 standalone audit BLOCKED.",
     "M2.4": "All eight actions and protected workflow verified.",
-    "M2.7": "Exports verified. Pre-contract panels and board reported. Final UI and clipboard BLOCKED.",
-    "M2.6": "Level 1 passed. T-16 live isolation BLOCKED.",
+    "M2.7": "E2 badge, demo Backlog, board, policy and remediation visibility confirmed by operator. Matrix, clipboard and demo panel watermark BLOCKED.",
+    "M2.6": "Live Level 1 and required security controls passed, including T-16.",
     "M2.8": "Dormant wrapper and lockout test only. Execution deferred until P0 and P1 pass and no-cost use is authorized."
   },
   "conditionalProductUpgrade": {
@@ -210,9 +215,9 @@
     "discoveredActionsPerProfile": 8,
     "untrackedRoundTrip": "PASS",
     "projectAndIssueReads": "PASS",
-    "reason": "T-16 outside authorized project. Final live UI checks pending. Standalone SDK discrepancy remains.",
+    "reason": "APTEST and APISO live security controls passed. T-19 standalone SDK and final browser checks remain blocked.",
     "protectedWorkflow": "PASS",
-    "security": "BLOCKED",
+    "security": "APTEST and APISO live controls PASS. T-19 BLOCKED.",
     "level1": "PASS",
     "ui": "BLOCKED",
     "evidence": "evidence/live-tests/development/",
@@ -230,7 +235,7 @@
       "T-03": "PASS",
       "T-05": "PASS",
       "T-07": "PASS",
-      "T-16": "BLOCKED",
+      "T-16": "PASS",
       "T-20-Level1": "PASS"
     },
     "operatorPanelA": "APTEST-3 untracked confirmed",
@@ -251,6 +256,8 @@
       "contractAdmins": [],
       "maxRemediationAttempts": 5,
       "demoModeEnabled": true
-    }
+    },
+    "isolationEvidence": "evidence/live-tests/t16/",
+    "operatorUiEvidence": "evidence/live-tests/development/operator-ui-2026-12-15.json"
   }
 }

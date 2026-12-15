@@ -1,0 +1,119 @@
+{"at": "2026-12-15T07:18:45.479150+00:00", "method": "GET", "path": "myself", "status": 200}
+{"at": "2026-12-15T07:18:46.280230+00:00", "method": "GET", "path": "mypermissions?permissions=ADMINISTER", "status": 200}
+{"at": "2026-12-15T07:18:46.694142+00:00", "method": "GET", "path": "permissionscheme/10103/permission/14755", "status": 200}
+{"at": "2026-12-15T07:18:47.745810+00:00", "method": "GET", "path": "role/10003", "status": 200}
+{"at": "2026-12-15T07:18:48.537556+00:00", "method": "GET", "path": "project/APISO", "status": 404}
+{"at": "2026-12-15T07:18:50.969015+00:00", "method": "GET", "path": "permissionscheme", "status": 200}
+{"at": "2026-12-15T07:18:51.374461+00:00", "method": "POST", "path": "permissionscheme", "status": 400}
+{"at": "2026-12-15T07:18:59.299637+00:00", "method": "GET", "path": "myself", "status": 200}
+{"at": "2026-12-15T07:19:00.280175+00:00", "method": "GET", "path": "mypermissions?permissions=ADMINISTER", "status": 200}
+{"at": "2026-12-15T07:19:01.306949+00:00", "method": "GET", "path": "permissionscheme/10103/permission/14755", "status": 200}
+{"at": "2026-12-15T07:19:02.335333+00:00", "method": "GET", "path": "role/10003", "status": 200}
+{"at": "2026-12-15T07:19:03.309324+00:00", "method": "GET", "path": "project/APISO", "status": 404}
+{"at": "2026-12-15T07:19:05.709628+00:00", "method": "GET", "path": "permissionscheme", "status": 200}
+{"at": "2026-12-15T07:19:09.228916+00:00", "method": "POST", "path": "permissionscheme", "status": 201}
+{"at": "2026-12-15T07:19:09.229055+00:00", "createdScheme": 10104}
+{"at": "2026-12-15T07:19:10.497018+00:00", "method": "GET", "path": "permissionscheme/10104?expand=permissions", "status": 200}
+{"at": "2026-12-15T07:19:54.743688+00:00", "method": "GET", "path": "myself", "status": 200}
+{"at": "2026-12-15T07:19:55.697488+00:00", "method": "GET", "path": "mypermissions?permissions=ADMINISTER", "status": 200}
+{"at": "2026-12-15T07:19:56.729124+00:00", "method": "GET", "path": "permissionscheme/10103/permission/14755", "status": 200}
+{"at": "2026-12-15T07:19:57.094207+00:00", "method": "GET", "path": "role/10003", "status": 200}
+{"at": "2026-12-15T07:19:57.457833+00:00", "method": "GET", "path": "project/APISO", "status": 404}
+{"at": "2026-12-15T07:19:59.742676+00:00", "method": "GET", "path": "permissionscheme", "status": 200}
+{"at": "2026-12-15T07:20:01.037151+00:00", "method": "GET", "path": "permissionscheme/10104?expand=permissions", "status": 200}
+{"at": "2026-12-15T07:20:02.269907+00:00", "method": "GET", "path": "project/[association check]/permissionscheme", "status": 200}
+{"at": "2026-12-15T07:20:03.079183+00:00", "method": "GET", "path": "project/[association check]/permissionscheme", "status": 200}
+{"at": "2026-12-15T07:20:03.886091+00:00", "method": "GET", "path": "project/[association check]/permissionscheme", "status": 200}
+{"at": "2026-12-15T07:20:04.926814+00:00", "method": "GET", "path": "project/[association check]/permissionscheme", "status": 200}
+{"at": "2026-12-15T07:20:05.867856+00:00", "method": "GET", "path": "project/[association check]/permissionscheme", "status": 200}
+{"at": "2026-12-15T07:20:06.707187+00:00", "method": "GET", "path": "project/[association check]/permissionscheme", "status": 200}
+{"at": "2026-12-15T07:20:07.741006+00:00", "method": "GET", "path": "project/[association check]/permissionscheme", "status": 200}
+{"at": "2026-12-15T07:20:08.779011+00:00", "method": "GET", "path": "project/[association check]/permissionscheme", "status": 200}
+{"at": "2026-12-15T07:20:09.788965+00:00", "method": "GET", "path": "project/[association check]/permissionscheme", "status": 200}
+{"at": "2026-12-15T07:20:10.885470+00:00", "method": "GET", "path": "project/[association check]/permissionscheme", "status": 200}
+{"at": "2026-12-15T07:20:11.894284+00:00", "method": "GET", "path": "project/[association check]/permissionscheme", "status": 200}
+{"at": "2026-12-15T07:20:12.892353+00:00", "method": "GET", "path": "project/[association check]/permissionscheme", "status": 200}
+{"at": "2026-12-15T07:20:13.890394+00:00", "method": "GET", "path": "project/[association check]/permissionscheme", "status": 200}
+{"at": "2026-12-15T07:20:14.674564+00:00", "method": "GET", "path": "project/[association check]/permissionscheme", "status": 200}
+{"at": "2026-12-15T07:20:15.707947+00:00", "method": "GET", "path": "project/[association check]/permissionscheme", "status": 200}
+{"at": "2026-12-15T07:20:16.709188+00:00", "method": "GET", "path": "project/[association check]/permissionscheme", "status": 200}
+{"at": "2026-12-15T07:20:17.522192+00:00", "method": "GET", "path": "project/[association check]/permissionscheme", "status": 200}
+{"at": "2026-12-15T07:20:18.531453+00:00", "method": "GET", "path": "project/[association check]/permissionscheme", "status": 200}
+{"at": "2026-12-15T07:20:19.538845+00:00", "method": "GET", "path": "project/[association check]/permissionscheme", "status": 200}
+{"at": "2026-12-15T07:20:19.964996+00:00", "method": "GET", "path": "project/[association check]/permissionscheme", "status": 200}
+{"at": "2026-12-15T07:20:21.006405+00:00", "method": "GET", "path": "project/[association check]/permissionscheme", "status": 200}
+{"at": "2026-12-15T07:20:22.001782+00:00", "method": "GET", "path": "project/[association check]/permissionscheme", "status": 200}
+{"at": "2026-12-15T07:20:22.001869+00:00", "scheme": 10104, "associations": [], "projectsChecked": 26}
+{"at": "2026-12-15T07:20:23.029880+00:00", "method": "GET", "path": "role/10186", "status": 200}
+{"at": "2026-12-15T07:20:24.144252+00:00", "method": "DELETE", "path": "permissionscheme/10104/permission/14819", "status": 204}
+{"at": "2026-12-15T07:20:25.188817+00:00", "method": "DELETE", "path": "permissionscheme/10104/permission/14824", "status": 204}
+{"at": "2026-12-15T07:20:26.240108+00:00", "method": "DELETE", "path": "permissionscheme/10104/permission/14820", "status": 204}
+{"at": "2026-12-15T07:20:27.510490+00:00", "method": "DELETE", "path": "permissionscheme/10104/permission/14818", "status": 204}
+{"at": "2026-12-15T07:20:28.433940+00:00", "method": "DELETE", "path": "permissionscheme/10104/permission/14835", "status": 204}
+{"at": "2026-12-15T07:20:29.484399+00:00", "method": "DELETE", "path": "permissionscheme/10104/permission/14833", "status": 204}
+{"at": "2026-12-15T07:20:30.740731+00:00", "method": "DELETE", "path": "permissionscheme/10104/permission/14838", "status": 204}
+{"at": "2026-12-15T07:20:31.986267+00:00", "method": "DELETE", "path": "permissionscheme/10104/permission/14834", "status": 204}
+{"at": "2026-12-15T07:20:32.868916+00:00", "method": "DELETE", "path": "permissionscheme/10104/permission/14827", "status": 204}
+{"at": "2026-12-15T07:20:34.092284+00:00", "method": "DELETE", "path": "permissionscheme/10104/permission/14825", "status": 204}
+{"at": "2026-12-15T07:20:35.156939+00:00", "method": "DELETE", "path": "permissionscheme/10104/permission/14830", "status": 204}
+{"at": "2026-12-15T07:20:36.120966+00:00", "method": "DELETE", "path": "permissionscheme/10104/permission/14823", "status": 204}
+{"at": "2026-12-15T07:20:37.256194+00:00", "method": "DELETE", "path": "permissionscheme/10104/permission/14822", "status": 204}
+{"at": "2026-12-15T07:20:38.268546+00:00", "method": "DELETE", "path": "permissionscheme/10104/permission/14832", "status": 204}
+{"at": "2026-12-15T07:20:39.322318+00:00", "method": "DELETE", "path": "permissionscheme/10104/permission/14829", "status": 204}
+{"at": "2026-12-15T07:20:40.646194+00:00", "method": "DELETE", "path": "permissionscheme/10104/permission/14828", "status": 204}
+{"at": "2026-12-15T07:20:41.797801+00:00", "method": "DELETE", "path": "permissionscheme/10104/permission/14836", "status": 204}
+{"at": "2026-12-15T07:20:43.040400+00:00", "method": "DELETE", "path": "permissionscheme/10104/permission/14837", "status": 204}
+{"at": "2026-12-15T07:20:44.209682+00:00", "method": "DELETE", "path": "permissionscheme/10104/permission/14831", "status": 204}
+{"at": "2026-12-15T07:20:45.470622+00:00", "method": "DELETE", "path": "permissionscheme/10104/permission/14821", "status": 204}
+{"at": "2026-12-15T07:20:46.371958+00:00", "method": "DELETE", "path": "permissionscheme/10104/permission/14826", "status": 204}
+{"at": "2026-12-15T07:20:47.468817+00:00", "method": "GET", "path": "permissionscheme/10104?expand=permissions", "status": 200}
+{"at": "2026-12-15T07:20:47.468983+00:00", "schemeId": 10104, "onlyHuman": "projectLead", "grants": ["ADMINISTER_PROJECTS", "BROWSE_PROJECTS", "CREATE_ISSUES", "EDIT_ISSUES", "TRANSITION_ISSUES"], "systemGrants": 57}
+{"at": "2026-12-15T07:20:52.839610+00:00", "method": "GET", "path": "myself", "status": 200}
+{"at": "2026-12-15T07:20:53.612852+00:00", "method": "GET", "path": "mypermissions?permissions=ADMINISTER", "status": 200}
+{"at": "2026-12-15T07:20:54.649683+00:00", "method": "GET", "path": "permissionscheme/10103/permission/14755", "status": 200}
+{"at": "2026-12-15T07:20:55.716562+00:00", "method": "GET", "path": "role/10003", "status": 200}
+{"at": "2026-12-15T07:20:56.731767+00:00", "method": "GET", "path": "project/APISO", "status": 404}
+{"at": "2026-12-15T07:20:58.417919+00:00", "method": "GET", "path": "permissionscheme", "status": 200}
+{"at": "2026-12-15T07:20:59.655976+00:00", "method": "GET", "path": "permissionscheme/10104?expand=permissions", "status": 200}
+{"at": "2026-12-15T07:20:59.656204+00:00", "schemeId": 10104, "onlyHuman": "projectLead", "grants": ["ADMINISTER_PROJECTS", "BROWSE_PROJECTS", "CREATE_ISSUES", "EDIT_ISSUES", "TRANSITION_ISSUES"], "systemGrants": 57}
+{"at": "2026-12-15T07:21:04.296935+00:00", "method": "POST", "path": "project", "status": 201}
+{"at": "2026-12-15T07:21:04.297037+00:00", "createdProject": 10203}
+{"at": "2026-12-15T07:21:05.116068+00:00", "method": "GET", "path": "project/APISO", "status": 200}
+{"at": "2026-12-15T07:21:06.155254+00:00", "method": "GET", "path": "project/APISO/permissionscheme", "status": 200}
+{"at": "2026-12-15T07:21:07.417611+00:00", "method": "GET", "path": "project/[association check]/permissionscheme", "status": 200}
+{"at": "2026-12-15T07:21:08.430003+00:00", "method": "GET", "path": "project/[association check]/permissionscheme", "status": 200}
+{"at": "2026-12-15T07:21:09.511500+00:00", "method": "GET", "path": "project/[association check]/permissionscheme", "status": 200}
+{"at": "2026-12-15T07:21:10.563243+00:00", "method": "GET", "path": "project/[association check]/permissionscheme", "status": 200}
+{"at": "2026-12-15T07:21:10.887863+00:00", "method": "GET", "path": "project/[association check]/permissionscheme", "status": 200}
+{"at": "2026-12-15T07:21:11.919547+00:00", "method": "GET", "path": "project/[association check]/permissionscheme", "status": 200}
+{"at": "2026-12-15T07:21:12.739923+00:00", "method": "GET", "path": "project/[association check]/permissionscheme", "status": 200}
+{"at": "2026-12-15T07:21:13.770404+00:00", "method": "GET", "path": "project/[association check]/permissionscheme", "status": 200}
+{"at": "2026-12-15T07:21:14.815325+00:00", "method": "GET", "path": "project/[association check]/permissionscheme", "status": 200}
+{"at": "2026-12-15T07:21:15.870699+00:00", "method": "GET", "path": "project/[association check]/permissionscheme", "status": 200}
+{"at": "2026-12-15T07:21:16.249458+00:00", "method": "GET", "path": "project/[association check]/permissionscheme", "status": 200}
+{"at": "2026-12-15T07:21:17.238817+00:00", "method": "GET", "path": "project/[association check]/permissionscheme", "status": 200}
+{"at": "2026-12-15T07:21:18.234184+00:00", "method": "GET", "path": "project/[association check]/permissionscheme", "status": 200}
+{"at": "2026-12-15T07:21:19.258832+00:00", "method": "GET", "path": "project/[association check]/permissionscheme", "status": 200}
+{"at": "2026-12-15T07:21:20.233301+00:00", "method": "GET", "path": "project/[association check]/permissionscheme", "status": 200}
+{"at": "2026-12-15T07:21:21.256543+00:00", "method": "GET", "path": "project/[association check]/permissionscheme", "status": 200}
+{"at": "2026-12-15T07:21:21.598795+00:00", "method": "GET", "path": "project/[association check]/permissionscheme", "status": 200}
+{"at": "2026-12-15T07:21:22.584062+00:00", "method": "GET", "path": "project/[association check]/permissionscheme", "status": 200}
+{"at": "2026-12-15T07:21:22.942908+00:00", "method": "GET", "path": "project/[association check]/permissionscheme", "status": 200}
+{"at": "2026-12-15T07:21:23.912056+00:00", "method": "GET", "path": "project/[association check]/permissionscheme", "status": 200}
+{"at": "2026-12-15T07:21:24.286036+00:00", "method": "GET", "path": "project/[association check]/permissionscheme", "status": 200}
+{"at": "2026-12-15T07:21:25.347058+00:00", "method": "GET", "path": "project/[association check]/permissionscheme", "status": 200}
+{"at": "2026-12-15T07:21:26.339223+00:00", "method": "GET", "path": "project/[association check]/permissionscheme", "status": 200}
+{"at": "2026-12-15T07:21:26.339629+00:00", "scheme": 10104, "associations": ["10203"], "projectsChecked": 27}
+{"at": "2026-12-15T07:21:27.404736+00:00", "method": "POST", "path": "permissions/check", "status": 200}
+{"at": "2026-12-15T07:21:27.404819+00:00", "profile": "A", "effective": [{"permission": "BROWSE_PROJECTS", "issues": [], "projects": [10203]}, {"permission": "CREATE_ISSUES", "issues": [], "projects": [10203]}, {"permission": "TRANSITION_ISSUES", "issues": [], "projects": [10203]}, {"permission": "EDIT_ISSUES", "issues": [], "projects": [10203]}, {"permission": "ADMINISTER_PROJECTS", "issues": [], "projects": [10203]}]}
+{"at": "2026-12-15T07:21:28.466242+00:00", "method": "POST", "path": "permissions/check", "status": 200}
+{"at": "2026-12-15T07:21:28.466356+00:00", "profile": "B", "effective": [{"permission": "BROWSE_PROJECTS", "issues": [], "projects": []}, {"permission": "CREATE_ISSUES", "issues": [], "projects": []}, {"permission": "TRANSITION_ISSUES", "issues": [], "projects": []}, {"permission": "EDIT_ISSUES", "issues": [], "projects": []}, {"permission": "ADMINISTER_PROJECTS", "issues": [], "projects": []}]}
+{"at": "2026-12-15T07:21:28.839265+00:00", "method": "GET", "path": "issue/APISO-1?fields=project,summary,labels,description", "status": 404}
+{"at": "2026-12-15T07:21:29.316614+00:00", "method": "POST", "path": "search/jql", "status": 200}
+{"at": "2026-12-15T07:21:31.030234+00:00", "method": "POST", "path": "issue", "status": 201}
+{"at": "2026-12-15T07:21:31.030329+00:00", "createdIssue": "APISO-1"}
+{"at": "2026-12-15T07:21:32.068717+00:00", "method": "GET", "path": "issue/APISO-1?fields=project,summary,labels,description", "status": 200}
+{"at": "2026-12-15T07:21:33.299005+00:00", "method": "POST", "path": "permissions/check", "status": 200}
+{"at": "2026-12-15T07:21:33.299115+00:00", "profile": "A", "effective": [{"permission": "BROWSE_PROJECTS", "issues": [66411], "projects": [10203]}, {"permission": "CREATE_ISSUES", "issues": [66411], "projects": [10203]}, {"permission": "TRANSITION_ISSUES", "issues": [66411], "projects": [10203]}, {"permission": "EDIT_ISSUES", "issues": [66411], "projects": [10203]}, {"permission": "ADMINISTER_PROJECTS", "issues": [66411], "projects": [10203]}]}
+{"at": "2026-12-15T07:21:34.460662+00:00", "method": "POST", "path": "permissions/check", "status": 200}
+{"at": "2026-12-15T07:21:34.460780+00:00", "profile": "B", "effective": [{"permission": "BROWSE_PROJECTS", "issues": [], "projects": []}, {"permission": "CREATE_ISSUES", "issues": [], "projects": []}, {"permission": "TRANSITION_ISSUES", "issues": [], "projects": []}, {"permission": "EDIT_ISSUES", "issues": [], "projects": []}, {"permission": "ADMINISTER_PROJECTS", "issues": [], "projects": []}]}

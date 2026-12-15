@@ -1,0 +1,20 @@
+{
+  "source": "Operator report, 2026-12-15 MYT",
+  "observed": {
+    "APTEST-3": {
+      "panelState": "VERIFIED_READY_FOR_DONE",
+      "trust": "E2",
+      "jiraStatus": "Done",
+      "visibleRemediationSubtasks": 3
+    },
+    "APTEST-5": { "jiraStatus": "Backlog" },
+    "controlTower": {
+      "APTEST-3": "STRICT_AUTHENTICATED",
+      "APTEST-4": "STRICT_AUTHENTICATED",
+      "APTEST-5": "DEMO_LOGICAL_VERIFIED",
+      "policyVersion": 3,
+      "expectedRolesAndDemoEnabled": true
+    }
+  },
+  "unverified": ["Full requirement matrix", "Clipboard copying", "Demo panel watermark"]
+}

@@ -2,14 +2,16 @@
 
 Development 3.2.0 is installed on one-atlas-vrjv.atlassian.net. Both identities and stored policy v3 were verified. [Live results and evidence index](../evidence/live-tests/development/README.md) cover Level 1, independent approval, role denial, concurrency, drift, demo isolation, exports and workflow transitions. APTEST-3 and APTEST-4 are Done with E2. APTEST-5 remains demo-only in Backlog. APTEST-6 through APTEST-11 are the existing remediation subtasks. B lacks comment and closure privileges. The nonblocking failures are expected and must remain visible.
 
-## One operator response
+## T-16 complete
 
-1. In the existing Jira session, open [APTEST-3](https://one-atlas-vrjv.atlassian.net/browse/APTEST-3) and [APTEST-5](https://one-atlas-vrjv.atlassian.net/browse/APTEST-5) → Apps → AgentProof. Refresh evidence. Confirm the formal E2 and demo-only badges, three PASS rows, lease and remediation display. Use Copy acceptance record on each and paste privately. Confirm the formal heading and demo non-authoritative watermark. On the Control Tower check all three tracked statuses. Report only results or error codes. No account IDs or clipboard contents.
-2. T-16 requires a restricted second Jira project. The current authorization is APTEST only. If desired, authorize one isolated, free, company-managed test project and one disposable issue on the same demo site, accessible to A and denied to B, with no shared scheme changes. Alternatively identify a pre-existing isolated test issue and explicitly authorize that target. Leave T-16 blocked if neither is available.
-3. For cost monitoring report the latest displayed usage and actual and forecast charges when available. Include settings and refresh time only if visible. Stop on charge risk.
+[Restricted project evidence](../evidence/live-tests/t16/README.md) confirms A can read the stored APISO-1 contract. B received exactly the expected browse denial on four requests. Scheme 10104 is exclusive to APISO. Keep this fixture isolated and preserve both independent sessions. No APTEST settings changed.
+
+## Remaining browser check
+
+The [operator observations](../evidence/live-tests/development/operator-ui-2026-12-15.json) confirm the formal E2 badge, Jira statuses, Control Tower, persisted policy and visible subtasks. On [APTEST-3](https://one-atlas-vrjv.atlassian.net/browse/APTEST-3) and [APTEST-5](https://one-atlas-vrjv.atlassian.net/browse/APTEST-5), open AgentProof. Check REQ-1 through REQ-3 for builder evidence and PASS reviews. Verify the demo-only panel warning on APTEST-5. Copy each record and paste privately, checking the formal title and non-authoritative demo watermark. Report only missing rows, warning visibility and whether each copy succeeded or needed a fallback. Do not send the clipboard contents.
 
 ## Engineering resume
 
-Preserve both OAuth sessions and policy v3. Do not rerun the successful deliveries, modify completed fixtures, re-register the app or reconfigure Jira. Validate saved evidence using `node scripts/check-acceptance.mjs`, `node scripts/check-security.mjs` and the local checks in README. For an authorized restricted fixture verify A's positive control and B's no-data denial with their own MCP sessions. Do not substitute administrative credentials. Reference-runner execution is closed for the completed fixture.
+Run the offline evidence checks documented in README. Preserve all fixtures and existing reports. Do not repeat successful OAuth, live delivery, provisioning or T-16. Earlier snapshots include consent failures and E1-only checks. The later acceptance and isolation archives supersede them.
 
-P0 remains blocked on T-16 and standalone SDK validation including T-19. P-01 and P-06a remain blocked under the recorded development exceptions. P1 requires the final live UI check. Level 2, production, Sharing, Marketplace and paid operations remain unauthorized.
+T-19 remains BLOCKED because the installed standalone SDK rejects app.rovo. P-01 and P-06a remain blocked under the recorded development exceptions. The 10:07 MYT operator reading predates these tests. Neither post-run charges nor the billing settings or refresh timestamp have been confirmed. Check free headroom before any additional live testing. Level 2, production, Sharing, Marketplace and paid operations remain unauthorized.

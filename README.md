@@ -14,6 +14,7 @@ npm run build
 npm test
 node --test scripts/oauth/policy.test.mjs
 node scripts/check-acceptance.mjs
+node scripts/check-t16.mjs
 node reference-runner/run.mjs --local
 ```
 

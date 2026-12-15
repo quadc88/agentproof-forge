@@ -1,0 +1,7 @@
+
+> agentproof-forge@0.0.1 audit:manifest
+> node --require ./scripts/offline.cjs scripts/audit.cjs
+
+manifest.yml SDK validation success: false
+app should NOT have additional property 'rovo'
+SDK audit exit 1

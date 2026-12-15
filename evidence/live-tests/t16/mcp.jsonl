@@ -1,0 +1,9 @@
+{"at":"2026-12-15T07:21:40.719Z","control":"APTEST","identitiesMatched":["A","B"],"distinct":true}
+{"at":"2026-12-15T07:21:42.814Z","profile":"A","tool":"get-verification-status","statusCode":404,"error":"UNINITIALIZED","identityMatched":false}
+{"at":"2026-12-15T07:21:45.125Z","profile":"A","tool":"register-acceptance-contract","statusCode":200,"issueId":"66411","version":1}
+{"at":"2026-12-15T07:21:46.035Z","profile":"A","tool":"get-verification-status","statusCode":200,"issueId":"66411","projectId":"10203","state":"CONTRACT_LOCKED","version":1,"requirements":1,"identityMatched":true}
+{"at":"2026-12-15T07:21:46.617Z","profile":"B","tool":"get-verification-status","args":{"issueKeyOrId":"APISO-1"},"statusCode":403,"fieldCount":2,"exactDenial":true,"response":{"statusCode":403,"error":"UNAUTHORIZED_JIRA_PERMISSION BROWSE_PROJECTS"}}
+{"at":"2026-12-15T07:21:47.205Z","profile":"B","tool":"get-verification-status","args":{"issueKeyOrId":"66411"},"statusCode":403,"fieldCount":2,"exactDenial":true,"response":{"statusCode":403,"error":"UNAUTHORIZED_JIRA_PERMISSION BROWSE_PROJECTS"}}
+{"at":"2026-12-15T07:21:48.834Z","profile":"B","tool":"export-acceptance-record","args":{"issueKeyOrId":"66411"},"statusCode":403,"fieldCount":2,"exactDenial":true,"response":{"statusCode":403,"error":"UNAUTHORIZED_JIRA_PERMISSION BROWSE_PROJECTS"}}
+{"at":"2026-12-15T07:21:49.395Z","profile":"B","tool":"get-next-agent-action","args":{"projectKeyOrId":"10203","role":"verifier","maxIssues":1},"statusCode":403,"fieldCount":2,"exactDenial":true,"response":{"statusCode":403,"error":"UNAUTHORIZED_JIRA_PERMISSION BROWSE_PROJECTS"}}
+{"at":"2026-12-15T07:21:49.395Z","complete":true}

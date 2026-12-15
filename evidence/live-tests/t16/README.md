@@ -1,0 +1,10 @@
+# T-16 · Restricted project evidence
+
+On 2026-12-15 the operator authorized one project and one issue on the existing Jira demo site. These records are from development 3.2.0. Run `node scripts/check-t16.mjs` to check the archived results without network access.
+
+1. [Jira setup](jira.jsonl) used the scoped administration credential only for setup and inspection. Jira rejected the initial user-based scheme request (400). Scheme 10104 was then created with five project lead permissions. Jira also added 21 member grants and 57 system grants. We checked for zero project associations, removed only the 21 member grants on 10104 and kept all system grants. No global role, existing project or shared scheme was edited.
+2. [APISO](fixture.json) was created with that scheme and A as its lead. The association check found only 10203. Effective permission checks before and after creating APISO-1 confirmed A could browse and B could not. The association checks counted visible projects without archiving unrelated project names.
+3. [MCP results](mcp.jsonl) used only the two saved OAuth sessions. Both authenticated actors matched the pinned hashes on APTEST. A's initial UNINITIALIZED response has no actor field, hence identityMatched is false on that error. A locked a strict description-derived contract and then read it with a verified actor. B tried the issue key, immutable ID, export and project discovery. Each response contained exactly statusCode and error. No evidence, state or contract was returned.
+4. The live observations confirm isolation at the response boundary. The storage-read ordering check is separately exercised in [test/access.test.ts](../../../test/access.test.ts) and recorded in [the local report](../../integration-tests/review-local.txt). It verifies access denial before any storage read. No live instrumentation of storage internals was used.
+
+This bounded test used nine MCP action calls. No new OAuth, APTEST writes, deployment, subscription change or billable service was requested. Post-test metered usage is unverified.
