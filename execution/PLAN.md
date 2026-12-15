@@ -1,7 +1,7 @@
 # PLAN.md — AgentProof V1.2.1 Execution Roadmap (Target Ready: 2026-12-20)
 
 ## Stage 1 — Live Platform Probe (Non-Production Dev Site)
-Development 2.2.0 passed P-02 through P-05. Development 3.0.0 is installed under COST-01, SDK-01 and SEQ-02. [User access and project policy](HANDOFF.md) block live integration. Distribution prerequisites move to Stage 3 without waiver.
+Development 2.2.0 passed P-02 through P-05. Development 3.2.0 is installed under COST-01, SDK-01 and SEQ-02. Stored policy v3, both profiles and Level 1 passed. See [remaining checks](HANDOFF.md). Distribution prerequisites move to Stage 3 without waiver.
 - [ ] **M1.1 [P0]** Query Forge MCP Server & inspect `@forge/*` `.d.ts` types (Custom Entity types/transactions, 240 KiB limits, `rovo:mcp`, `app.rovo`, function `jira:workflowValidator`, Forge quotas); log in `evidence/platform-probe/sdk-notes.md`.
 - [ ] **M1.2 [P0]** Scaffold minimal compilable Forge probe app + static manifest check (`T-19`); pass `typecheck`, `test`, `forge lint`.
 - [x] **M1.3 [HUMAN GATE 1]** Provision dev site (`forge site provision`), configure Account A & Account B, deploy probe to `development`, enable External MCP in Atlassian Admin, complete dual-account OAuth 2.1 consent.
@@ -10,7 +10,7 @@ Development 2.2.0 passed P-02 through P-05. Development 3.0.0 is installed under
 SEQ-01 (operator approved 2026-12-15) permits independent Stage 2 code and local tests while Stage 1 live gates remain blocked. No acceptance criteria changed.
 
 ## Stage 2 — Autonomous MVP Development (`P0` -> `P1` -> `P1+`)
-[Local tests](../evidence/unit-tests/product-local.txt) and [integration results](../evidence/integration-tests/handlers-local.txt) cover M2.1–M2.7 locally. Checkboxes for implementation alone do not grant acceptance. MCP-10 is approved and covered by [local integration tests](../evidence/integration-tests/resumed-local.txt). Standalone SDK compatibility and live product gates remain BLOCKED.
+[Local tests](../evidence/unit-tests/product-local.txt) and [integration results](../evidence/integration-tests/handlers-local.txt) cover M2.1–M2.7 locally. Checkboxes for implementation alone do not grant acceptance. MCP-10 is approved and covered by [local integration tests](../evidence/integration-tests/resumed-local.txt). Standalone SDK compatibility, restricted-project isolation and final live UI checks remain BLOCKED.
 
 ### Track A: `P0` Mandatory Core & Level 1 Runner
 - [x] **M2.1 [P0]** Implement `src/types/protocol.ts` and pure deterministic core (`adfParser`, `contractExtractor`, `antiGamingEngine`, `stateMachine`, `recordBuilder`, payload size guards).

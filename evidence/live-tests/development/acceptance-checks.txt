@@ -1,0 +1,5 @@
+Policy v3 and both account checks verified. Level 1 exercised eight tools.
+T-02, T-03 and T-07 verified from role, permission and overlapping lease calls.
+APTEST-3 E2: Independently Reproduced Done export and Jira workflow verified.
+APTEST-4 E2: Independently Reproduced Done export and Jira workflow verified.
+APTEST-5 LOGICAL_SEPARATION_ONLY Backlog export and Jira workflow verified.

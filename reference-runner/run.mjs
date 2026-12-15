@@ -49,7 +49,7 @@ function run(cwd, program, args, status = 0) {
   assert.equal(result.status, status, program + ' unexpected exit')
   return result.stdout.trim()
 }
-function git(dir, ...args) {
+export function git(dir, ...args) {
   return run(dir, 'git', [
     '-c',
     'user.name=AgentProof Demo',
@@ -60,7 +60,7 @@ function git(dir, ...args) {
     ...args,
   ])
 }
-function tests(dir, fail) {
+export function tests(dir, fail) {
   const gitCommitSha = git(dir, 'rev-parse', 'HEAD')
   assert.match(gitCommitSha, /^[a-f0-9]{40}$/)
   run(dir, 'npm', ['test'], Number(fail))
@@ -109,6 +109,13 @@ export async function loop(issueKeyOrId, clients, sessions, fixture) {
     const target = index === 2 ? { projectKeyOrId: 'APTEST' } : { issueKeyOrId: issue }
     if ([0, 3, 4, 5, 6].includes(index)) target.idempotencyKey = randomUUID()
     const result = await clients[who].call(tools[index], { ...target, ...params })
+    if (fixture) {
+      const { statusCode, error, version, lifecycleState, trustLevel, runNumber } = result
+      console.log(JSON.stringify({ at: new Date().toISOString(), issue, who, tool: tools[index],
+        statusCode, error, version, lifecycleState, trustLevel, runNumber,
+        remediation: result.outbox?.map(o => [o.status, o.subTaskKey]),
+        effects: result.sideEffectOutbox?.map(o => [o.kind, o.status]) }))
+    }
     assert.equal(result.statusCode, 200, tools[index] + ' failed')
     assert.notEqual(result.lifecycleState, 'ESCALATED')
     return result
@@ -254,9 +261,13 @@ async function main() {
   try {
     for (const profile of profiles) clients.push(await connect(profile, tools))
     const record = await loop(issue, clients, sessions, fixture)
+    const { builderAccountId, verifierAccountId } = record.json.proof
+    verifyActors([builderAccountId, verifierAccountId].map(actorAccountId => ({ actorAccountId, projectId: record.json.proof.projectId })))
+    assert.deepEqual(JSON.parse(record.markdown.split('~~~json')[1].split('~~~')[0]), record.json)
+    const archive = JSON.stringify(record).replaceAll(builderAccountId, '[A]').replaceAll(verifierAccountId, '[B]')
     writeFileSync(
       join(root, 'evidence/live-tests', issue + '-' + randomUUID() + '.json'),
-      JSON.stringify(record),
+      archive + '\n',
       { mode: 0o600, flag: 'wx' },
     )
   } finally {

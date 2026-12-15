@@ -13,6 +13,7 @@ npm run typecheck
 npm run build
 npm test
 node --test scripts/oauth/policy.test.mjs
+node scripts/check-acceptance.mjs
 node reference-runner/run.mjs --local
 ```
 
@@ -20,7 +21,7 @@ The build generates the copy frame bundle. The local runner creates a disposable
 
 ## Forge and Jira
 
-Development 3.0.0 uses the root manifest and AGENTPROOF_PRODUCT_ID. The [probe manifest](probe/manifest.yml) is historical. Authenticated validation passed and the standalone SDK still rejects app.rovo. See the [operator procedure](execution/HANDOFF.md) and [deployment evidence](evidence/live-tests/development/).
+Development 3.2.0 uses the root manifest and AGENTPROOF_PRODUCT_ID. The [probe manifest](probe/manifest.yml) is historical. Authenticated validation passed and the standalone SDK still rejects app.rovo. See the [operator procedure](execution/HANDOFF.md) and [deployment evidence](evidence/live-tests/development/).
 
 After an authorized product installation, a project administrator configures account IDs and remediation limits in the Control Tower. Roles default to empty. The board summarizes up to 25 visible issues. Set the AgentProof Done Gate on every transition to Done in the isolated workflow. An authorized contract administrator locks sequential REQ-1 through REQ-N lines or explicit requirements. The issue panel displays evidence, leases and fixes, and lets authorized verifiers record reproduction and copy the server-generated record.
 
@@ -35,4 +36,4 @@ Follow [skill.md](skill.md). The tool names and verbs match [the frozen protocol
 
 Fields ending in Json remain JSON strings. Each requirement proof contains reqId and note. Verdicts also carry status. Check status after mutations for current outbox results. The atomic receipt predates Jira dispatch.
 
-The live Level 1 entry point is reference-runner/run.mjs with --development and the recorded formal fixture APTEST-3. It requires recorded product authorization, BUILDER_MCP_PROFILE=a and VERIFIER_MCP_PROFILE=b, two distinct OAuth identities, the exact custom endpoint, and eight exposed actions. Both profiles discovered all eight tools. Live execution awaits user access and project policy. The runner checks the formal E2 state and exported record. A real workflow transition must be verified separately. The gated --level2 mode uses isolated ephemeral read-only Codex sessions with agentproof-builder and agentproof-verifier profiles. The runner brokers MCP requests and tests. It accepts only the expected minimal demo patch. Level 2 requires P0 and P1 acceptance and explicit no-cost authorization. Neither live mode has run.
+The [live Level 1 run](evidence/live-tests/development/level1.txt) completed on APTEST-3 with A building and B verifying. The runner executed real Git checkouts, compared both identities, validated the exported Markdown and JSON and archived sanitized evidence. Jira separately accepted Done. Preserve the completed fixtures. The Level 2 runner remains gated on P0, P1 and explicit no-cost authorization.

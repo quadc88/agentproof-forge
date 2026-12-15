@@ -1,0 +1,3 @@
+{"at": "2026-12-15T07:04:47.472962+00:00", "step": "baseline", "key": "APTEST-5", "method": "GET", "status": 200, "state": "Backlog", "children": [], "digest": "4d5012a28070f714b733ca745b772a079f9bc955f0b80ca42e6268097ca62c57"}
+{"at": "2026-12-15T07:04:48.926178+00:00", "step": "demo denied", "key": "APTEST-5", "method": "POST", "status": 400, "errors": ["Demo-mode issues cannot unlock an official AgentProof Done Gate."]}
+{"at": "2026-12-15T07:04:49.984022+00:00", "step": "final", "key": "APTEST-5", "method": "GET", "status": 200, "state": "Backlog", "children": [], "digest": "4d5012a28070f714b733ca745b772a079f9bc955f0b80ca42e6268097ca62c57"}

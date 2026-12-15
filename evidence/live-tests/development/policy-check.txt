@@ -1,0 +1,1 @@
+AP_POLICY_CHECK {"version":3,"buildersAB":true,"verifierB":true,"noContractAdmins":true,"max":5,"demo":true}

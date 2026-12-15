@@ -1,19 +1,15 @@
-# AgentProof development handoff
+# AgentProof development handoff · 2026-12-15
 
-[Development 3.0.0 results](../evidence/live-tests/development/README.md) include all eight MCP calls, T-01 and T-06, E1 drift rejection and three Jira remediation subtasks. The operator saw “No acceptance contract yet” on APTEST-3 as A. A's saved identity, project administration and builder access are verified. B can list tools, but project and issue reads return 403 FORGE_USER_CONSENT_REQUIRED. APTEST-5 was uninitialized and denied demo registration.
+Development 3.2.0 is installed on one-atlas-vrjv.atlassian.net. Both identities and stored policy v3 were verified. [Live results and evidence index](../evidence/live-tests/development/README.md) cover Level 1, independent approval, role denial, concurrency, drift, demo isolation, exports and workflow transitions. APTEST-3 and APTEST-4 are Done with E2. APTEST-5 remains demo-only in Backlog. APTEST-6 through APTEST-11 are the existing remediation subtasks. B lacks comment and closure privileges. The nonblocking failures are expected and must remain visible.
 
-## One operator check
+## One operator response
 
-1. As B, open [APTEST-3](https://one-atlas-vrjv.atlassian.net/browse/APTEST-3) → Apps → AgentProof. Accept only the expected development app Jira read/write and storage grant if prompted. Check whether the panel shows “No acceptance contract yet.” In the APTEST Control Tower confirm B has no Save policy button.
-2. As A, refresh APTEST → AgentProof Control Tower. Note the displayed policy version. Use `node scripts/policy-ids.mjs` privately to compare the IDs if needed. Builders should be A and B, Verifiers only B, Contract administrators empty, maximum attempts 5. Enable “Allow new demo contracts” for the APTEST-5 test. Save only if changes are needed, then refresh and confirm the persisted version and checkbox. Leave Jira permissions unchanged. Stop on unexpected scope or cost.
-3. Report the B panel result, whether B has an editor, and A's refreshed policy version, role match and demo checkbox state. Send only error codes for failures. Do not send IDs, credentials, links or tokens. No MCP login is requested.
+1. In the existing Jira session, open [APTEST-3](https://one-atlas-vrjv.atlassian.net/browse/APTEST-3) and [APTEST-5](https://one-atlas-vrjv.atlassian.net/browse/APTEST-5) → Apps → AgentProof. Refresh evidence. Confirm the formal E2 and demo-only badges, three PASS rows, lease and remediation display. Use Copy acceptance record on each and paste privately. Confirm the formal heading and demo non-authoritative watermark. On the Control Tower check all three tracked statuses. Report only results or error codes. No account IDs or clipboard contents.
+2. T-16 requires a restricted second Jira project. The current authorization is APTEST only. If desired, authorize one isolated, free, company-managed test project and one disposable issue on the same demo site, accessible to A and denied to B, with no shared scheme changes. Alternatively identify a pre-existing isolated test issue and explicitly authorize that target. Leave T-16 blocked if neither is available.
+3. For cost monitoring report the latest displayed usage and actual and forecast charges when available. Include settings and refresh time only if visible. Stop on charge risk.
 
-## Resume
+## Engineering resume
 
-Use `node scripts/oauth/product.mjs` to recheck both account hashes and A-only administration after the browser check. Do not replace B with Jira administrative credentials. Keep the formal runner locked until access, roles and free headroom are confirmed. A repeated consent error can also reflect a Jira denial. Check the underlying grant before requesting new OAuth.
+Preserve both OAuth sessions and policy v3. Do not rerun the successful deliveries, modify completed fixtures, re-register the app or reconfigure Jira. Validate saved evidence using `node scripts/check-acceptance.mjs`, `node scripts/check-security.mjs` and the local checks in README. For an authorized restricted fixture verify A's positive control and B's no-data denial with their own MCP sessions. Do not substitute administrative credentials. Reference-runner execution is closed for the completed fixture.
 
-- APTEST-3 is reserved for the untouched formal Level 1 run. Once ready, use `BUILDER_MCP_PROFILE=a VERIFIER_MCP_PROFILE=b node reference-runner/run.mjs --development APTEST-3`. Verify actual Done and sanitize exported evidence before staging.
-- APTEST-4 is ready for the two-builder race at state v16. Keep APTEST-6 through APTEST-8. Test B's permission denial, unauthorized verifier A against a B submission, and both drift paths after valid independent approval on a description-derived contract. Avoid replaying the archived E1 controls.
-- APTEST-5 needs demo registration and B's single-account logical loop, watermarked export and denied Done. Verify UI and exports on actual issues. T-16 requires an independently restricted project fixture outside the current APTEST-only authorization. Do not query unrelated projects.
-
-P-02 through P-05 remain passed. COST-01 permits bounded free testing only. SDK-01 and SEQ-02 leave the standalone SDK and distribution checks blocked. Keep Sharing, production, Marketplace, paid calls and Level 2 disabled.
+P0 remains blocked on T-16 and standalone SDK validation including T-19. P-01 and P-06a remain blocked under the recorded development exceptions. P1 requires the final live UI check. Level 2, production, Sharing, Marketplace and paid operations remain unauthorized.

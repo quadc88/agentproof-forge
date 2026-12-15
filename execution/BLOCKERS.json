@@ -17,14 +17,14 @@
       "reason": "P-02 through P-05 passed. P-01 and P-06a remain BLOCKED, development may proceed under recorded exceptions. Distribution checks deferred to Stage 3."
     },
     {
-      "id": "M2-live",
-      "status": "BLOCKED",
-      "reason": "A identity, Jira admin and builder verified. B project and issue reads returned 403 FORGE_USER_CONSENT_REQUIRED. Saved policy version and full roles require Control Tower confirmation. Demo registration denied on uninitialized APTEST-5. T-02, T-03, T-05, T-07, post-E2 T-11, Level 1, protected unlock, positive exports and full UI remain BLOCKED. See HANDOFF.md."
-    },
-    {
       "id": "T-16",
       "status": "BLOCKED",
       "reason": "Only APTEST is authorized. A distinct restricted project and authorized control are unavailable. Local denial tests do not establish live isolation."
+    },
+    {
+      "id": "M2.7",
+      "status": "BLOCKED",
+      "reason": "Final live issue panels, clipboard and board require authenticated browser observation. Local copy tests passed."
     }
   ],
   "resolvedBlockers": [
@@ -77,6 +77,11 @@
       "id": "MCP-10",
       "status": "RESOLVED",
       "reason": "Operator approved reportJson for the two oversized actions only."
+    },
+    {
+      "id": "M2-live",
+      "status": "RESOLVED",
+      "reason": "Both profiles and policy v3 verified. Level 1, APTEST security controls, demo, exports and workflow passed. T-16 and UI tracked separately."
     }
   ]
 }
