@@ -1,0 +1,148 @@
+
+> agentproof-forge@0.0.1 typecheck
+> tsc --noEmit
+
+
+> agentproof-forge@0.0.1 build
+> tsc && esbuild src/copy.ts --bundle --minify --outfile=static/copy/bundle.js
+
+
+  static/copy/bundle.js  94.7kb
+
+⚡ Done in 13ms
+
+> agentproof-forge@0.0.1 test
+> vitest run --dir test --reporter=verbose
+
+
+ RUN  v5.1.2 /home/agentproof/projects/agentproof-forge
+
+ ✓ test/core.test.ts > contract and payload boundaries > ADF marks, lists and breaks preserve requirement text 6ms
+ ✓ test/core.test.ts > contract and payload boundaries > T-18 secret values cannot reach a record or an error message 3ms
+ ✓ test/core.test.ts > contract and payload boundaries > T-18 nesting, UTF-8 and collection limits 2ms
+ ✓ test/core.test.ts > identity and leases > T-01 both transports reject self-certification regardless of label 2ms
+ ✓ test/core.test.ts > identity and leases > T-02 admin without the verifier role cannot vote 1ms
+ ✓ test/core.test.ts > identity and leases > T-03 and T-16 resolve access before exposing records 1ms
+ ✓ test/core.test.ts > identity and leases > T-07 local second claim denied even for same account 0ms
+ ✓ test/core.test.ts > identity and leases > T-08 lease boundaries, renewal and release 1ms
+ ✓ test/core.test.ts > identity and leases > T-09 permission recheck precedes replay, account isolation and payload binding 3ms
+ ✓ test/core.test.ts > formal and demo outcomes > T-04 strict cannot downgrade 0ms
+ ✓ test/core.test.ts > formal and demo outcomes > T-05 demo stays watermarked and cannot pass Done 1ms
+ ✓ test/core.test.ts > formal and demo outcomes > T-06, T-11 authoritative gate checks both live and transition edits 2ms
+ ✓ test/core.test.ts > formal and demo outcomes > T-10 stale run, hash, version, or commit cannot count 1ms
+ ✓ test/core.test.ts > formal and demo outcomes > T-12 move requires destination access and invalidates approval 3ms
+ ✓ test/core.test.ts > formal and demo outcomes > T-13 fabricated digest is E1 only, malformed PASS fails 1ms
+ ✓ test/core.test.ts > formal and demo outcomes > T-17 five failed attempts escalate and close leases 6ms
+ ✓ test/core.test.ts > T-14 and T-15 ambiguous dispatch cannot become a blind retry 1ms
+ ✓ test/core.test.ts > T-03 browse cannot change project policy or dispatch remediation 0ms
+ ✓ test/core.test.ts > records reject a verdict whose binding differs from stored E1 1ms
+ ✓ test/core.test.ts > duplicate requirements and nonzero test runs are not evidence of complete delivery 0ms
+ ✓ test/core.test.ts > outbox grouping and historical approval bounds 1ms
+stdout | test/probe.test.ts > validator denies read failure
+{
+  reason: 'entity-read',
+  issueIdType: 'string',
+  elapsedMs: 0,
+  hasFields: true,
+  descriptionEdited: false
+}
+
+stdout | test/probe.test.ts > validator normalizes numeric Jira IDs and rejects unsafe numbers
+{
+  reason: 'untracked',
+  issueIdType: 'number',
+  elapsedMs: 0,
+  hasFields: false,
+  descriptionEdited: false
+}
+
+stdout | test/probe.test.ts > validator normalizes numeric Jira IDs and rejects unsafe numbers
+{
+  reason: 'issue-id',
+  issueIdType: 'number',
+  elapsedMs: 0,
+  hasFields: false,
+  descriptionEdited: false
+}
+
+stdout | test/probe.test.ts > validator normalizes numeric Jira IDs and rejects unsafe numbers
+{
+  reason: 'issue-id',
+  issueIdType: 'number',
+  elapsedMs: 0,
+  hasFields: false,
+  descriptionEdited: false
+}
+
+stdout | test/probe.test.ts > validator normalizes numeric Jira IDs and rejects unsafe numbers
+{
+  reason: 'issue-id',
+  issueIdType: 'number',
+  elapsedMs: 0,
+  hasFields: false,
+  descriptionEdited: false
+}
+
+ ✓ test/probe.test.ts > description key order is stable, live and transition drift each deny 5ms
+ ✓ test/probe.test.ts > UTF-8 ceiling includes JSON quotes 3ms
+ ✓ test/probe.test.ts > missing identity cannot reach Jira 1ms
+ ✓ test/probe.test.ts > browse-only permission flags stop the race before storage 3ms
+ ✓ test/probe.test.ts > validator denies read failure 1ms
+ ✓ test/probe.test.ts > T-19 probe subset only: approved tag, two actions, wiring and egress 3ms
+ ✓ test/probe.test.ts > reject injected external access, licensing, remotes and providers 2ms
+ ✓ test/probe.test.ts > no Forge LLM imports or dependencies 1ms
+ ✓ test/probe.test.ts > development manifest differs only by the temporary metadata omission 3ms
+ ✓ test/probe.test.ts > the probe keeps the frozen runtime and interpolates the registered identity 1ms
+ ✓ test/probe.test.ts > validator normalizes numeric Jira IDs and rejects unsafe numbers 1ms
+ ✓ test/product.test.ts > T-01/02/06/09/11/12/15 authenticated flow, property ignored, gate fail closed 28ms
+ ✓ test/product.test.ts > T-03/16 permission revocation before cache or state read 3ms
+ ✓ test/product.test.ts > T-07 local competing conditional writes 2ms
+ ✓ test/product.test.ts > T-14/15 ambiguous dispatch, bounded polls, no repeat create 5ms
+ ✓ test/product.test.ts > T-19 product manifest is Jira only with eight concise actions 26ms
+ ✓ test/product.test.ts > transport preserves frozen report fields and rejects identity or lease overrides 2ms
+ ✓ test/product.test.ts > identical concurrent requests receive one lease receipt 1ms
+ ✓ test/product.test.ts > T-15 fallback link fails separately from confirmed creation 3ms
+ ✓ test/access.test.ts > T-16 blocked Jira access prevents every storage read 3ms
+ ✓ test/access.test.ts > consent error 401 never retries as app 1ms
+ ✓ test/access.test.ts > consent error 403 never retries as app 0ms
+ ✓ test/access.test.ts > T-03 uses immutable IDs and empty default roles after Jira resolution 1ms
+
+ Test Files  4 passed (4)
+      Tests  44 passed (44)
+   Start at  09:12:36
+   Duration  349ms (import 44%, tests 37%, transform 15%, worker 4%)
+
+TAP version 13
+# Subtest: require all base scopes and only read access to Jira
+ok 1 - require all base scopes and only read access to Jira
+  ---
+  duration_ms: 3.22063
+  type: 'test'
+  ...
+# Subtest: drop refresh, ID tokens and unrelated response fields before storage
+ok 2 - drop refresh, ID tokens and unrelated response fields before storage
+  ---
+  duration_ms: 4.763851
+  type: 'test'
+  ...
+# Subtest: callback checks exact URI, state, duplicates, issuer, PKCE and denial
+ok 3 - callback checks exact URI, state, duplicates, issuer, PKCE and denial
+  ---
+  duration_ms: 0.765309
+  type: 'test'
+  ...
+# Subtest: hidden reader restores TTY, handles fragmented paste and accepts once
+ok 4 - hidden reader restores TTY, handles fragmented paste and accepts once
+  ---
+  duration_ms: 0.962975
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 68.557072

@@ -1,0 +1,20 @@
+
+> agentproof-forge@0.0.1 test
+> vitest run --dir test test/product.test.ts --reporter=verbose
+
+
+ RUN  v5.1.2 /home/agentproof/projects/agentproof-forge
+
+ ✓ test/product.test.ts > T-01/02/06/09/11/12/15 authenticated flow, property ignored, gate fail closed 17ms
+ ✓ test/product.test.ts > T-03/16 permission revocation before cache or state read 2ms
+ ✓ test/product.test.ts > T-07 local competing conditional writes 1ms
+ ✓ test/product.test.ts > T-14/15 ambiguous dispatch, bounded polls, no repeat create 3ms
+ ✓ test/product.test.ts > T-19 product manifest is Jira only with eight concise actions 19ms
+ ✓ test/product.test.ts > transport preserves frozen report fields and rejects identity or lease overrides 2ms
+ ✓ test/product.test.ts > identical concurrent requests receive one lease receipt 1ms
+ ✓ test/product.test.ts > T-15 fallback link fails separately from confirmed creation 2ms
+
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  09:12:36
+   Duration  221ms (tests 40%, import 40%, transform 18%, worker 3%)

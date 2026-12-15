@@ -1,0 +1,12 @@
+The linter checks the app code for known errors. Warnings are issues you should fix, but they won't stop the app code from building.
+Press Ctrl+C to cancel.
+
+/home/agentproof/projects/agentproof-forge/manifest.yml
+71:25   error    must NOT have more than 10 properties  MANIFEST_INVALID_RULE
+
+71:25   error    action required properties are 'function, description, actionType' or 'function, description, actionVerb' or 'endpoint, description, actionVerb' or 'endpoint, description, actionType'  MANIFEST_INVALID_RULE
+
+429:2   error    jira:issuePanel required properties are 'function, icon, title, key' or 'icon, resource, title, key'  MANIFEST_INVALID_RULE
+
+X 3 issues (3 errors, 0 warnings, 0 approvals)
+  Issues found are not automatically fixable with forge lint.

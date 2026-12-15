@@ -14,8 +14,6 @@ Verify two distinct identities and five flags on APTEST-2 before mutation. Test 
 
 M2.1 is implemented locally in src/types and src/core. Contract extraction recognizes sequential REQ-1 through REQ-N lines or explicit requirements. Approval and lease times use Unix milliseconds. Pure transitions return proposed values. They neither persist state nor certify that external tests actually ran.
 
-M2.2 and M2.3 have partial local implementations in src/services. The Jira resolver uses asUser before project configuration access. The authorization callback must derive cache identity from trusted context. No Stage 2 handler is connected to the probe deployment. [Local report](../evidence/unit-tests/stage2-local.txt) includes mocks for Jira response handling and local assertions for concurrency preconditions. No platform pass is implied.
+M2.2–M2.5 and M2.7 now include the conditional store, eight tools, validator, dispatcher, UI Kit and local integration tests. Use npm run build before lint. The root manifest is for the local product. Never deploy it over AgentProofProbe. The exact installed probe manifest is preserved in probe/manifest.yml.
 
-Next integration work includes the Custom Entity repository and conditional writes for state, run and cache, real conflict mapping, Jira side effects and live role checks. Preserve APTEST probe data isolation. Do not substitute the Stage 1 fixture for product state.
-
-Manual callback update: the default helper accepts the full redirected loopback URL in hidden terminal input. No forwarding is needed. Never share the URL in chat.
+Authenticated development lint against the registration reports one scope upgrade approval for write:jira-work. No approval was given. The standalone SDK still rejects app.rovo. Forge rejects the frozen 18 and 13 top-level fields. The local reportJson transport preserves the fields inside ten inputs. Keep wire compatibility BLOCKED pending operator review. Tests simulate Jira and storage. They cannot certify platform behavior.

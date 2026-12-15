@@ -6,7 +6,7 @@ const assert = require('node:assert/strict')
 const { parse } = require('yaml')
 function stageProbe() {
   const source = fs.readFileSync('probe/manifest.dev.yml', 'utf8')
-  const canonical = parse(fs.readFileSync('manifest.yml', 'utf8'))
+  const canonical = parse(fs.readFileSync('probe/manifest.yml', 'utf8'))
   assert.equal(canonical.app.rovo.tag, 'apforge')
   delete canonical.app.rovo
   assert.deepEqual(parse(source), canonical)

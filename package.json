@@ -5,7 +5,7 @@
   "scripts": {
     "typecheck": "tsc --noEmit",
     "test": "vitest run --dir test",
-    "build": "tsc",
+    "build": "tsc && esbuild src/copy.ts --bundle --minify --outfile=static/copy/bundle.js",
     "lint:offline": "sh scripts/lint.sh",
     "audit:manifest": "node --require ./scripts/offline.cjs scripts/audit.cjs",
     "lint:authenticated": "ATL_FORGE_ATTRIBUTION_SKILL_NAME=forge-app-builder forge lint -e development",
@@ -13,11 +13,17 @@
   },
   "dependencies": {
     "@forge/api": "^8.6.0",
-    "@forge/kvs": "^2.1.4"
+    "@forge/bridge": "^7.5.0",
+    "@forge/kvs": "^2.1.4",
+    "@forge/react": "^12.6.1",
+    "@forge/resolver": "^2.0.2",
+    "react": "^18.3.1"
   },
   "devDependencies": {
     "@forge/manifest": "^13.10.0",
     "@types/node": "^22.20.8",
+    "@types/react": "^18.3.33",
+    "esbuild": "^0.28.2",
     "typescript": "^5.9.3",
     "vitest": "^5.1.2",
     "yaml": "^2.9.1"

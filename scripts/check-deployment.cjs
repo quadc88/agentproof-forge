@@ -2,7 +2,7 @@
 const assert = require('node:assert/strict')
 const { readFileSync } = require('node:fs')
 const { parse } = require('yaml')
-const manifest = parse(readFileSync('manifest.yml', 'utf8'))
+const manifest = parse(readFileSync('probe/manifest.yml', 'utf8'))
 const snapshot = (name) => JSON.parse(readFileSync('evidence/platform-probe/' + name + '.json', 'utf8'))
 const v = snapshot('development-v2')
 assert.equal(v.environment, 'development')

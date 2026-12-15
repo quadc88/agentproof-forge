@@ -22,6 +22,8 @@ export type Permission =
   | 'CREATE_ISSUES'
   | 'TRANSITION_ISSUES'
 export type Config = Pick<Issue, 'projectId' | 'projectKey'> & {
+  updatedAt?: number
+  updatedByAccountId?: string
   builderAccountIds: string[]
   verifierAccountIds: string[]
   contractAdminAccountIds: string[]
@@ -150,9 +152,9 @@ export type State = Issue & {
   })[]
   outbox: Remediation[]
   sideEffectOutbox: {
-    kind: 'AUDIT_COMMENT' | 'CLOSE_SUBTASK'
+    kind: 'AUDIT_COMMENT' | 'CLOSE_SUBTASK' | 'RELATES'
     runNumber: number
-    status: 'PENDING' | 'DONE' | 'FAILED_NONBLOCKING'
+    status: 'PENDING' | 'DISPATCHING' | 'DONE' | 'FAILED_NONBLOCKING'
     subTaskKey?: string
   }[]
   escalationReport: {

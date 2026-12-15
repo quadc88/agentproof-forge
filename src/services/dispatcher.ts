@@ -1,0 +1,231 @@
+import api, { route } from '@forge/api'
+import { reconcile } from './outboxReconciler'
+import { checkSubtask, jiraGet } from './jiraClient'
+import type { Access, Remediation, State } from '../types/protocol'
+import type { Repository } from './entityStore'
+import { requireThat } from '../core/guards'
+
+const adf = (text: string) => ({
+  type: 'doc',
+  version: 1,
+  content: [{ type: 'paragraph', content: [{ type: 'text', text }] }],
+})
+const post = (path: ReturnType<typeof route>, body: unknown) =>
+  api
+    .asUser()
+    .requestJira(path, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+    })
+const label = (item: Remediation) => 'ap-rem-' + item.remediationId
+const validKey = (key: unknown): key is string =>
+  typeof key === 'string' && /^[A-Z][A-Z0-9_]*-[1-9]\d*$/.test(key)
+
+export async function search(s: State, item: Remediation): Promise<string[]> {
+  requireThat(
+    /^\d+$/.test(s.projectId) && /^[a-f0-9]{16}$/.test(item.remediationId),
+  )
+  const resp = await post(route`/rest/api/3/search/jql`, {
+    jql: 'project = "' + s.projectId + '" AND labels = "' + label(item) + '"',
+    fields: ['key'],
+    maxResults: 100,
+  })
+  requireThat(resp.ok, 'JIRA_REQUEST_FAILED', 503)
+  const data = await resp.json()
+  requireThat(
+    Array.isArray(data.issues) && !data.nextPageToken,
+    'INCOMPLETE_SEARCH',
+    503,
+  )
+  const keys = data.issues.map((i: { key: string }) => i.key)
+  requireThat(keys.every(validKey))
+  return keys
+}
+
+async function create(s: State, item: Remediation) {
+  const types = await jiraGet(
+    route`/rest/api/3/issue/createmeta/${s.projectId}/issuetypes?maxResults=100`,
+  )
+  const options: { id: string; name: string; subtask: boolean }[] =
+    types.issueTypes ?? types.values ?? []
+  const type =
+    options.find((t) => t.subtask) ?? options.find((t) => t.name === 'Task')
+  requireThat(type && /^\d+$/.test(type.id), 'NO_REMEDIATION_TYPE', 422)
+  const fields = {
+    project: { id: s.projectId },
+    issuetype: { id: type.id },
+    summary: item.title,
+    labels: [label(item)],
+    description: adf(item.failureReason + ' — ' + item.passCriteria),
+    ...(type.subtask ? { parent: { id: s.issueId } } : {}),
+  }
+  const response = await post(route`/rest/api/3/issue`, { fields })
+  if (!response.ok)
+    return reconcile(
+      item,
+      { kind: 'rejected', http: response.status },
+      Date.now(),
+    )
+  const { key } = await response.json()
+  requireThat(validKey(key))
+  const created = reconcile(item, { kind: 'created', key }, Date.now())
+  return { created, fallback: !type.subtask }
+}
+export const jiraEffects = {
+  create,
+  search,
+  async link(s: State, key: string) {
+    const link = await post(route`/rest/api/3/issueLink`, {
+      type: { name: 'Relates' },
+      inwardIssue: { id: s.issueId },
+      outwardIssue: { key },
+    })
+    requireThat(link.ok)
+  },
+  async comment(s: State, n: number) {
+    const res = await post(route`/rest/api/3/issue/${s.issueId}/comment`, {
+      body: adf(
+        'AgentProof E2 independent review accepted run ' +
+          n +
+          '. External execution is reported, not cryptographically proven.',
+      ),
+    })
+    requireThat(res.ok)
+  },
+  async close(s: State, key: string) {
+    const id = await checkSubtask(key, s.projectId, s.issueId)
+    const transitions = await jiraGet(
+      route`/rest/api/3/issue/${id}/transitions`,
+    )
+    const done = transitions.transitions.find(
+      (t: { to: { statusCategory: { key: string } } }) =>
+        t.to.statusCategory.key === 'done',
+    )
+    requireThat(done?.id)
+    requireThat(
+      (
+        await post(route`/rest/api/3/issue/${id}/transitions`, {
+          transition: { id: done.id },
+        })
+      ).ok,
+    )
+  },
+}
+
+// Called only after the authoritative mutation and its idempotency entry commit.
+// A failed result write leaves DISPATCHING for expiry. Never retry an ambiguous create.
+export async function dispatch(
+  db: Repository,
+  initial: State,
+  x: Access,
+  effects = jiraEffects,
+) {
+  let current = initial
+  const persist = async (next: State) => {
+    next.version = current.version + 1
+    await db.commit({
+      before: current,
+      state: next,
+      configVersion: x.config.version,
+    })
+    current = next
+  }
+  const replace = async (index: number, item: Remediation) => {
+    const outbox = current.outbox.slice()
+    outbox[index] = item
+    await persist({ ...current, outbox })
+  }
+  const { accountId, permissions } = x.actor
+  const canCreate =
+    permissions.CREATE_ISSUES === true &&
+    (permissions.ADMINISTER_PROJECTS === true ||
+      x.config.builderAccountIds.includes(accountId) ||
+      x.config.verifierAccountIds.includes(accountId))
+  for (let index = 0; index < current.outbox.length; index++) {
+    const item = current.outbox[index],
+      now = Date.now()
+    if (item.status === 'DISPATCHING') {
+      const next = reconcile(item, { kind: 'expire' }, now)
+      if (next !== item) await replace(index, next)
+    } else if (item.status === 'UNKNOWN' && canCreate) {
+      const keys = await effects.search(current, item)
+      await replace(index, reconcile(item, { kind: 'poll', keys }, now))
+    } else if (['PENDING', 'FAILED_RECOVERABLE'].includes(item.status)) {
+      if (!canCreate) {
+        if (item.status === 'PENDING')
+          await replace(index, {
+            ...item,
+            status: 'FAILED_RECOVERABLE',
+            lastError: 'CREATE_ISSUES',
+            updatedAt: now,
+          })
+        continue
+      }
+      const sent = reconcile(item, { kind: 'dispatch' }, now)
+      await replace(index, sent)
+      let result: Remediation
+      let fallback = false
+      try {
+        const response = await effects.create(current, sent)
+        if ('created' in response) {
+          result = response.created
+          fallback = response.fallback
+        } else result = response
+      } catch {
+        result = reconcile(sent, { kind: 'uncertain' }, Date.now())
+      }
+      if (fallback) {
+        const outbox = current.outbox.slice()
+        outbox[index] = result
+        await persist({
+          ...current,
+          outbox,
+          sideEffectOutbox: [
+            ...current.sideEffectOutbox,
+            {
+              kind: 'RELATES',
+              status: 'PENDING',
+              subTaskKey: result.subTaskKey,
+              runNumber: item.runNumber,
+            },
+          ],
+        })
+        continue
+      }
+      await replace(index, result)
+    }
+  }
+
+  for (const [index, job] of current.sideEffectOutbox.entries()) {
+    if (job.status !== 'PENDING') continue
+    if (job.kind === 'RELATES') {
+      if (!canCreate) continue
+    } else if (
+      job.runNumber !== current.latestRunNumber ||
+      current.activeApproval?.verifierAccountId !== accountId
+    )
+      continue
+    const reserved = current.sideEffectOutbox.slice()
+    reserved[index] = { ...job, status: 'DISPATCHING' }
+    await persist({ ...current, sideEffectOutbox: reserved })
+    let status: 'DONE' | 'FAILED_NONBLOCKING' = 'DONE'
+    try {
+      if (job.kind === 'AUDIT_COMMENT')
+        await effects.comment(current, job.runNumber)
+      else if (job.kind === 'RELATES') {
+        requireThat(job.subTaskKey)
+        await effects.link(current, job.subTaskKey)
+      } else {
+        requireThat(job.subTaskKey && permissions.TRANSITION_ISSUES)
+        await effects.close(current, job.subTaskKey)
+      }
+    } catch {
+      status = 'FAILED_NONBLOCKING'
+    }
+    const jobs = current.sideEffectOutbox.slice()
+    jobs[index] = { ...job, status }
+    await persist({ ...current, sideEffectOutbox: jobs })
+  }
+  return current
+}

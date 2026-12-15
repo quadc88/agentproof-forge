@@ -58,3 +58,13 @@ Canonical app.rovo was present throughout successful authenticated lint, packagi
 ### APTEST runtime correction (2.1.0)
 
 Live APTEST Jira transition events carried numeric issue.id. Normalize safe positive integers to the same string used for entity keys. The development handler read Custom Entity storage and logged modifiedFields.description presence on a real transition. See [live logs](gate-live.txt). The 25-second general limit is not proof of Jira timeout behavior. No artificial timeout was induced.
+
+## SEQ-01 local product grounding • 2026-12-15
+
+Queried Forge MCP for transactions, action fields, validator, REST and UI Kit modules. Inspected @forge/react 12.6.1, @forge/bridge 7.5.0, @forge/resolver 2.0.2, manifest and KVS declarations. Use native jira:issuePanel and jira:projectPage with separate resource paths and resolver.function. Actions bind typed string and integer inputs. Use version predicates on state/config writes, requestHash absence on first cache write and runId absence on insert. State transitions also compare lifecycleState for verdicts. Query by projectId partition with issueId range. Top-level nulls omitted. The existing limits and billing checks above still apply. Product and deployed probe manifests are separate. No product deployment or registered product identity implied.
+
+### SEQ-01 local product validation
+
+The product manifest uses AGENTPROOF_PRODUCT_ID. The deployed two-tool manifest is preserved at probe/manifest.yml. Authenticated development lint substituted the existing registration only for validation. No deployment or upgrade was requested. The initial lint rejected more than ten top-level inputs (also see @forge/manifest manifest-schema.json maxProperties) and required an issue panel icon. The Forge documentation search did not establish a larger limit. A local SVG and a transport-only reportJson envelope for actions 5 and 6 brought lint to zero errors, with a major-version approval for write:jira-work still outstanding. Frozen flat input compatibility is BLOCKED. The standalone SDK still rejects app.rovo. See evidence/integration-tests/product-*.txt.
+
+Forge MCP Frame examples and installed React types support a bundled resource for clipboard access. The Frame invokes an authorized record resolver, with selection as a fallback when browser clipboard writes are unavailable. Browser behavior, resolver context, conditional failure codes and actual module invocations remain unverified.

@@ -124,3 +124,91 @@ export async function resolveAccess(
   authorize(issue, access)
   return { issue, access, description: data.fields.description as unknown }
 }
+
+// Only issue IDs from a freshly authorized Jira response are accepted downstream.
+export async function projectAccess(
+  context: { accountId?: string },
+  key: string,
+  admin = false,
+) {
+  requireThat(
+    context?.accountId?.trim() &&
+      typeof key === 'string' &&
+      /^[A-Z0-9_]{1,30}$/.test(key),
+  )
+  const p = await get(route`/rest/api/3/project/${key}`)
+  requireThat(id(p.id) && typeof p.key === 'string', 'JIRA_REQUEST_FAILED', 503)
+  const grants = flags(
+    await get(
+      route`/rest/api/3/mypermissions?projectId=${p.id}&permissions=BROWSE_PROJECTS,ADMINISTER_PROJECTS`,
+    ),
+    ['BROWSE_PROJECTS', 'ADMINISTER_PROJECTS'],
+  )
+  requireThat(
+    grants.BROWSE_PROJECTS,
+    'UNAUTHORIZED_JIRA_PERMISSION BROWSE_PROJECTS',
+    403,
+  )
+  if (admin)
+    requireThat(
+      grants.ADMINISTER_PROJECTS,
+      'UNAUTHORIZED_JIRA_PERMISSION ADMINISTER_PROJECTS',
+      403,
+    )
+  return {
+    projectId: p.id as string,
+    projectKey: p.key as string,
+    accountId: context.accountId!,
+    admin: grants.ADMINISTER_PROJECTS === true,
+  }
+}
+
+export async function checkSubtask(
+  key: string,
+  projectId: string,
+  parentId: string,
+) {
+  const sub = await get(
+    route`/rest/api/3/issue/${key}?fields=project,parent,issuetype`,
+  )
+  requireThat(
+    id(sub.id) &&
+      sub.fields?.project?.id === projectId &&
+      sub.fields?.parent?.id === parentId &&
+      sub.fields.issuetype?.subtask === true,
+  )
+  const permission = flags(
+    await get(
+      route`/rest/api/3/mypermissions?issueId=${sub.id}&permissions=BROWSE_PROJECTS,TRANSITION_ISSUES`,
+    ),
+    ['BROWSE_PROJECTS', 'TRANSITION_ISSUES'],
+  )
+  requireThat(
+    permission.BROWSE_PROJECTS && permission.TRANSITION_ISSUES,
+    'UNAUTHORIZED_JIRA_PERMISSION TRANSITION_ISSUES',
+    403,
+  )
+  return sub.id as string
+}
+export { get as jiraGet }
+
+export async function projectStatus(
+  issueId: string,
+  lifecycleState: string,
+  version: number,
+) {
+  await api
+    .asUser()
+    .requestJira(
+      route`/rest/api/3/issue/${issueId}/properties/agentproof_projection`,
+      {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          version,
+          lifecycleState,
+          readyForDone: lifecycleState === 'VERIFIED_READY_FOR_DONE',
+        }),
+      },
+    )
+}

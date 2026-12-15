@@ -6,7 +6,7 @@ type Identity = {
   accountId: string
   idempotencyKey: string
 }
-type Entry<T> = Omit<Identity, 'idempotencyKey'> & {
+export type Entry<T> = Omit<Identity, 'idempotencyKey'> & {
   requestHash: string
   statusCode: number
   responseJson: T

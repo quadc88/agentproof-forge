@@ -1,0 +1,196 @@
+import {
+  kvs,
+  Filter,
+  FilterConditions as F,
+  ForgeKvsAPIError,
+} from '@forge/kvs'
+import type { Config, Run, State } from '../types/protocol'
+import { entity, ProtocolError, requireThat } from '../core/guards'
+import type { Entry } from './idempotencyService'
+
+export type Reply = Record<string, unknown>
+export type Commit = {
+  before?: State
+  state?: State
+  configVersion?: number
+  config?: Config
+  run?: Run
+  cache?: { key: string; value: Entry<Reply> }
+}
+export interface Repository {
+  state(id: string): Promise<State | undefined>
+  config(id: string): Promise<Config | undefined>
+  run(id: string, n: number): Promise<Run | undefined>
+  cache(key: string): Promise<Entry<Reply> | undefined>
+  page(
+    projectId: string,
+    cursor?: string,
+  ): Promise<{ ids: string[]; next?: string }>
+  commit(change: Commit): Promise<void>
+}
+const names = {
+  state: 'ap-issue-state',
+  config: 'ap-project-config',
+  run: 'ap-evidence-run',
+  cache: 'ap-idempotency',
+}
+type Row = {
+  version: number
+  projectId: string
+  issueId: string
+  lifecycleState: string
+  data: string
+}
+const runKey = (id: string, n: number) => id + '#run#' + n
+// Encode nested values as JSON inside a declared string attribute. Measure the
+// actual (escaped) stored entity too. The indexed and CAS attributes stay typed.
+function encode(value: unknown) {
+  return JSON.stringify(entity(value))
+}
+function decode<T>(row: { data: string } | undefined): T | undefined {
+  if (!row) return undefined
+  return JSON.parse(row.data) as T
+}
+export async function commit(change: Commit) {
+  const { before, state, run, config, cache, configVersion } = change
+  requireThat(Boolean(state) !== Boolean(config))
+  const tx = kvs.transact()
+  if (state) {
+    requireThat(
+      state.version === (before?.version ?? 0) + 1 &&
+        (!before || before.issueId === state.issueId),
+    )
+    const { issueId, projectId, version, lifecycleState } = state
+    const cond = new Filter<Row>().and(
+      'version',
+      before ? F.equalTo(before.version) : F.notExists(),
+    )
+    if (run?.verdict)
+      cond.and('lifecycleState', F.equalTo('AWAITING_INDEPENDENT_VERIFICATION'))
+    tx.set(
+      issueId,
+      entity({
+        issueId,
+        projectId,
+        version,
+        lifecycleState,
+        data: encode(state),
+      }),
+      { entityName: names.state, conditions: cond },
+    )
+    if (configVersion !== undefined) {
+      tx.check<{ version: number }>(projectId, {
+        entityName: names.config,
+        conditions: new Filter<{ version: number }>().and(
+          'version',
+          configVersion ? F.equalTo(configVersion) : F.notExists(),
+        ),
+      })
+    }
+    if (run) {
+      requireThat(
+        run.issueId === issueId &&
+          run.projectId === projectId &&
+          run.runNumber === state.latestRunNumber,
+      )
+      const condition = new Filter<{
+        runId: string
+        finalized: boolean
+        data: string
+      }>().and('runId', run.verdict ? F.equalTo(run.runId) : F.notExists())
+      if (run.verdict) condition.and('finalized', F.equalTo(false))
+      tx.set(
+        runKey(issueId, run.runNumber),
+        entity({
+          runId: run.runId,
+          finalized: !!run.verdict,
+          data: encode(run),
+        }),
+        { entityName: names.run, conditions: condition },
+      )
+    }
+  }
+  if (config) {
+    requireThat(config.version === (configVersion ?? 0) + 1 && !run)
+    tx.set(
+      config.projectId,
+      entity({ version: config.version, data: encode(config) }),
+      {
+        entityName: names.config,
+        conditions: new Filter<{ version: number; data: string }>().and(
+          'version',
+          configVersion ? F.equalTo(configVersion) : F.notExists(),
+        ),
+      },
+    )
+  }
+  if (cache) {
+    tx.set(
+      cache.key,
+      entity({
+        requestHash: cache.value.requestHash,
+        data: encode(cache.value),
+      }),
+      {
+        entityName: names.cache,
+        conditions: new Filter<{ requestHash: string; data: string }>().and(
+          'requestHash',
+          F.notExists(),
+        ),
+      },
+    )
+  }
+  try {
+    await tx.execute()
+  } catch (e) {
+    if (
+      e instanceof ForgeKvsAPIError &&
+      (e.responseDetails.status === 409 ||
+        /CONDITION.*FAIL|TRANSACTION_CONFLICT/.test(e.code))
+    )
+      throw new ProtocolError(409, 'CONCURRENT_STATE_CONFLICT')
+    throw e
+  }
+}
+export const store: Repository = {
+  async state(id) {
+    const row = await kvs.entity<Row>(names.state).get(id)
+    const state = decode<State>(row)
+    if (row)
+      requireThat(
+        state &&
+          state.issueId === id &&
+          state.projectId === row.projectId &&
+          state.version === row.version &&
+          state.lifecycleState === row.lifecycleState,
+        'CORRUPT_STATE',
+        503,
+      )
+    return state
+  },
+  async config(id) {
+    return decode<Config>(
+      await kvs.entity<{ data: string }>(names.config).get(id),
+    )
+  },
+  async run(id, n) {
+    return decode<Run>(
+      await kvs.entity<{ data: string }>(names.run).get(runKey(id, n)),
+    )
+  },
+  async cache(key) {
+    return decode<Entry<Reply>>(
+      await kvs.entity<{ data: string }>(names.cache).get(key),
+    )
+  },
+  async page(projectId, cursor) {
+    const query = kvs
+      .entity<Row>(names.state)
+      .query()
+      .index('by-project', { partition: [projectId] })
+      .limit(25)
+    const result = await (cursor ? query.cursor(cursor) : query).getMany()
+    return { ids: result.results.map((r) => r.key), next: result.nextCursor }
+  },
+  commit,
+}

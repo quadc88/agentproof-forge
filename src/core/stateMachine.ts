@@ -247,7 +247,7 @@ export function verdict(
         item.subTaskKey &&
         !s.sideEffectOutbox.some(
           (effect) =>
-            effect.kind === 'CLOSE_SUBTASK' &&
+            (effect.kind === 'CLOSE_SUBTASK' || effect.kind === 'RELATES') &&
             effect.subTaskKey === item.subTaskKey,
         )
       )

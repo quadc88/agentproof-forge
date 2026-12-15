@@ -86,7 +86,7 @@ test('validator denies read failure', async () => {
   ).toBe(false)
 })
 
-const manifest = parse(readFileSync('manifest.yml', 'utf8'))
+const manifest = parse(readFileSync('probe/manifest.yml', 'utf8'))
 function audit(m: typeof manifest) {
   expect(Object.keys(m).sort()).toEqual([
     'app',

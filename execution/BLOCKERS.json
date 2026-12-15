@@ -20,6 +20,16 @@
       "id": "M1.4",
       "status": "BLOCKED",
       "reason": "P-01 through P-06a and unverified mandatory acceptance tests remain BLOCKED. SEQ-01 allows independent local development and tests only."
+    },
+    {
+      "id": "MCP-10",
+      "status": "BLOCKED",
+      "reason": "Forge rejects more than 10 inputs. Local reportJson transport for actions 5 and 6 requires wire-format scope review. No acceptance waiver."
+    },
+    {
+      "id": "M2-live",
+      "status": "BLOCKED",
+      "reason": "P0 and P1 product gates require live platform evidence and separate authorization for the write:jira-work upgrade. Preserve Stage 1 installation. No Level 2 execution until P0 and P1 pass."
     }
   ],
   "resolvedBlockers": [
