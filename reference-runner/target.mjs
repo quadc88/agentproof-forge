@@ -27,7 +27,13 @@ export function target(state, issue, role = 'formal') {
       'Unresolved development prerequisite ' + gate,
     )
   }
-  assert.equal(grant.costVerified, true)
+  assert.ok(
+    grant.costVerified === true ||
+      (grant.freeAllowanceTestingAuthorized === true &&
+        state.authorizedScopeExceptions.some(
+          (entry) => entry.id === 'COST-01' && entry.approvedBy === 'operator',
+        )),
+  )
 
   assert.ok(
     grant.appId === appId &&

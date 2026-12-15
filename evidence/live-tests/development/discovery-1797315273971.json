@@ -1,0 +1,268 @@
+[
+  {
+    "profile": "a",
+    "at": "2026-12-15T06:14:28.775Z",
+    "inventory": [
+      {
+        "name": "register-acceptance-contract_development",
+        "inputs": [
+          "expectedVersion",
+          "idempotencyKey",
+          "issueKeyOrId",
+          "requestedMode",
+          "requirementsJson"
+        ],
+        "required": [
+          "idempotencyKey",
+          "issueKeyOrId"
+        ]
+      },
+      {
+        "name": "get-verification-status_development",
+        "inputs": [
+          "issueKeyOrId"
+        ],
+        "required": [
+          "issueKeyOrId"
+        ]
+      },
+      {
+        "name": "get-next-agent-action_development",
+        "inputs": [
+          "maxIssues",
+          "projectKeyOrId",
+          "role"
+        ],
+        "required": [
+          "projectKeyOrId",
+          "role"
+        ]
+      },
+      {
+        "name": "claim-agent-task_development",
+        "inputs": [
+          "action",
+          "agentLabel",
+          "idempotencyKey",
+          "issueKeyOrId",
+          "leaseId",
+          "leaseTtlSeconds",
+          "role"
+        ],
+        "required": [
+          "action",
+          "idempotencyKey",
+          "issueKeyOrId",
+          "role"
+        ]
+      },
+      {
+        "name": "submit-delivery-evidence_development",
+        "inputs": [
+          "agentLabel",
+          "contractHash",
+          "contractVersion",
+          "gitCommitSha",
+          "idempotencyKey",
+          "issueKeyOrId",
+          "leaseId",
+          "repoId",
+          "reportJson",
+          "runId"
+        ],
+        "required": [
+          "contractHash",
+          "contractVersion",
+          "gitCommitSha",
+          "idempotencyKey",
+          "issueKeyOrId",
+          "leaseId",
+          "repoId",
+          "reportJson",
+          "runId"
+        ]
+      },
+      {
+        "name": "record-verification-verdict_development",
+        "inputs": [
+          "agentLabel",
+          "contractHash",
+          "contractVersion",
+          "gitCommitSha",
+          "idempotencyKey",
+          "issueKeyOrId",
+          "leaseId",
+          "reportJson",
+          "runId",
+          "runNumber"
+        ],
+        "required": [
+          "contractHash",
+          "contractVersion",
+          "gitCommitSha",
+          "idempotencyKey",
+          "issueKeyOrId",
+          "leaseId",
+          "reportJson",
+          "runId",
+          "runNumber"
+        ]
+      },
+      {
+        "name": "reconcile-remediations_development",
+        "inputs": [
+          "idempotencyKey",
+          "issueKeyOrId"
+        ],
+        "required": [
+          "idempotencyKey",
+          "issueKeyOrId"
+        ]
+      },
+      {
+        "name": "export-acceptance-record_development",
+        "inputs": [
+          "issueKeyOrId"
+        ],
+        "required": [
+          "issueKeyOrId"
+        ]
+      }
+    ],
+    "statusCode": 403,
+    "error": "FORGE_USER_CONSENT_REQUIRED"
+  },
+  {
+    "profile": "b",
+    "at": "2026-12-15T06:14:32.033Z",
+    "inventory": [
+      {
+        "name": "register-acceptance-contract_development",
+        "inputs": [
+          "expectedVersion",
+          "idempotencyKey",
+          "issueKeyOrId",
+          "requestedMode",
+          "requirementsJson"
+        ],
+        "required": [
+          "idempotencyKey",
+          "issueKeyOrId"
+        ]
+      },
+      {
+        "name": "get-verification-status_development",
+        "inputs": [
+          "issueKeyOrId"
+        ],
+        "required": [
+          "issueKeyOrId"
+        ]
+      },
+      {
+        "name": "get-next-agent-action_development",
+        "inputs": [
+          "maxIssues",
+          "projectKeyOrId",
+          "role"
+        ],
+        "required": [
+          "projectKeyOrId",
+          "role"
+        ]
+      },
+      {
+        "name": "claim-agent-task_development",
+        "inputs": [
+          "action",
+          "agentLabel",
+          "idempotencyKey",
+          "issueKeyOrId",
+          "leaseId",
+          "leaseTtlSeconds",
+          "role"
+        ],
+        "required": [
+          "action",
+          "idempotencyKey",
+          "issueKeyOrId",
+          "role"
+        ]
+      },
+      {
+        "name": "submit-delivery-evidence_development",
+        "inputs": [
+          "agentLabel",
+          "contractHash",
+          "contractVersion",
+          "gitCommitSha",
+          "idempotencyKey",
+          "issueKeyOrId",
+          "leaseId",
+          "repoId",
+          "reportJson",
+          "runId"
+        ],
+        "required": [
+          "contractHash",
+          "contractVersion",
+          "gitCommitSha",
+          "idempotencyKey",
+          "issueKeyOrId",
+          "leaseId",
+          "repoId",
+          "reportJson",
+          "runId"
+        ]
+      },
+      {
+        "name": "record-verification-verdict_development",
+        "inputs": [
+          "agentLabel",
+          "contractHash",
+          "contractVersion",
+          "gitCommitSha",
+          "idempotencyKey",
+          "issueKeyOrId",
+          "leaseId",
+          "reportJson",
+          "runId",
+          "runNumber"
+        ],
+        "required": [
+          "contractHash",
+          "contractVersion",
+          "gitCommitSha",
+          "idempotencyKey",
+          "issueKeyOrId",
+          "leaseId",
+          "reportJson",
+          "runId",
+          "runNumber"
+        ]
+      },
+      {
+        "name": "reconcile-remediations_development",
+        "inputs": [
+          "idempotencyKey",
+          "issueKeyOrId"
+        ],
+        "required": [
+          "idempotencyKey",
+          "issueKeyOrId"
+        ]
+      },
+      {
+        "name": "export-acceptance-record_development",
+        "inputs": [
+          "issueKeyOrId"
+        ],
+        "required": [
+          "issueKeyOrId"
+        ]
+      }
+    ],
+    "statusCode": 403,
+    "error": "FORGE_USER_CONSENT_REQUIRED"
+  }
+]

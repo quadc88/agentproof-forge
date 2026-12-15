@@ -33,7 +33,7 @@ export function developmentTools(list, tools) {
     )
   )
 }
-export async function connect(profile, tools, consent) {
+export async function connect(profile, tools, consent, inventory) {
   check(['a', 'b'].includes(profile))
   const root = join(homedir(), '.agentproof-probe'),
     dir = join(root, 'sdk-' + profile)
@@ -92,6 +92,13 @@ export async function connect(profile, tools, consent) {
   try {
     await client.connect(transport)
     const list = await client.listTools()
+    inventory?.(
+      list.tools.map((t) => ({
+        name: t.name,
+        inputs: Object.keys(t.inputSchema?.properties ?? {}),
+        required: t.inputSchema?.required ?? [],
+      })),
+    )
     check(developmentTools(list, tools))
     return {
       close: () => client.close(),
@@ -104,7 +111,12 @@ export async function connect(profile, tools, consent) {
         if (reply.isError) {
           const link = permissionLink(reply.content?.[0]?.text)
           if (link) {
-            if (profile === 'b' && name === 'probe-permissions') consent?.(link)
+            if (
+              name === 'get-next-agent-action' ||
+              name === 'get-verification-status' ||
+              (profile === 'b' && name === 'probe-permissions')
+            )
+              consent?.(link)
             throw Error('FORGE_USER_CONSENT_REQUIRED')
           }
           const code = reply.content?.[0]?.text?.match(

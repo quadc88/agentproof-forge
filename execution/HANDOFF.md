@@ -1,17 +1,18 @@
-# Human Gate 1 • remaining prerequisites
+# Development handoff
 
-[Live P-02 through P-05 passed](../evidence/platform-probe/hg1/README.md) on the existing development installation. Both profiles have completed consent. Preserve their sessions. Do not repeat successful probes. The operator approved reportJson for actions 5 and 6 and conditionally authorized the existing development installation upgrade with write:jira-work, fresh APTEST fixtures and routine tests.
+AgentProofProbe 3.0.0 is installed in development on one-atlas-vrjv.atlassian.net. Both existing MCP sessions discovered all eight actions. Project and issue reads returned FORGE_USER_CONSENT_REQUIRED for both accounts. This code also covers Jira 401 and 403 responses. Neither token expiry nor the exact cause is established.
 
-## One operator response
+## One operator procedure
 
-The [10:07 MYT snapshot](../evidence/platform-probe/hg1/usage-2026-12-15.json) shows USD 0 actual and forecast, 8.8575 of 200,000 GB-seconds used, and zero other displayed usage. The observation time is distinct from the metric refresh time.
-
-- Confirm account billing settings and the metric refresh timestamp if visible. Identify unavailable fields. Stop for potential charges.
-- Confirm Developer Console distribution prerequisites, including any restrictions or unmet requirements. Keep Sharing disabled. Do not publish or deploy to production.
-- Decide whether to explicitly allow development to proceed while the standalone app.rovo validator disagrees with the deployed platform. The [published schemas](../evidence/platform-probe/hg1/sdk-refresh.txt) still omit the property. Preserve the metadata and keep the SDK test blocked. Without an exception, wait for a compatible SDK.
+1. From the repository in a private terminal run `node scripts/policy-ids.mjs`. Keep the two output lines local. The helper checks the IDs against the original authenticated identities.
+2. In separate Jira browser profiles for A and B, open [APTEST-3](https://one-atlas-vrjv.atlassian.net/browse/APTEST-3) → Apps → AgentProof. If prompted, allow only AgentProofProbe development with the expected Jira read/write and app storage permissions. Stop for unexpected access or charges. Check whether each panel shows “No acceptance contract yet.” Leave the issue unchanged. Skip repeat MCP OAuth.
+3. As A, open APTEST → AgentProof Control Tower. At policy v0 paste the Builders line (A and B) and Verifiers line (B only). Leave Contract administrators empty. Keep maximum attempts at 5 and check Allow new demo contracts for APTEST-5 testing. Save once and verify v1. If already configured, compare without overwriting. B keeps Jira Browse Projects only. As B, check that the tower has no Save policy control.
+4. Report each panel result, policy version and whether B sees an editor. For errors, give only the step and error code. Never send IDs, tokens or consent links.
 
 ## Engineering resume
 
-P-01 and P-06a remain BLOCKED. Keep the development upgrade disabled until evidence or recorded scope exceptions cover all prerequisites. The deployed two-tool manifest remains in probe/manifest.yml. The local root product uses AGENTPROOF_PRODUCT_ID and retains deployed attributes and the validator key. Recheck the exact registration, development target, scope diff and index readiness. Validate all eight actions and every APTEST Done binding on upgrade. Preserve [APTEST-3](../evidence/platform-probe/hg1/agentproof-v121-formal.json) for the formal runner, [APTEST-4](../evidence/platform-probe/hg1/agentproof-v121-security.json) for security and drift, and [APTEST-5](../evidence/platform-probe/hg1/agentproof-v121-demo.json) for demo isolation. The recorded task snapshots include Done transition 41 with the Description screen. They provide fixture setup evidence only. Do not rerun setup or authentication.
+Use `node scripts/oauth/product.mjs` after the browser check. Require the two known identity hashes, APTEST project 10202 and A-only administration. If the handler still returns 403, distinguish app grant from Jira denial or delegated scope issues before considering any new OAuth. Never substitute the Jira administrative credential. Keep the runner locked until the policy, actors, target and free allowance are confirmed.
 
-The [latest local tests](../evidence/integration-tests/resumed-local.txt) exercised the recorded A and B permission patterns against simulated services. The runner verifies both profiles against archived account hashes and targets immutable issue 66402. Keep productDevelopmentAuthorized and costVerified false until the applicable conditions are satisfied. No production, Sharing, paid use or Level 2 execution is authorized.
+Continue formal Level 1 on APTEST-3, security and drift on APTEST-4 and isolated demo checks on APTEST-5. Require real protected Done, rejection, recovery, role isolation, UI and export evidence. Preserve [P-02 through P-05](../evidence/platform-probe/hg1/README.md) and [development results](../evidence/live-tests/development/README.md). Avoid repeating provisioning, installation or the untracked round trip.
+
+COST-01 permits bounded free development testing with monitoring. Pause on charge risk. P-01 and standalone SDK validation remain blocked. SDK-01 permits development only. SEQ-02 defers distribution checks to Stage 3. Sharing, production, Marketplace, paid calls and Level 2 remain unauthorized.

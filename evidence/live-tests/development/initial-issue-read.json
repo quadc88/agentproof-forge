@@ -1,0 +1,14 @@
+[
+  {
+    "profile": "a",
+    "status": 403,
+    "error": "FORGE_USER_CONSENT_REQUIRED",
+    "at": "2026-12-15T06:15:02.126Z"
+  },
+  {
+    "profile": "b",
+    "status": 403,
+    "error": "FORGE_USER_CONSENT_REQUIRED",
+    "at": "2026-12-15T06:15:03.175Z"
+  }
+]

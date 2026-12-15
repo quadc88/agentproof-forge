@@ -1,0 +1,93 @@
+
+> agentproof-forge@0.0.1 typecheck
+> tsc --noEmit
+
+
+> agentproof-forge@0.0.1 build
+> tsc && esbuild src/copy.ts --bundle --minify --outfile=static/copy/bundle.js
+
+
+  static/copy/bundle.js  94.7kb
+
+⚡ Done in 15ms
+
+> agentproof-forge@0.0.1 test
+> vitest run --dir test
+
+
+ RUN  v5.1.2 <repository>
+
+
+ Test Files  5 passed (5)
+      Tests  65 passed (65)
+   Start at  14:20:10
+   Duration  2.28s (tests 79%, import 12%, transform 8%, worker 1%)
+
+TAP version 13
+# Subtest: require all base scopes and only read access to Jira
+ok 1 - require all base scopes and only read access to Jira
+  ---
+  duration_ms: 3.579674
+  type: 'test'
+  ...
+# Subtest: drop refresh, ID tokens and unrelated response fields before storage
+ok 2 - drop refresh, ID tokens and unrelated response fields before storage
+  ---
+  duration_ms: 4.102799
+  type: 'test'
+  ...
+# Subtest: callback checks exact URI, state, duplicates, issuer, PKCE and denial
+ok 3 - callback checks exact URI, state, duplicates, issuer, PKCE and denial
+  ---
+  duration_ms: 0.8914
+  type: 'test'
+  ...
+# Subtest: hidden reader restores TTY, handles fragmented paste and accepts once
+ok 4 - hidden reader restores TTY, handles fragmented paste and accepts once
+  ---
+  duration_ms: 1.036396
+  type: 'test'
+  ...
+# Subtest: profile verification checks exact project, issue, identity separation and permissions
+ok 5 - profile verification checks exact project, issue, identity separation and permissions
+  ---
+  duration_ms: 1.406878
+  type: 'test'
+  ...
+# Subtest: level two cannot start before P0, P1 and explicit no-cost authorization
+ok 6 - level two cannot start before P0, P1 and explicit no-cost authorization
+  ---
+  duration_ms: 0.572774
+  type: 'test'
+  ...
+# Subtest: allow only development tools and private Atlassian consent origin
+ok 7 - allow only development tools and private Atlassian consent origin
+  ---
+  duration_ms: 0.342284
+  type: 'test'
+  ...
+# Subtest: conditional grant alone cannot start a product run, even if one approval flag changes
+ok 8 - conditional grant alone cannot start a product run, even if one approval flag changes
+  ---
+  duration_ms: 2.254551
+  type: 'test'
+  ...
+# Subtest: bounded testing requires both the cost decision and the development grant
+ok 9 - bounded testing requires both the cost decision and the development grant
+  ---
+  duration_ms: 0.734626
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 203.853477
+{"gitCommitSha":"6a63cc92dc7e4148f36135675a811d4a06b43533","changedFilesJson":"[\"package.json\",\"shipping.test.ts\",\"shipping.ts\"]","testCommand":"npm test","exitCode":1,"testsPassed":2,"testsFailed":1,"testsSkipped":0,"logSha256":"2cdedb6c4be2859b02f5ad7174a9c3eb9e0859a33b27cc3cd603ec4ce39d05ce","testOutputExcerpt":"REQ-1 charge 500 cents below the threshold passed\nREQ-2 free shipping from 5000 cents inclusive failed\nREQ-3 reject negative or fractional cents passed","requirementProofsJson":"[{\"reqId\":\"REQ-1\",\"note\":\"REQ-1 charge 500 cents below the threshold · passed\"},{\"reqId\":\"REQ-2\",\"note\":\"REQ-2 free shipping from 5000 cents inclusive · failed\"},{\"reqId\":\"REQ-3\",\"note\":\"REQ-3 reject negative or fractional cents · passed\"}]"}
+{"gitCommitSha":"7dd0ac6c00f4cc7b3a5cbf0a0af7308af0d29ca2","changedFilesJson":"[\"shipping.ts\"]","testCommand":"npm test","exitCode":0,"testsPassed":3,"testsFailed":0,"testsSkipped":0,"logSha256":"f89ce80bd04d61b4cf2546770b9875fab51ca5e212bf42c0fee8000eb2d3f74b","testOutputExcerpt":"REQ-1 charge 500 cents below the threshold passed\nREQ-2 free shipping from 5000 cents inclusive passed\nREQ-3 reject negative or fractional cents passed","requirementProofsJson":"[{\"reqId\":\"REQ-1\",\"note\":\"REQ-1 charge 500 cents below the threshold · passed\"},{\"reqId\":\"REQ-2\",\"note\":\"REQ-2 free shipping from 5000 cents inclusive · passed\"},{\"reqId\":\"REQ-3\",\"note\":\"REQ-3 reject negative or fractional cents · passed\"}]"}
+{"gitCommitSha":"7dd0ac6c00f4cc7b3a5cbf0a0af7308af0d29ca2","changedFilesJson":"[\"shipping.ts\"]","testCommand":"npm test","exitCode":0,"testsPassed":3,"testsFailed":0,"testsSkipped":0,"logSha256":"5a8409f2c4f3d0afc6ab8ad17ac0b8350387d86437d2199e5dd7ce98105c3ba8","testOutputExcerpt":"REQ-1 charge 500 cents below the threshold passed\nREQ-2 free shipping from 5000 cents inclusive passed\nREQ-3 reject negative or fractional cents passed","requirementProofsJson":"[{\"reqId\":\"REQ-1\",\"note\":\"REQ-1 charge 500 cents below the threshold · passed\"},{\"reqId\":\"REQ-2\",\"note\":\"REQ-2 free shipping from 5000 cents inclusive · passed\"},{\"reqId\":\"REQ-3\",\"note\":\"REQ-3 reject negative or fractional cents · passed\"}]"}
+Local Git and tests only. No Forge or MCP acceptance.

@@ -14,12 +14,12 @@
     {
       "id": "M1.4",
       "status": "BLOCKED",
-      "reason": "P-02 through P-05 passed. P-01 and P-06a remain BLOCKED pending remaining billing and distribution console evidence and resolution of the SDK discrepancy."
+      "reason": "P-02 through P-05 passed. P-01 and P-06a remain BLOCKED, development may proceed under recorded exceptions. Distribution checks deferred to Stage 3."
     },
     {
       "id": "M2-live",
       "status": "BLOCKED",
-      "reason": "Development upgrade conditionally authorized. Do not execute until Stage 1 and cost conditions are met. Product acceptance remains BLOCKED."
+      "reason": "Both profiles discovered eight tools but received 403 FORGE_USER_CONSENT_REQUIRED on project and issue reads. User grants and APTEST Control Tower policy require browser checks. Live protected workflow, security, Level 1 and UI acceptance remain BLOCKED. See HANDOFF.md."
     }
   ],
   "resolvedBlockers": [

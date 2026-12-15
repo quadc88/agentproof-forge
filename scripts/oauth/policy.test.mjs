@@ -159,3 +159,16 @@ test('conditional grant alone cannot start a product run, even if one approval f
     ]),
   )
 })
+
+test('bounded testing requires both the cost decision and the development grant', () => {
+  const state = JSON.parse(readFileSync(new URL('../../execution/STATE.json', import.meta.url)))
+  const grant = state.conditionalProductUpgrade
+  grant.status = 'READY'
+  grant.costVerified = false
+  assert.equal(target(state, 'APTEST-3').key, 'APTEST-3')
+  grant.freeAllowanceTestingAuthorized = false
+  assert.throws(() => target(state, 'APTEST-3'))
+  grant.freeAllowanceTestingAuthorized = true
+  state.authorizedScopeExceptions = state.authorizedScopeExceptions.filter(e => e.id !== 'COST-01')
+  assert.throws(() => target(state, 'APTEST-3'))
+})

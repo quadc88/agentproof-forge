@@ -1,0 +1,37 @@
+[
+  {
+    "entityName": "ap-evidence-run",
+    "indexName": "by-key (default)",
+    "indexStatus": "ACTIVE",
+    "partition": "None",
+    "range": "key (data key)"
+  },
+  {
+    "entityName": "ap-idempotency",
+    "indexName": "by-key (default)",
+    "indexStatus": "ACTIVE",
+    "partition": "None",
+    "range": "key (data key)"
+  },
+  {
+    "entityName": "ap-issue-state",
+    "indexName": "by-project",
+    "indexStatus": "CREATING",
+    "partition": "projectId",
+    "range": "issueId"
+  },
+  {
+    "entityName": "ap-issue-state",
+    "indexName": "by-key (default)",
+    "indexStatus": "ACTIVE",
+    "partition": "None",
+    "range": "key (data key)"
+  },
+  {
+    "entityName": "ap-project-config",
+    "indexName": "by-key (default)",
+    "indexStatus": "ACTIVE",
+    "partition": "None",
+    "range": "key (data key)"
+  }
+]
