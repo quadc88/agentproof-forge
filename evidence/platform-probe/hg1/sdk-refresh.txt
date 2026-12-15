@@ -1,0 +1,49 @@
+CLI latest
+{
+  "version": "16.1.0",
+  "dependencies.@forge/manifest": "13.10.0",
+  "dependencies.@forge/lint": "6.4.2"
+}
+manifest latest 13.10.0
+CLI next
+{
+  "version": "16.1.0-next.39",
+  "dependencies.@forge/manifest": "13.10.0-next.5",
+  "dependencies.@forge/lint": "6.4.2-next.30"
+}
+manifest next 13.11.0-next.6
+CLI experimental
+{
+  "version": "16.1.0-next.22-experimental-f9cb552",
+  "dependencies.@forge/manifest": "13.10.0-next.3-experimental-f9cb552",
+  "dependencies.@forge/lint": "6.4.2-next.17-experimental-f9cb552"
+}
+manifest experimental 13.10.0-next.3-experimental-f9cb552
+9eb209ea2f8b8af0a6cb3d2b27a243e031682c3c9746e5108317ad924abaf6f5  forge-manifest-13.10.0.tgz
+{
+  appRovo: false,
+  appAdditionalProperties: false,
+  rovoMcp: true,
+  typedRovo: false
+}
+8ab3a93c4ea3e4afd42c2b98e19a92749f473a217a329235fcb605405e6c59f2  forge-manifest-13.10.0-next.3-experimental-f9cb552.tgz
+{
+  appRovo: false,
+  appAdditionalProperties: false,
+  rovoMcp: true,
+  typedRovo: false
+}
+baea79bff2304f90fe0e1806baed6e6f1f7378864642cfb214b4af1ffac4eb84  forge-manifest-13.10.0-next.5.tgz
+{
+  appRovo: false,
+  appAdditionalProperties: false,
+  rovoMcp: true,
+  typedRovo: false
+}
+67d1bae58322cb74b0e0bda19e41ba1d9be9b26e48dc2b9211b2a4f872876dc9  forge-manifest-13.11.0-next.6.tgz
+{
+  appRovo: false,
+  appAdditionalProperties: false,
+  rovoMcp: true,
+  typedRovo: false
+}

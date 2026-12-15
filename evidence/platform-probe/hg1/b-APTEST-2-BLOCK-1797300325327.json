@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-15T02:05:22.262Z",
+  "profile": "b",
+  "issueKeyOrId": "APTEST-2",
+  "mode": "BLOCK",
+  "accountHash": "b09b45294927ee02c0e59e5c6c3b66c0e494cf91ed4ad2755e069d8ed907758d",
+  "before": {
+    "issueId": "66401",
+    "projectId": "10202",
+    "flags": {
+      "BROWSE_PROJECTS": true,
+      "EDIT_ISSUES": false,
+      "TRANSITION_ISSUES": false,
+      "CREATE_ISSUES": false,
+      "ADMINISTER_PROJECTS": false
+    }
+  },
+  "denied": "403 UNAUTHORIZED_JIRA_PERMISSION ADMINISTER_PROJECTS"
+}

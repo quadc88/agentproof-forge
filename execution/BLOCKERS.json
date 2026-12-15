@@ -12,24 +12,14 @@
       "reason": "Standalone SDK still rejects app.rovo despite canonical deployment. Eight-action T-19 remains blocked."
     },
     {
-      "id": "HG1",
-      "status": "BLOCKED",
-      "reason": "P-02 and P-05 BLOCKED. Both OAuth sessions accepted. B needs separate Forge user consent before independent permission and denial verification."
-    },
-    {
       "id": "M1.4",
       "status": "BLOCKED",
-      "reason": "P-03 and P-04 passed on probe 2.2.0. P-01, P-02, P-05, P-06a and live product acceptance remain BLOCKED. Refreshed billing, console prerequisites, independent B results and SDK compatibility outstanding."
-    },
-    {
-      "id": "MCP-10",
-      "status": "BLOCKED",
-      "reason": "Forge rejects more than 10 inputs. Local reportJson transport for actions 5 and 6 requires wire-format scope review. No acceptance waiver."
+      "reason": "P-02 through P-05 passed. P-01 and P-06a remain BLOCKED pending updated costs, console prerequisites and SDK discrepancy resolution."
     },
     {
       "id": "M2-live",
       "status": "BLOCKED",
-      "reason": "P0 and P1 product gates require live platform evidence and separate authorization for the write:jira-work upgrade. Preserve Stage 1 installation. No Level 2 execution until P0 and P1 pass."
+      "reason": "Development upgrade conditionally authorized. Do not execute until Stage 1 and cost conditions are met. Product acceptance remains BLOCKED."
     }
   ],
   "resolvedBlockers": [
@@ -72,6 +62,16 @@
       "id": "P03-P04",
       "status": "RESOLVED",
       "reason": "Live fixture races and protected workflow controls verified. See evidence/platform-probe/hg1/README.md."
+    },
+    {
+      "id": "HG1",
+      "status": "RESOLVED",
+      "reason": "P-02 and P-05 verified against both authenticated profiles and restricted denial. See hg1/verified-pair.txt."
+    },
+    {
+      "id": "MCP-10",
+      "status": "RESOLVED",
+      "reason": "Operator approved reportJson for the two oversized actions only."
     }
   ]
 }

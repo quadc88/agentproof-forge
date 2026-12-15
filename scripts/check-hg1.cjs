@@ -79,3 +79,46 @@ console.log(
   Math.max(...elapsed),
   'ms maximum handler time.',
 )
+
+// Pair the completed consent run with the privileged positive and restricted negative controls.
+const pair = JSON.parse(
+  read('../oauth/permissions-70695987-03a9-42c4-9d79-c29bb1395c86.json'),
+)
+const negative = JSON.parse(read('b-APTEST-2-BLOCK-1797300325327.json'))
+assert.equal(pair.profiles.length, 2)
+const [a, b] = pair.profiles
+assert.notEqual(a.accountHash, b.accountHash)
+for (const profile of pair.profiles) {
+  assert.match(profile.accountHash, /^[0-9a-f]{64}$/)
+  const elevated = profile === a
+  assert.deepEqual(profile.flags, {
+    BROWSE_PROJECTS: true,
+    EDIT_ISSUES: elevated,
+    CREATE_ISSUES: elevated,
+    TRANSITION_ISSUES: elevated,
+    ADMINISTER_PROJECTS: elevated,
+  })
+  assert.equal(profile.projectId, '10202')
+  assert.equal(profile.issueId, '66401')
+}
+const positive = races.find(
+  (x) => x.issueKeyOrId === 'APTEST-2' && x.profile === 'a',
+)
+assert.deepEqual({ accountHash: positive.accountHash, ...positive.before }, a)
+assert.deepEqual({ accountHash: negative.accountHash, ...negative.before }, b)
+assert.equal(negative.profile, 'b')
+assert.equal(negative.issueKeyOrId, 'APTEST-2')
+assert.equal(negative.mode, 'BLOCK')
+assert.equal(
+  negative.denied,
+  '403 UNAUTHORIZED_JIRA_PERMISSION ADMINISTER_PROJECTS',
+)
+assert.ok(!Object.hasOwn(negative, 'result'))
+const delta = Date.parse(negative.at) - Date.parse(pair.at)
+assert.ok(delta >= 0 && delta < 60000)
+console.log(
+  'P-02 PASS. Distinct authenticated account hashes for the same project and issue.',
+)
+console.log(
+  'P-05 PASS. All five flags match both roles. A committed, B denied at ADMINISTER_PROJECTS.',
+)

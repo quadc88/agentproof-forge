@@ -4,7 +4,9 @@ The CLI [deployment](deploy.txt) used the exact two-action probe manifest in an 
 
 ## Authentication
 
-Both existing OAuth sessions connected and listed exactly probe-permissions_development and probe-race_development. No new login, client registration or refresh was performed. Initial invocations returned FORBIDDEN from the 2.1.0 handler. The 2.2.0 fix normalizes the trusted backend principal before the asUser Jira calls, rejecting conflicting identities. The A race files include the preceding live permission results with SHA-256 account pseudonyms. B received MCP_UNAUTHENTICATED with a separate consent URL at id.atlassian.com. Only the origin and error are retained. P-02 and P-05 require B's actual result and remain BLOCKED.
+Both existing OAuth sessions connected and listed exactly probe-permissions_development and probe-race_development. No new login, client registration or refresh was performed. Initial invocations returned FORBIDDEN from the 2.1.0 handler. The 2.2.0 fix normalizes the trusted backend principal before the asUser Jira calls, rejecting conflicting identities. The A race files include the preceding live permission results with SHA-256 account pseudonyms. B initially received MCP_UNAUTHENTICATED with a separate consent URL at id.atlassian.com. Only the origin and error are retained. The operator added B as a Viewer contributor and completed Forge consent.
+
+P-02 and P-05 passed on 2026-12-15 at 02:05 UTC. The [paired results](../oauth/permissions-70695987-03a9-42c4-9d79-c29bb1395c86.json) match the independent [privileged write](a-APTEST-2-BLOCK-1797299104251.json) and [restricted rejection](b-APTEST-2-BLOCK-1797300325327.json). Pseudonyms differ on the same immutable project and issue. A has all five flags. B has only Browse and received 403 UNAUTHORIZED_JIRA_PERMISSION ADMINISTER_PROJECTS. Run `sha256sum -c evidence/platform-probe/hg1/pair.sha256` and `node scripts/check-hg1.cjs` from the repository root. These checks read only saved evidence.
 
 ## Live platform evidence
 

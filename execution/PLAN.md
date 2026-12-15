@@ -1,10 +1,10 @@
 # PLAN.md — AgentProof V1.2.1 Execution Roadmap (Target Ready: 2026-12-20)
 
 ## Stage 1 — Live Platform Probe (Non-Production Dev Site)
-See [Human Gate 1](HANDOFF.md). Development 2.2.0 passed P-03 and P-04. Both OAuth sessions connected. B still needs Forge app consent. Product deployment remains unauthorized.
+Development 2.2.0 passed P-02 through P-05. [Remaining prerequisites](HANDOFF.md) cover costs, console distribution checks and the standalone SDK. The product upgrade is conditionally authorized.
 - [ ] **M1.1 [P0]** Query Forge MCP Server & inspect `@forge/*` `.d.ts` types (Custom Entity types/transactions, 240 KiB limits, `rovo:mcp`, `app.rovo`, function `jira:workflowValidator`, Forge quotas); log in `evidence/platform-probe/sdk-notes.md`.
 - [ ] **M1.2 [P0]** Scaffold minimal compilable Forge probe app + static manifest check (`T-19`); pass `typecheck`, `test`, `forge lint`.
-- [ ] **M1.3 [HUMAN GATE 1]** Provision dev site (`forge site provision`), configure Account A & Account B, deploy probe to `development`, enable External MCP in Atlassian Admin, complete dual-account OAuth 2.1 consent.
+- [x] **M1.3 [HUMAN GATE 1]** Provision dev site (`forge site provision`), configure Account A & Account B, deploy probe to `development`, enable External MCP in Atlassian Admin, complete dual-account OAuth 2.1 consent.
 - [ ] **M1.4 [P0]** Execute live probes `P-01`..`P-05` + `P-06a` (distribution prerequisites ONLY — NO `production` deploy); save raw evidence in `evidence/platform-probe/`. Proceed to Stage 2 only when all Stage 1 gates pass (or authorized scope exception is recorded).
 
 SEQ-01 (operator approved 2026-12-15) permits independent Stage 2 code and local tests while Stage 1 live gates remain blocked. No acceptance criteria changed.

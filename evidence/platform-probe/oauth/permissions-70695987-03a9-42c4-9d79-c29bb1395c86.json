@@ -1,0 +1,29 @@
+{
+  "at": "2026-12-15T02:05:22.134Z",
+  "profiles": [
+    {
+      "projectId": "10202",
+      "issueId": "66401",
+      "accountHash": "85c4c5df163e8c8843c98f2f9c25d006a0ab1acd605784a95cc83053e7f87ca1",
+      "flags": {
+        "BROWSE_PROJECTS": true,
+        "EDIT_ISSUES": true,
+        "TRANSITION_ISSUES": true,
+        "CREATE_ISSUES": true,
+        "ADMINISTER_PROJECTS": true
+      }
+    },
+    {
+      "projectId": "10202",
+      "issueId": "66401",
+      "accountHash": "b09b45294927ee02c0e59e5c6c3b66c0e494cf91ed4ad2755e069d8ed907758d",
+      "flags": {
+        "BROWSE_PROJECTS": true,
+        "EDIT_ISSUES": false,
+        "TRANSITION_ISSUES": false,
+        "CREATE_ISSUES": false,
+        "ADMINISTER_PROJECTS": false
+      }
+    }
+  ]
+}

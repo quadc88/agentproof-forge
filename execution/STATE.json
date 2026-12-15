@@ -3,15 +3,17 @@
   "specStatus": "FROZEN",
   "project": "agentproof-forge",
   "currentStage": "STAGE_1_PLATFORM_PROBE",
-  "activeMilestone": "M1.3",
+  "activeMilestone": "M1.4",
   "status": "BLOCKED",
-  "completedMilestones": [],
+  "completedMilestones": [
+    "M1.3"
+  ],
   "platformProbe": {
     "P01_sandboxEligibilityQuotas": "BLOCKED",
-    "P02_dualAccountMcp": "BLOCKED",
+    "P02_dualAccountMcp": "PASS",
     "P03_customEntityConditionalTx": "PASS",
     "P04_functionWorkflowValidator": "PASS",
-    "P05_operationPermissions": "BLOCKED",
+    "P05_operationPermissions": "PASS",
     "P06a_distributionPrerequisites": "BLOCKED"
   },
   "stage3Release": {
@@ -36,14 +38,20 @@
       "date": "2026-12-15",
       "approvedBy": "operator",
       "scope": "Execution sequence only. Implement independent Stage 2 components and local tests while live gates remain BLOCKED. No acceptance waiver or release authority."
+    },
+    {
+      "id": "MCP-10",
+      "approvedBy": "operator",
+      "date": "2026-12-15",
+      "scope": "Only submit-delivery-evidence and record-verification-verdict may pack report fields inside reportJson. Preserve all required fields, strict schema checks and security semantics."
     }
   ],
-  "lastUpdated": "2026-12-15T09:50:45+08:00",
+  "lastUpdated": "2026-12-15T10:07:45+08:00",
   "milestones": {
     "M1.1": "BLOCKED",
     "M1.2": "BLOCKED",
     "M1.4": "BLOCKED",
-    "M1.3": "BLOCKED"
+    "M1.3": "PASS"
   },
   "localChecks": {
     "typecheck": "PASS",
@@ -91,7 +99,7 @@
     "entityIndex": "ACTIVE",
     "project": "APTEST",
     "externalMcp": "ENABLED (operator confirmed)",
-    "dualConsent": "BLOCKED",
+    "dualConsent": "PASS",
     "projectId": "10202",
     "permissionScheme": 10103,
     "workflowScheme": 10203,
@@ -100,7 +108,7 @@
       "APTEST-1",
       "APTEST-2"
     ],
-    "effectivePermissions": "A all five via live MCP. B browse-only via Jira snapshot, live Forge consent pending.",
+    "effectivePermissions": "Live MCP APTEST-2. A all five, B browse only. Restricted race denied 403 ADMINISTER_PROJECTS.",
     "workflowControl": "P-04 PASS. Protected controls and drift verified. Jira restored. Both fixtures BLOCK.",
     "oauth": {
       "attempts": "CIMD and DCR rejected before callback with Jira-only scope",
@@ -111,10 +119,11 @@
       "manualCallback": "Local checks passed. No new authorization requested.",
       "appConsent": {
         "A": "Verified by live asUser permission call",
-        "B": "BLOCKED. Separate Forge app consent required."
+        "B": "Verified by live asUser permission call after operator added B as Viewer contributor."
       }
     },
-    "evidence": "evidence/platform-probe/hg1/README.md"
+    "evidence": "evidence/platform-probe/hg1/README.md",
+    "pairEvidence": "evidence/platform-probe/hg1/pair.sha256"
   },
   "registration": {
     "name": "AgentProofProbe",
@@ -131,9 +140,23 @@
     "M2.2": "Conditional entity transactions, cache, leases and outbox implemented locally. Live BLOCKED.",
     "M2.3": "User-scoped Jira checks, configuration, move handling and dispatch implemented locally. Live BLOCKED.",
     "M2.5": "Local T-01 through T-19 coverage. Live acceptance and standalone SDK audit BLOCKED.",
-    "M2.4": "Eight actions and validator implemented locally. Wire compatibility BLOCKED under MCP-10.",
+    "M2.4": "Eight actions and validator implemented. MCP-10 approved. Product live validation BLOCKED.",
     "M2.7": "UI Kit panel, Control Tower and copy frame compiled. Live BLOCKED.",
     "M2.6": "Real local Git and tests with detached reproduction. Eight handlers exercised using simulated services. Live T-20 BLOCKED.",
     "M2.8": "Dormant wrapper and lockout test only. Execution deferred until P0 and P1 pass and no-cost use is authorized."
+  },
+  "conditionalProductUpgrade": {
+    "approvedBy": "operator",
+    "environment": "development",
+    "site": "one-atlas-vrjv.atlassian.net",
+    "appId": "ari:cloud:ecosystem::app/61cdba7c-53d4-4e32-b9e0-f3a98f3adf4b",
+    "project": "APTEST",
+    "scope": "Existing installation only. Add write:jira-work, fresh APTEST fixtures, tests and routine fixes. No charges.",
+    "status": "BLOCKED",
+    "requires": [
+      "Stage 1 gates",
+      "cost verification",
+      "standalone SDK reconciliation or explicit exception"
+    ]
   }
 }

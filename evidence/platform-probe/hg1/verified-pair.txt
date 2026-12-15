@@ -1,0 +1,3 @@
+P-03 and P-04 fixture evidence verified. 4 races. 7 gate invocations. 521 ms maximum handler time.
+P-02 PASS. Distinct authenticated account hashes for the same project and issue.
+P-05 PASS. All five flags match both roles. A committed, B denied at ADMINISTER_PROJECTS.
