@@ -10,7 +10,7 @@ Development 2.2.0 passed P-02 through P-05. [Remaining prerequisites](HANDOFF.md
 SEQ-01 (operator approved 2026-12-15) permits independent Stage 2 code and local tests while Stage 1 live gates remain blocked. No acceptance criteria changed.
 
 ## Stage 2 — Autonomous MVP Development (`P0` -> `P1` -> `P1+`)
-[Local tests](../evidence/unit-tests/product-local.txt) and [integration results](../evidence/integration-tests/handlers-local.txt) cover M2.1–M2.7 locally. Checkboxes for implementation alone do not grant acceptance. MCP-10, the standalone SDK audit and all live gates remain BLOCKED.
+[Local tests](../evidence/unit-tests/product-local.txt) and [integration results](../evidence/integration-tests/handlers-local.txt) cover M2.1–M2.7 locally. Checkboxes for implementation alone do not grant acceptance. MCP-10 is approved and covered by [local integration tests](../evidence/integration-tests/resumed-local.txt). Standalone SDK compatibility and live product gates remain BLOCKED.
 
 ### Track A: `P0` Mandatory Core & Level 1 Runner
 - [x] **M2.1 [P0]** Implement `src/types/protocol.ts` and pure deterministic core (`adfParser`, `contractExtractor`, `antiGamingEngine`, `stateMachine`, `recordBuilder`, payload size guards).

@@ -4,7 +4,7 @@
     {
       "id": "M1.1",
       "status": "BLOCKED",
-      "reason": "Forge accepted canonical app.rovo at deployment. Standalone SDK 13.10.0 still rejects it. Operator snapshot showed free headroom. Post-install usage, billing settings and refresh time unverified."
+      "reason": "2026-12-15 10:07 MYT operator snapshot shows USD 0 actual and forecast, functions 8.8575 / 200000 GB-seconds. Billing settings and metric refresh time unverified. Standalone SDK rejects app.rovo."
     },
     {
       "id": "M1.2",
@@ -14,7 +14,7 @@
     {
       "id": "M1.4",
       "status": "BLOCKED",
-      "reason": "P-02 through P-05 passed. P-01 and P-06a remain BLOCKED pending updated costs, console prerequisites and SDK discrepancy resolution."
+      "reason": "P-02 through P-05 passed. P-01 and P-06a remain BLOCKED pending remaining billing and distribution console evidence and resolution of the SDK discrepancy."
     },
     {
       "id": "M2-live",

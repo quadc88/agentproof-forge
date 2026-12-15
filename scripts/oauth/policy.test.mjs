@@ -140,6 +140,13 @@ test('conditional grant alone cannot start a product run, even if one approval f
   state.priorityGates.productDevelopmentAuthorized = true
   assert.throws(() => target(state, 'APTEST-3'))
   state.conditionalProductUpgrade.status = 'READY'
+  state.conditionalProductUpgrade.costVerified = false
+  state.platformProbe.P01_sandboxEligibilityQuotas = 'BLOCKED'
+  state.authorizedScopeExceptions = []
+  assert.throws(() => target(state, 'APTEST-3'), /Unresolved development prerequisite/)
+  for (const key of Object.keys(state.platformProbe)) state.platformProbe[key] = 'PASS'
+  assert.throws(() => target(state, 'APTEST-3'))
+  state.conditionalProductUpgrade.costVerified = true
   assert.equal(target(state, 'APTEST-3').id, '66402')
   for (const wrong of ['APTEST-1', 'APTEST-2', 'APTEST-4', 'OTHER-3'])
     assert.throws(() => target(state, wrong))

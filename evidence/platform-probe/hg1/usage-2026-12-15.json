@@ -1,0 +1,10 @@
+{
+  "source": "Operator inspection of AgentProofProbe Developer Console",
+  "observedAt": "2026-12-15T10:07:00+08:00",
+  "actualChargesUSD": 0,
+  "forecastChargesUSD": 0,
+  "functionsGBSeconds": { "used": 8.8575, "allowance": 200000 },
+  "otherDisplayedUsage": "zero",
+  "accountBillingSettings": "UNVERIFIED",
+  "metricRefreshTime": "UNVERIFIED"
+}

@@ -9,6 +9,26 @@ const appId = 'ari:cloud:ecosystem::app/61cdba7c-53d4-4e32-b9e0-f3a98f3adf4b'
 export function target(state, issue, role = 'formal') {
   const grant = state.conditionalProductUpgrade
   assert.ok(state.priorityGates.productDevelopmentAuthorized === true && grant.status === 'READY')
+  // A run cannot rely on the release flag alone. Only a specific, operator-recorded
+  // gate exception can allow development without changing a failed test to PASS.
+  for (const gate of [
+    'P01_sandboxEligibilityQuotas',
+    'P02_dualAccountMcp',
+    'P03_customEntityConditionalTx',
+    'P04_functionWorkflowValidator',
+    'P05_operationPermissions',
+    'P06a_distributionPrerequisites',
+  ]) {
+    const exception = state.authorizedScopeExceptions.some(
+      (entry) => entry.approvedBy === 'operator' && entry.developmentGate === gate,
+    )
+    assert.ok(
+      state.platformProbe[gate] === 'PASS' || exception,
+      'Unresolved development prerequisite ' + gate,
+    )
+  }
+  assert.equal(grant.costVerified, true)
+
   assert.ok(
     grant.appId === appId &&
       grant.project === 'APTEST' &&

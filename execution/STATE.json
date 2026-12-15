@@ -46,7 +46,7 @@
       "scope": "Only submit-delivery-evidence and record-verification-verdict may pack report fields inside reportJson. Preserve all required fields, strict schema checks and security semantics."
     }
   ],
-  "lastUpdated": "2026-12-15T10:07:45+08:00",
+  "lastUpdated": "2026-12-15T13:42:05+08:00",
   "milestones": {
     "M1.1": "BLOCKED",
     "M1.2": "BLOCKED",
@@ -56,7 +56,7 @@
   "localChecks": {
     "typecheck": "PASS",
     "build": "PASS",
-    "vitest": "59 passed",
+    "vitest": "62 passed",
     "forgeLint": "PASS",
     "manifestAudit": "BLOCKED",
     "T19": "BLOCKED",
@@ -69,8 +69,8 @@
     "deployedCanonicalModules": "PASS",
     "canonicalPlatformDeployment": "PASS",
     "standaloneSdkCompatibility": "BLOCKED",
-    "oauthPolicy": "7 passed",
-    "localReport": "evidence/platform-probe/hg1/verification.txt",
+    "oauthPolicy": "8 passed",
+    "localReport": "evidence/integration-tests/resumed-local.txt",
     "productForgeLint": "BLOCKED. Exit 1 with zero errors, zero warnings and one major scope approval.",
     "productManifest": "manifest.yml",
     "securityReview": "evidence/security-tests/local-review.md"
@@ -79,7 +79,7 @@
     "deployment": "DEPLOYED",
     "purpose": "Canonical Stage 1 development probes only",
     "preferredManifest": "probe/manifest.yml",
-    "usageAndCosts": "Operator observed zero usage and charges at approximately 11:40 MYT on 2026-12-14. Billing settings and refresh time unverified.",
+    "usageAndCosts": "2026-12-15 10:07 MYT operator observation. Actual and forecast USD 0. Functions 8.8575 of 200000 GB-seconds. Other displayed usage zero. Billing settings and metric refresh time unverified.",
     "siteProvisioning": "ACTIVE",
     "installation": "UP_TO_DATE",
     "site": "one-atlas-vrjv.atlassian.net",
@@ -123,7 +123,8 @@
       }
     },
     "evidence": "evidence/platform-probe/hg1/README.md",
-    "pairEvidence": "evidence/platform-probe/hg1/pair.sha256"
+    "pairEvidence": "evidence/platform-probe/hg1/pair.sha256",
+    "usageEvidence": "evidence/platform-probe/hg1/usage-2026-12-15.json"
   },
   "registration": {
     "name": "AgentProofProbe",
@@ -139,10 +140,10 @@
     "M2.1": "Implemented and locally tested. No live acceptance credit.",
     "M2.2": "Conditional entity transactions, cache, leases and outbox implemented locally. Live BLOCKED.",
     "M2.3": "User-scoped Jira checks, configuration, move handling and dispatch implemented locally. Live BLOCKED.",
-    "M2.5": "Local T-01 through T-19 coverage. Live acceptance and standalone SDK audit BLOCKED.",
+    "M2.5": "62 Vitest and 8 policy checks. Local eight-action loop uses the measured five-flag permissions. No live product credit.",
     "M2.4": "Eight actions and validator implemented. MCP-10 approved. Product live validation BLOCKED.",
     "M2.7": "UI Kit panel, Control Tower and copy frame compiled. Live BLOCKED.",
-    "M2.6": "Real local Git and tests with detached reproduction. Eight handlers exercised using simulated services. Live T-20 BLOCKED.",
+    "M2.6": "Real local Git and detached tests. Runner checks fixture ID, account hashes, Stage 1 and cost prerequisites. Live T-20 BLOCKED.",
     "M2.8": "Dormant wrapper and lockout test only. Execution deferred until P0 and P1 pass and no-cost use is authorized."
   },
   "conditionalProductUpgrade": {
@@ -157,6 +158,24 @@
       "Stage 1 gates",
       "cost verification",
       "standalone SDK reconciliation or explicit exception"
-    ]
+    ],
+    "costVerified": false,
+    "fixtures": {
+      "formal": {
+        "key": "APTEST-3",
+        "id": "66402",
+        "projectId": "10202"
+      },
+      "security": {
+        "key": "APTEST-4",
+        "id": "66403",
+        "projectId": "10202"
+      },
+      "demo": {
+        "key": "APTEST-5",
+        "id": "66404",
+        "projectId": "10202"
+      }
+    }
   }
 }

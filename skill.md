@@ -16,4 +16,4 @@ Use only the assigned role and authenticated profile for the authorized developm
 
 ## Local transport
 
-The runner handles MCP, leases, Git, hashing and test execution for its isolated role sessions. In brokered mode return only the requested local result to the runner. Do not call MCP directly or perform other actions. The development transport packs only report fields in reportJson as detailed in README.md. This compatibility decision is still open.
+The runner handles MCP, leases, Git, hashing and test execution for its isolated role sessions. In brokered mode return only the requested local result to the runner. Do not call MCP directly or perform other actions. The development transport packs only report fields in reportJson as detailed in README.md. MCP-10 approves that transport only for submission and verdict.

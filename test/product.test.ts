@@ -342,12 +342,22 @@ test('local protocol loop runs Git, failing test, fix, independent checkout and 
       }
     return original(path, opts)
   })
+  const snapshots = JSON.parse(
+    readFileSync(
+      'evidence/platform-probe/oauth/permissions-70695987-03a9-42c4-9d79-c29bb1395c86.json',
+      'utf8',
+    ),
+  ).profiles
   const used = new Set<string>()
   const actions = parse(readFileSync('manifest.yml', 'utf8')).modules.action
   const result = await loop(
     'AP-1',
     [A, B].map((ctx) => ({
       async call(name: string, p: Record<string, unknown>) {
+        // Replay only the five measured grants. All services in this test remain simulated.
+        denied = Object.entries(snapshots[ctx === A ? 0 : 1].flags)
+          .filter(([, granted]) => !granted)
+          .map(([key]) => key)
         used.add(name)
         const index = operations.findIndex((op) => op === name)
         const schema = actions[index].inputs
@@ -363,6 +373,13 @@ test('local protocol loop runs Git, failing test, fix, independent checkout and 
     })),
   )
   expect(used.size).toBe(8)
+  expect(createCount).toBe(3)
+  const jobs = (await store.state('10'))!.sideEffectOutbox
+  expect(jobs.filter((j) => j.kind === 'CLOSE_SUBTASK')).toHaveLength(3)
+  expect(jobs.every((j) => j.status === 'FAILED_NONBLOCKING')).toBe(true)
+  expect(
+    request.mock.calls.some(([path]) => path.endsWith('/transitions')),
+  ).toBe(false)
   expect(result?.json.trust).toContain('E2')
   expect((await validate(event)).result).toBe(true)
 }, 30000)
@@ -732,4 +749,69 @@ test('MCP-10 rejects missing, extra, duplicate, disguised or mistyped fields wit
   expect(await submit({})).toMatchObject({
     lifecycleState: 'VERIFIED_READY_FOR_DONE',
   })
+})
+
+test('T-09 simultaneous project policy saves replay once, conflicting updates and revoked access fail', async () => {
+  const next = {
+    ...config,
+    expectedVersion: 1,
+    idempotencyKey: 'policy-2',
+    maxRemediationAttempts: 3,
+  }
+  expect(await Promise.all([configure(next, A), configure(next, A)])).toEqual([
+    { version: 2 },
+    { version: 2 },
+  ])
+  expect(await store.config('20')).toMatchObject({
+    version: 2,
+    maxRemediationAttempts: 3,
+  })
+  await expect(
+    configure({ ...next, maxRemediationAttempts: 4 }, A),
+  ).rejects.toThrow('IDEMPOTENCY_KEY_CONFLICT')
+  await expect(
+    configure({ ...next, idempotencyKey: 'stale' }, A),
+  ).rejects.toThrow('CONCURRENT_STATE_CONFLICT')
+  denied = ['ADMINISTER_PROJECTS']
+  await expect(configure(next, A)).rejects.toThrow('ADMINISTER_PROJECTS')
+})
+
+test('UI project board hides policy and rejects forged project or policy changes from browse-only user', async () => {
+  const { handler } = await import('../src/ui')
+  await lock()
+  const invoke = (functionKey: string, payload: object, principal: typeof A) =>
+    handler(
+      {
+        call: { functionKey, payload },
+        context: { extension: { project: { id: '20' } } } as any,
+      },
+      { principal },
+    )
+  expect(await invoke('board', {}, A)).toMatchObject({
+    admin: true,
+    projectId: '20',
+    config: { version: 1 },
+  })
+  denied = [
+    'ADMINISTER_PROJECTS',
+    'CREATE_ISSUES',
+    'EDIT_ISSUES',
+    'TRANSITION_ISSUES',
+  ]
+  const view = await invoke('board', { projectKeyOrId: '999' }, B)
+  expect(view).toMatchObject({
+    admin: false,
+    projectId: '20',
+    items: [{ issueId: '10' }],
+  })
+  expect(view).not.toHaveProperty('config')
+  expect(
+    await invoke(
+      'config',
+      { ...config, expectedVersion: 1, projectKeyOrId: '999' },
+      B,
+    ),
+  ).toMatchObject({ statusCode: 403 })
+  expect(await store.config('20')).toMatchObject({ version: 1 })
+  expect(request.mock.calls.some(([path]) => path.includes('999'))).toBe(false)
 })

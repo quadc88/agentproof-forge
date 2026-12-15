@@ -245,7 +245,12 @@ export async function listProject(
   }
 }
 
-export async function configure(p: Input, ctx: Context, db = store) {
+export async function configure(
+  p: Input,
+  ctx: Context,
+  db = store,
+  replayOnly = false,
+): Promise<Reply> {
   const project = await projectAccess(ctx, str(p.projectKeyOrId, 30), true)
   const { accountId, projectId, projectKey } = project
   const version = integer(p.expectedVersion),
@@ -286,12 +291,24 @@ export async function configure(p: Input, ctx: Context, db = store) {
     db.cache,
   )
   if (plan.kind === 'replay') return plan.response
+  requireThat(!replayOnly, 'CONCURRENT_STATE_CONFLICT', 409)
   const response = { version: config.version }
-  await db.commit({
-    config,
-    configVersion: version,
-    cache: { key: plan.key, value: plan.entry(200, response, updatedAt) },
-  })
+  try {
+    await db.commit({
+      config,
+      configVersion: version,
+      cache: { key: plan.key, value: plan.entry(200, response, updatedAt) },
+    })
+  } catch (err) {
+    // A simultaneous request may have committed this same receipt. Recheck
+    // admin rights and request hash before returning it. Never repeat the write.
+    if (
+      err instanceof ProtocolError &&
+      err.code === 'CONCURRENT_STATE_CONFLICT'
+    )
+      return configure(p, ctx, db, true)
+    throw err
+  }
   return response
 }
 
