@@ -28,9 +28,15 @@
       "approvedBy": "operator",
       "date": "2026-12-14",
       "scope": "Only app.rovo.tag changes from agentproof to apforge. No metadata or acceptance waiver."
+    },
+    {
+      "id": "SEQ-01",
+      "date": "2026-12-15",
+      "approvedBy": "operator",
+      "scope": "Execution sequence only. Implement independent Stage 2 components and local tests while live gates remain BLOCKED. No acceptance waiver or release authority."
     }
   ],
-  "lastUpdated": "2026-12-14T15:06:15+08:00",
+  "lastUpdated": "2026-12-15T08:39:56+08:00",
   "milestones": {
     "M1.1": "BLOCKED",
     "M1.2": "BLOCKED",
@@ -90,10 +96,10 @@
     "effectivePermissions": "A all five required, B browse only (Jira bulk check)",
     "workflowControl": "Untracked Done and Description transition succeeded. Protected checks BLOCKED.",
     "oauth": {
-      "originalCimdA": "invalid_request before callback",
-      "codexDcr": "Reached sign-in only",
-      "sdkDcr": "Both profiles passed pre-consent checks only",
-      "scope": "read:jira-work",
+      "attempts": "CIMD and DCR rejected before callback with Jira-only scope",
+      "scope": "read:me read:account offline_access read:jira-work",
+      "refreshTokens": "Discarded, no automatic refresh",
+      "sdkDcr": "Both corrected profiles reached sign-in only",
       "codeExchange": "UNVERIFIED"
     }
   },
@@ -106,5 +112,8 @@
     "usageAnalytics": false,
     "templateRuntime": "nodejs24.x",
     "probeRuntime": "nodejs22.x"
+  },
+  "parallelLocalWork": {
+    "M2.1": "IN_PROGRESS"
   }
 }

@@ -39,3 +39,7 @@ All six gates remain BLOCKED. Resume with dual OAuth, conditional race, protecte
 ## OAuth update • 2026-12-14
 
 Operator confirmed External MCP exposure enabled. See [CIMD and DCR investigation](oauth/README.md). Both SDK profiles reached the sign-in boundary. No authenticated tools were called. P-02 and all dependent gates remain BLOCKED.
+
+## December 15 correction
+
+[Updated OAuth scope and loopback evidence](oauth/v2/README.md) supersedes earlier instructions. Both earlier registration methods failed before callback. P-02 remains BLOCKED. Operator exception SEQ-01 allows independent Stage 2 local implementation and tests without waiving any gates.

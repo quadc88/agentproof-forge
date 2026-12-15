@@ -7,6 +7,8 @@ See [Human Gate 1](HANDOFF.md). Registration, authenticated lint, operator usage
 - [ ] **M1.3 [HUMAN GATE 1]** Provision dev site (`forge site provision`), configure Account A & Account B, deploy probe to `development`, enable External MCP in Atlassian Admin, complete dual-account OAuth 2.1 consent.
 - [ ] **M1.4 [P0]** Execute live probes `P-01`..`P-05` + `P-06a` (distribution prerequisites ONLY — NO `production` deploy); save raw evidence in `evidence/platform-probe/`. Proceed to Stage 2 only when all Stage 1 gates pass (or authorized scope exception is recorded).
 
+SEQ-01 (operator approved 2026-12-15) permits independent Stage 2 code and local tests while Stage 1 live gates remain blocked. No acceptance criteria changed.
+
 ## Stage 2 — Autonomous MVP Development (`P0` -> `P1` -> `P1+`)
 ### Track A: `P0` Mandatory Core & Level 1 Runner
 - [ ] **M2.1 [P0]** Implement `src/types/protocol.ts` and pure deterministic core (`adfParser`, `contractExtractor`, `antiGamingEngine`, `stateMachine`, `recordBuilder`, payload size guards).

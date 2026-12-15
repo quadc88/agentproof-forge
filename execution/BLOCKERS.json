@@ -14,12 +14,12 @@
     {
       "id": "HG1",
       "status": "BLOCKED",
-      "reason": "A reported invalid_request with CIMD. DCR preflight verified. Independent browser consents, real exchanges, identities and remaining console checks outstanding."
+      "reason": "CIMD and DCR failed before callback. Corrected four-scope SDK sign-in preflight verified only. Both independent exchanges and console checks outstanding."
     },
     {
       "id": "M1.4",
       "status": "BLOCKED",
-      "reason": "Jira permission checks and untracked workflow controls verified. Live MCP, conditional race, protected tamper and drift, usage and distribution evidence still required. P-01 through P-06a and unverified mandatory P0 acceptance remain BLOCKED."
+      "reason": "P-01 through P-06a and unverified mandatory acceptance tests remain BLOCKED. SEQ-01 allows independent local development and tests only."
     }
   ],
   "resolvedBlockers": [

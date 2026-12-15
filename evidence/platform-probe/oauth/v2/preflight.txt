@@ -1,0 +1,12 @@
+DCR HTTP 201
+Public client method none
+Checked exact loopback redirect, custom resource, issuer, state, S256, consent and scopes read:me read:account offline_access read:jira-work
+Invalid state rejected. Local token request serialization checked. No token POST.
+Authorization HTTP 302 https://id.atlassian.com/login
+Pre-consent only. No code or token requested from a user.
+DCR HTTP 201
+Public client method none
+Checked exact loopback redirect, custom resource, issuer, state, S256, consent and scopes read:me read:account offline_access read:jira-work
+Invalid state rejected. Local token request serialization checked. No token POST.
+Authorization HTTP 302 https://id.atlassian.com/login
+Pre-consent only. No code or token requested from a user.

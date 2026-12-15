@@ -12,7 +12,7 @@ const endpoint =
 const metadata = new URL(
   endpoint.replace('/forge/', '/.well-known/oauth-protected-resource/forge/'),
 )
-const scope = 'read:jira-work'
+import { scopes, scope, verifyScope, sessionTokens } from './policy.mjs'
 const issuer = 'https://auth.atlassian.com/VCeDsk8ZHncYF1g234fKtc4lNipbBhu3'
 const [profile, flag] = process.argv.slice(2)
 const check = flag === '--preflight'
@@ -62,7 +62,7 @@ const safeFetch = async (input, init) => {
     const resource = await response.clone().json()
     assert.equal(resource.resource, endpoint)
     assert.deepEqual(resource.authorization_servers, [issuer])
-    assert.ok(resource.scopes_supported.includes(scope))
+    assert.ok(scopes.every(s => resource.scopes_supported.includes(s)))
   }
   if (u.pathname.endsWith('/dcr/register')) {
     console.log('DCR HTTP', response.status)
@@ -70,7 +70,7 @@ const safeFetch = async (input, init) => {
     console.log('Public client method', data.token_endpoint_auth_method)
     assert.equal(data.token_endpoint_auth_method, 'none')
     assert.deepEqual(data.redirect_uris, [callback])
-    if (data.scope) assert.equal(data.scope, scope)
+    if (data.scope !== undefined) verifyScope(data.scope)
   }
   return response
 }
@@ -85,7 +85,7 @@ const provider = {
       redirect_uris: [callback],
       scope,
       token_endpoint_auth_method: 'none',
-      grant_types: ['authorization_code'],
+      grant_types: ['authorization_code', 'refresh_token'],
       response_types: ['code'],
     }
   },
@@ -96,7 +96,7 @@ const provider = {
   },
   tokens: () => tokens,
   saveTokens: (value) => {
-    tokens = value
+    tokens = sessionTokens(value,issuer)
   },
   codeVerifier: () => verifier,
   saveCodeVerifier: (value) => {
@@ -118,7 +118,7 @@ async function run() {
   if (!check) assert.ok(process.stdout.isTTY)
   process.umask(0o077)
   stage = 'loopback bind'
-  listener.listen(0, '127.0.0.1')
+  listener.listen(48831, '127.0.0.1')
   await once(listener, 'listening')
   callback = 'http://127.0.0.1:' + listener.address().port + '/callback'
   stage = 'discovery and registration'
@@ -138,11 +138,12 @@ async function run() {
     code_challenge: createHash('sha256').update(verifier).digest('base64url'),
     code_challenge_method: 'S256',
     response_type: 'code',
+    prompt: 'consent',
   }
   for (const [key, value] of Object.entries(expected))
     assert.deepEqual(authorization.searchParams.getAll(key), [value])
   console.log(
-    'Checked exact redirect, custom resource, issuer, state, S256 and single read:jira-work scope.',
+    'Checked exact loopback redirect, custom resource, issuer, state, S256, consent and scopes',scope,
   )
   let finish
   const completion = new Promise((resolve) => {
@@ -152,6 +153,9 @@ async function run() {
   listener.on('request', (req, res) => {
     res.setHeader('Cache-Control', 'no-store')
     res.setHeader('Referrer-Policy', 'no-referrer')
+    if (req.method === 'GET' && req.url === '/ready' && req.headers.host === new URL(callback).host) {
+      return res.end('AgentProof loopback ready for profile ' + profile.toUpperCase())
+    }
     const bad = () => res.writeHead(400).end('Invalid callback.')
     if (
       used ||
@@ -178,6 +182,8 @@ async function run() {
     finish(p.get('code'))
   })
   stage = 'callback and sign-in preflight'
+  const ready = new URL('/ready',callback)
+  assert.equal(await (await fetch(ready)).text(),'AgentProof loopback ready for profile ' + profile.toUpperCase())
   assert.equal((await fetch(callback + '?state=invalid')).status, 400)
   if (check) {
     // Inspect serialization only. Never send a test code to Atlassian.
@@ -218,10 +224,11 @@ async function run() {
   }
   assert.ok(process.stdout.isTTY)
   stage = 'browser consent'
+  console.log('Check '+ready.href+' in the browser first. Stop if profile '+profile.toUpperCase()+' is not shown.')
   console.log(
     'Open locally in browser profile ' +
       profile.toUpperCase() +
-      ' on this computer. Do not share this URL.\n' +
+      '. Use the verified browser. Do not share this URL.\n' +
       authorization.href,
   )
   const timer = setTimeout(() => finish(null), 600000)
@@ -234,7 +241,7 @@ async function run() {
     'AUTHORIZED',
   )
   assert.ok(tokens?.access_token && tokens.issuer === issuer)
-  if (tokens.scope) assert.equal(tokens.scope, scope)
+
   stage = 'private storage'
   const dir = join(homedir(), '.agentproof-probe', 'sdk-' + profile)
   await mkdir(dir, { recursive: true, mode: 0o700 })
@@ -254,7 +261,7 @@ async function run() {
 try {
   await run()
 } catch {
-  console.error('Stopped at ' + stage + '. No credentials printed.')
+  console.error('Stopped at ' + stage + '. Keep login URLs and callbacks private.')
   process.exitCode = 1
 } finally {
   listener.close()
