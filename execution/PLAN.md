@@ -23,10 +23,10 @@ SEQ-01 (operator approved 2026-12-15) permits independent Stage 2 code and local
 ### Track B: `P1` Mandatory UI & Exports
 - [ ] **M2.7 [P1]** Implement Forge UI Kit `issuePanel.tsx` (distinct Formal vs Demo badges, E1/E2 matrix, Lease/Outbox status, authorized human Verifier controls, one-click Acceptance Record copy), `projectBoard.tsx` (Control Tower + Project Admin role/demo config), and `skill.md` + `README.md`; verify live in dev site.
 
-### Track C: `P1+` Autonomous Agent Runner (Starts ONLY After All `P0` & `P1` Gates Pass)
+### Track C: `P1+` Autonomous Agent Runner (Live only after P0 and P1 pass)
 - [ ] **M2.8 [P1+]** Implement **Level 2 Autonomous Agent Runner** (`codex exec` + `skill.md` Builder/Verifier loop against `demo-target-repo/` and live dual-account MCP); execute & save raw transcript to `evidence/live-tests/level2-runner.log`.
 
 ## Stage 3 — Independent Acceptance & Authorized Submission
 - [x] **M3.1** Prepare [handoff](HANDOFF.md), [review brief and evidence bundle](REVIEW.md) for independent GPT audit. Packaging only. Independent review and release remain pending.
-- [ ] **M3.2** [R1](R1.md) corrections and local regression checks complete. Independent re-review pending. Live R1 verification remains blocked under the current authorization. [Level 2](LEVEL2.md) is proposal only.
+- [ ] **M3.2** [R1](R1.md) corrections and local regression checks complete. Conditional development approval received. Revised UI and [Level 2](LEVEL2.md) implemented and tested locally under sprint authorization. Consolidated independent review and live validation remain BLOCKED.
 - [ ] **M3.3 [HUMAN GATE 2 — `P-06b`]** Authorized `forge deploy -e production`, enable Sharing installation link, verify 1-click install on a separate clean Jira site, record <4 min demo video, submit Devpost before 2026-12-22 12:00 PM PT.

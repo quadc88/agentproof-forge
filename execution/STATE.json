@@ -265,14 +265,14 @@
     "scope": "Historical development 3.2.0 only. R1 has no live acceptance credit."
   },
   "reviewPreparation": {
-    "status": "PRODUCT_COMPLETION_IN_PROGRESS",
-    "brief": "execution/R1.md",
+    "status": "READY_FOR_PRODUCT_COMPLETION_REVIEW",
+    "brief": "execution/REVIEW.md",
     "bundle": "python3 scripts/review-bundle.py",
-    "reviewed": true,
+    "reviewed": false,
     "releaseAuthorized": false,
     "uxIntake": "execution/UI-UX.md",
-    "decision": "REQUEST_CHANGES",
-    "baseline": "4227e9a4cc8b8cce2e03fb4add6bb9aeb79d175a"
+    "decision": "PENDING",
+    "baseline": "f7ff619a67dc7d9c4e7fb36fb8d3e35e95a5f6d5"
   },
   "reviewR1": {
     "branch": "engineering/review-remediation-r1",
@@ -329,6 +329,21 @@
     "archiveChecks": 7,
     "offlineLint": "BLOCKED",
     "standaloneSdk": "BLOCKED",
-    "evidence": "evidence/product-completion/local.txt"
+    "evidence": "evidence/product-completion/local.txt",
+    "integrationCheckpoint": "f1fd0b8",
+    "review": "PENDING",
+    "validationPlan": "execution/HANDOFF.md",
+    "liveAuthorization": false,
+    "remainingGates": [
+      "P-01",
+      "P-06a",
+      "T-19",
+      "authenticated validation",
+      "R1-live",
+      "P0",
+      "P1 browser checks",
+      "T-20 Level 2",
+      "release"
+    ]
   }
 }

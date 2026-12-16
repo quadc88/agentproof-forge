@@ -1,8 +1,25 @@
-# Level 2 gap analysis and implementation proposal
+# Level 2 · local implementation and review boundary
 
-**Proposal only.** No Level 2 process was started. Keep the P0, P1, no-cost, scope, target and operator authorization gates closed. Preserve the deterministic Level 1 runner and the completed APTEST fixtures.
+The implementation follows the accepted proposal below. Only scripted sessions and transport doubles have run. Live T-20 Level 2 remains **BLOCKED**. See [operator gates](HANDOFF.md).
 
-## Current gaps
+## Review the implementation
+
+- [Entry point](../reference-runner/run.mjs) keeps the deterministic Level 1 loop separate. The Level 2 path requires a future operator grant, passed P0 and P1, no-cost authorization, an expiring development target, pinned local runtime files, exact token scopes, tool inventory and both archived principal hashes. Both identities preflight the actual issue before initial registration. The server checks authority again. No usable grant is present.
+- [Controller](../reference-runner/level2.mjs) measures the original defect first. Subsequent proposals use current failures and the last independent rejection. The broker owns the eight tool calls, claims, Git, test reports and reconciliation. It compares the current run, contract, SHA, actors, project and policy and checks exported Markdown against JSON. It stops on a near-expired lease instead of extending it. An outstanding lease expires normally after a stop. Automatic release could interfere with an uncertain write. Resume only in the original grant window.
+- [Sandbox](../reference-runner/sandbox.mjs) pins the baseline source, suite and package by SHA-256. It admits a single bounded numeric return expression after TypeScript parsing and reprinting. The subtotal guard stays fixed. Git reconstructs the short history with fixed timestamps and a detached verifier clone. The broker passes read-only files to a network-isolated Linux namespace. Vitest gets installed dependencies read-only. The trusted host, installed dependencies, OS libraries and reviewed executable pins are part of the trust boundary.
+- [Adapters](../reference-runner/agents.mjs) launch a new ephemeral read-only Codex process and local loopback inference server for each role. The prompt includes skill.md, role-specific data and immutable test source. The process sees no host home, Git checkout, MCP session, SSH socket or Jira credential. External networking is unavailable. Executable doubles tested the launcher. Actual Codex CLI, local model quality and Responses compatibility remain unverified. No fallback to a remote provider.
+- [Journal](../reference-runner/journal.mjs) uses a private, owner-only directory under the operator home, advisory locking, 0600 snapshots, fsync, exclusive publication and chained digests. It stores source, reports, lease identifiers and exact pending requests. Treat it as sensitive. Never send or commit it. It does not hold OAuth tokens or raw identity profiles. The checksum detects corruption but cannot defend against a malicious host owner or rollback. Lost responses use the original payload and key with at most three transmissions. Reads and retries consume the durable budget. An interruption before a write intent may require recomputing local work. Never reset a failed run by deleting the journal.
+- [Tests](../test/level2.test.mjs) cover isolation, unsafe source, missing coverage, timeout, output limits, caps, unauthorized targets and terminal states. [Handler integration](../test/product.test.ts) uses four real disposable commits, a repeated failing repair, an independent rejection and a different final repair. Both delivery and verdict acknowledgements are lost after simulated commit. Exact retries recover without duplicate runs. Stale contract state blocks continuation.
+
+## Future runtime contract
+
+Linux requires /usr/bin/bwrap with nested namespaces enabled, flock, prlimit, Git, /usr/local/bin/node and installed locked dependencies. Missing isolation fails closed. The live command remains disabled. An operator-reviewed level2Grant would need authorizedBy set to operator, freeHeadroomVerified and localInferenceOnly true, validUntil as epoch milliseconds within one hour, and target fields id, key, projectId, policyVersion and maxAttempts. Runtime entries codex, inference and model.gguf each need an absolute path and SHA-256. Use a reviewed local inference executable compatible with the specified command flags and loopback Responses endpoint. Keep machine-specific grant details private. A changed runtime, deadline, target or limits invalidates continuation.
+
+Limits default to five rounds, 100 tool calls, 20 role invocations, 1800000 ms wall, 60000 ms per test and 180000 ms per agent. The limits keys are rounds, calls, invocations, wall, test and agent. Only rounds can increase above the default, up to ten and always within project policy. Transport timeout is 30 seconds. Reconciliation stops after three operations per unresolved batch. The wall limit governs controller work, including retries. Runtime pin verification and client connection happen before the controller. Linux process limits apply per process and the temporary filesystem is 64 MiB. Validate available machine resources before any real run.
+
+## Original accepted proposal
+
+### Gaps at the R1 baseline
 
 | Evidence | Gap | Proposed correction |
 | --- | --- | --- |

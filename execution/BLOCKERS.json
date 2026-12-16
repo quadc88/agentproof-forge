@@ -34,7 +34,7 @@
     {
       "id": "PRODUCT-COMPLETION",
       "status": "BLOCKED",
-      "reason": "Independent review and separate live authorization required for revised UI and isolated Level 2. No deployment or agent execution."
+      "reason": "Local checks passed. Independent review and bounded development authorization pending. Browser UI, current authenticated lint, live R1, P0 and P1 acceptance remain BLOCKED. Level 2 additionally requires verified no-cost local runtime, approved fresh target and separate grant. No Codex invocation or live Level 2 acceptance."
     }
   ],
   "resolvedBlockers": [

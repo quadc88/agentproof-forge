@@ -1,6 +1,8 @@
 # UI/UX sprint intake
 
-Proposed for the next sprint. The frozen MVP and authorization rules remain in effect. These items have no acceptance credit.
+Implemented locally on engineering/product-completion. Browser acceptance remains BLOCKED. The panel shows up to ten current-project attempts and checks up to six recent created children as the current user. Only confirmed same-project subtasks with the expected parent get links and a Jira category. Other statuses remain unavailable. The board reports up to 25 visible tracked issues and distinguishes creation counts from failed follow-up work. It does not fetch child statuses in bulk.
+
+The server computes gateStatus through gateAllows with current fields and no proposed edits. blockingReasons explain the snapshot. TRANSITION_ISSUES is separate. Workflow execution still checks project, edited fields and state version. The panel distinguishes E1, E2 and demo evidence, shows independent findings and checks record access on every copy. The admin policy form retains version checks. See [remaining browser checks](HANDOFF.md).
 
 ## Show the difference between a dispatched fix and a closed Jira issue
 
