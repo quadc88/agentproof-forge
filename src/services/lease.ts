@@ -40,6 +40,7 @@ export function lease(
   label = '',
 ) {
   authorize(s, x)
+  requireThat(!s.requiresRelock, 'STALE_CONTRACT_VERSION', 409)
   requireThat(typeof id === 'string' && id.trim())
   const l = s.activeLease
   if (action === 'RELEASE') {

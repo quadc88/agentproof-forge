@@ -1,0 +1,168 @@
+
+ RUN  v5.1.2 <repository>
+
+ ❯ test/product.test.ts (30 tests | 5 failed | 25 skipped) 37ms
+   × AP-R01 an earlier UNKNOWN blocks Done after a later independent PASS 19ms
+   × AP-R02 unrelated label hit cannot become CREATED 3ms
+   × AP-R03 move isolates prior work and evidence from destination 7ms
+   × AP-R04 repeated amendments release active outbox capacity 4ms
+   × AP-R05 interrupted side effect reaches an explicit outcome without replay 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/product.test.ts > AP-R01 an earlier UNKNOWN blocks Done after a later independent PASS
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ test/product.test.ts:829:42
+    827|   expect(s.lifecycleState).toBe('VERIFIED_READY_FOR_DONE')
+    828|   expect(s.outbox[0]).toMatchObject({status:'UNKNOWN',runNumber:1})
+    829|   expect((await validate(event)).result).toBe(false)
+       |                                          ^
+    830|   await expect(call(7)).rejects.toThrow('RECORD_UNAVAILABLE')
+    831| })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  test/product.test.ts > AP-R02 unrelated label hit cannot become CREATED
+AssertionError: expected 'CREATED' not to be 'CREATED' // Object.is equality
+ ❯ test/product.test.ts:839:48
+    837|     {ok:true,json:async()=>({issues:[{key:'AP-9',id:'99',fields:{paren…
+    838|   await call(6,{idempotencyKey:'poll'})
+    839|   expect((await call(1)).outbox[0].status).not.toBe('CREATED')
+       |                                                ^
+    840|   expect(createCount).toBe(1)
+    841| })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  test/product.test.ts > AP-R03 move isolates prior work and evidence from destination
+AssertionError: expected { contractVersion: 1, …(19) } to be undefined
+
+- Expected:
+undefined
+
++ Received:
+{
+  "builderAgentLabel": "",
+  "changedFiles": [
+    "src.ts",
+  ],
+  "contractHash": "10801299eab57a64fc14d661ffb9483ae8aec973ba843bdd738c713be83cec1e",
+  "contractVersion": 1,
+  "exitCode": 1,
+  "gitCommitSha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "issueId": "10",
+  "logSha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "precheckFindings": [
+    "INVALID_TEST_EVIDENCE",
+  ],
+  "projectId": "20",
+  "repoId": "local",
+  "requirementProofs": [
+    {
+      "note": "Reproduced successful rejection of a negative price.",
+      "reqId": "REQ-1",
+    },
+  ],
+  "runId": "run",
+  "runNumber": 1,
+  "submitterAccountId": "a",
+  "testCommand": "npm test",
+  "testOutputExcerpt": "1 passed",
+  "testsFailed": 0,
+  "testsPassed": 1,
+  "testsSkipped": 0,
+}
+
+ ❯ test/product.test.ts:850:28
+    848|   await configure({...config,idempotencyKey:'dest'},A)
+    849|   const s=await call(1)
+    850|   expect.soft(s.latestRun).toBeUndefined()
+       |                            ^
+    851|   expect.soft(s.outbox).toHaveLength(0)
+    852|   await call(6,{idempotencyKey:'new-project'})
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  test/product.test.ts > AP-R03 move isolates prior work and evidence from destination
+AssertionError: expected [ { reqId: 'REQ-1', …(11) } ] to have a length of +0 but got 1
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ test/product.test.ts:851:25
+    849|   const s=await call(1)
+    850|   expect.soft(s.latestRun).toBeUndefined()
+    851|   expect.soft(s.outbox).toHaveLength(0)
+       |                         ^
+    852|   await call(6,{idempotencyKey:'new-project'})
+    853|   expect(createCount).toBe(0)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+ FAIL  test/product.test.ts > AP-R03 move isolates prior work and evidence from destination
+AssertionError: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ test/product.test.ts:853:23
+    851|   expect.soft(s.outbox).toHaveLength(0)
+    852|   await call(6,{idempotencyKey:'new-project'})
+    853|   expect(createCount).toBe(0)
+       |                       ^
+    854| })
+    855| test('AP-R04 repeated amendments release active outbox capacity', asyn…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯
+
+ FAIL  test/product.test.ts > AP-R04 repeated amendments release active outbox capacity
+Error: PAYLOAD_LIMIT_EXCEEDED
+ ❯ requireThat src/core/guards.ts:15:18
+     13|   status = 400,
+     14| ): asserts ok {
+     15|   if (!ok) throw new ProtocolError(status, code)
+       |                  ^
+     16| }
+     17| export function limit(ok: boolean) {
+ ❯ limit src/core/guards.ts:18:3
+ ❯ queue src/services/outboxReconciler.ts:12:3
+ ❯ reject src/core/stateMachine.ts:110:38
+ ❯ submit src/core/stateMachine.ts:148:5
+ ❯ test/product.test.ts:865:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯
+
+ FAIL  test/product.test.ts > AP-R05 interrupted side effect reaches an explicit outcome without replay
+AssertionError: expected 'DISPATCHING' to be 'FAILED_NONBLOCKING' // Object.is equality
+
+Expected: "FAILED_NONBLOCKING"
+Received: "DISPATCHING"
+
+ ❯ test/product.test.ts:876:44
+    874|   const x={actor:{accountId:'a',issueId:'10',projectId:'20',permission…
+    875|   const after=await dispatch(store,s,x)
+    876|   expect(after.sideEffectOutbox[0].status).toBe('FAILED_NONBLOCKING')
+       |                                            ^
+    877|   expect(request.mock.calls.some(([p])=>p.endsWith('/comment'))).toBe(…
+    878| })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 25 skipped (30)
+   Start at  08:30:37
+   Duration  321ms (transform 54%, import 27%, tests 17%, worker 2%)

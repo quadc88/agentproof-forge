@@ -20,6 +20,16 @@
       "id": "M2.7",
       "status": "BLOCKED",
       "reason": "Operator confirmed E2, Backlog, Control Tower, policy and visible subtasks. Full requirement matrix, clipboard copying and demo panel watermark still need live observation."
+    },
+    {
+      "id": "M3.2-R1",
+      "status": "BLOCKED",
+      "reason": "Independent baseline decision REQUEST_CHANGES. AP-R01 through AP-R05 reproduced and corrected locally. Independent re-review pending. Local checks do not verify live platform behavior."
+    },
+    {
+      "id": "R1-live",
+      "status": "BLOCKED",
+      "reason": "Offline Forge lint stopped at credential storage. R1 authenticated validation, Jira candidate and interrupted write behavior, move isolation, archival transactions and Done checks remain unverified live. Require authorization and current free headroom before any live call. Preserve historical fixtures."
     }
   ],
   "resolvedBlockers": [

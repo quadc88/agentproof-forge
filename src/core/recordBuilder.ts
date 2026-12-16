@@ -15,6 +15,7 @@ export function gateAllows(
     const a = s.activeApproval,
       c = s.contract
     if (
+      s.requiresRelock ||
       s.issueId !== i.issueId ||
       s.projectId !== i.projectId ||
       s.protectionMode !== 'STRICT_AUTHENTICATED' ||
@@ -38,7 +39,11 @@ export function gateAllows(
       return false
     if (
       s.outbox.some(
-        (o) => o.runNumber === a.runNumber && o.status !== 'CREATED',
+        (o) =>
+          o.status !== 'CREATED' ||
+          !o.subTaskKey ||
+          (o.projectId !== undefined && o.projectId !== s.projectId) ||
+          (o.contractVersion !== undefined && o.contractVersion !== c.version),
       )
     )
       return false
@@ -76,9 +81,12 @@ export function record(s: State, x: Access, description: unknown, runs: Run[]) {
     409,
   )
   requireThat(
-    runs.length === s.latestRunNumber &&
+    runs.length === s.latestRunNumber - (s.projectRunFloor ?? 0) &&
       runs.every(
-        (r, index) => r.issueId === s.issueId && r.runNumber === index + 1,
+        (r, index) =>
+          r.issueId === s.issueId &&
+          r.projectId === s.projectId &&
+          r.runNumber === (s.projectRunFloor ?? 0) + index + 1,
       ),
     'STALE_RUN_VERDICT',
     409,

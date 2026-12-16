@@ -1,5 +1,7 @@
 import api, { route } from '@forge/api'
-import { reconcile } from './outboxReconciler'
+import { randomUUID } from 'node:crypto'
+import { authorize } from './authzService'
+import { reconcile, remediationId } from './outboxReconciler'
 import { checkSubtask, jiraGet } from './jiraClient'
 import type { Access, Remediation, State } from '../types/protocol'
 import type { Repository } from './entityStore'
@@ -20,7 +22,44 @@ const label = (item: Remediation) => 'ap-rem-' + item.remediationId
 const validKey = (key: unknown): key is string =>
   typeof key === 'string' && /^[A-Z][A-Z0-9_]*-[1-9]\d*$/.test(key)
 
-export async function search(s: State, item: Remediation): Promise<string[]> {
+// A searchable label is a hint. Only the canonical issue read can confirm the
+// immutable parent and the dispatch recorded before the create request.
+async function confirm(s: State, item: Remediation, id: unknown, key: string) {
+  if (
+    typeof id !== 'string' ||
+    !/^\d+$/.test(id) ||
+    id === s.issueId ||
+    !item.dispatchId ||
+    !item.dispatchedBy
+  )
+    return false
+  const candidate = await jiraGet(
+    route`/rest/api/3/issue/${id}?fields=project,parent,issuetype,labels,summary,creator`,
+  ).catch(() => undefined)
+  if (!candidate) return false
+  const f = candidate.fields
+  return (
+    candidate.id === id &&
+    candidate.key === key &&
+    f?.project?.id === s.projectId &&
+    f.parent?.id === s.issueId &&
+    f.issuetype?.subtask === true &&
+    f.creator?.accountId === item.dispatchedBy &&
+    f.summary === item.title &&
+    Array.isArray(f.labels) &&
+    f.labels.includes(label(item)) &&
+    f.labels.includes('ap-dispatch-' + item.dispatchId)
+  )
+}
+async function checkProject(s: State) {
+  const p = await jiraGet(route`/rest/api/3/issue/${s.issueId}?fields=project`)
+  requireThat(
+    p.id === s.issueId && p.fields?.project?.id === s.projectId,
+    'STALE_PROJECT',
+    409,
+  )
+}
+export async function search(s: State, item: Remediation) {
   requireThat(
     /^\d+$/.test(s.projectId) && /^[a-f0-9]{16}$/.test(item.remediationId),
   )
@@ -32,13 +71,17 @@ export async function search(s: State, item: Remediation): Promise<string[]> {
   requireThat(resp.ok, 'JIRA_REQUEST_FAILED', 503)
   const data = await resp.json()
   requireThat(
-    Array.isArray(data.issues) && !data.nextPageToken,
+    Array.isArray(data.issues) && !data.nextPageToken && data.isLast !== false,
     'INCOMPLETE_SEARCH',
     503,
   )
   const keys = data.issues.map((i: { key: string }) => i.key)
   requireThat(keys.every(validKey))
-  return keys
+  const confirmedKey =
+    keys.length === 1 && (await confirm(s, item, data.issues[0].id, keys[0]))
+      ? keys[0]
+      : undefined
+  return { keys, confirmedKey }
 }
 
 async function create(s: State, item: Remediation) {
@@ -70,11 +113,12 @@ async function create(s: State, item: Remediation) {
     project: { id: s.projectId },
     issuetype: { id: type.id },
     summary: item.title,
-    labels: [label(item)],
+    labels: [label(item), 'ap-dispatch-' + item.dispatchId],
     description: adf(item.failureReason + ' — ' + item.passCriteria),
     ...(type.subtask ? { parent: { id: s.issueId } } : {}),
   }
   // No create request was sent if metadata resolution failed.
+  await checkProject(s)
   const response = await post(route`/rest/api/3/issue`, { fields })
   if (!response.ok)
     return reconcile(
@@ -91,6 +135,14 @@ export const jiraEffects = {
   create,
   search,
   async link(s: State, key: string) {
+    const task = await jiraGet(
+      route`/rest/api/3/issue/${key}?fields=project,issuetype`,
+    )
+    requireThat(
+      task.key === key &&
+        task.fields?.project?.id === s.projectId &&
+        task.fields?.issuetype?.subtask === false,
+    )
     const link = await post(route`/rest/api/3/issueLink`, {
       type: { name: 'Relates' },
       inwardIssue: { id: s.issueId },
@@ -128,6 +180,33 @@ export const jiraEffects = {
   },
 }
 
+// No Jira writes here. A missing timestamp is a legacy reservation with
+// unknown outcome. Keep the original identity, even if another user reconciles.
+export async function expireReservations(db: Repository, s: State, x: Access) {
+  authorize(s, x)
+  const now = Date.now()
+  let changed = false
+  const jobs = s.sideEffectOutbox.map((job) => {
+    if (
+      job.status !== 'DISPATCHING' ||
+      (typeof job.reservedAt === 'number' &&
+        Number.isSafeInteger(job.reservedAt) &&
+        now < job.reservedAt + 120000)
+    )
+      return job
+    changed = true
+    return {
+      ...job,
+      status: 'FAILED_NONBLOCKING' as const,
+      lastError: 'UNKNOWN_AFTER_INTERRUPTION',
+    }
+  })
+  if (!changed) return s
+  const next = { ...s, sideEffectOutbox: jobs, version: s.version + 1 }
+  await db.commit({ before: s, state: next, configVersion: x.config.version })
+  return next
+}
+
 // Called only after the authoritative mutation and its idempotency entry commit.
 // A failed result write leaves DISPATCHING for expiry. Never retry an ambiguous create.
 export async function dispatch(
@@ -136,7 +215,7 @@ export async function dispatch(
   x: Access,
   effects = jiraEffects,
 ) {
-  let current = initial
+  let current = await expireReservations(db, initial, x)
   const persist = async (next: State) => {
     next.version = current.version + 1
     await db.commit({
@@ -160,12 +239,30 @@ export async function dispatch(
   for (let index = 0; index < current.outbox.length; index++) {
     const item = current.outbox[index],
       now = Date.now()
+    if (item.status === 'CREATED') continue
+    if (
+      item.projectId !== current.projectId ||
+      item.contractVersion !== current.contract.version ||
+      item.remediationId !== remediationId(current, item.runNumber, item.reqId)
+    ) {
+      if (
+        item.status !== 'MANUAL_RECOVERY_REQUIRED' &&
+        item.status !== 'RECONCILIATION_ANOMALY'
+      )
+        await replace(index, {
+          ...item,
+          status: 'MANUAL_RECOVERY_REQUIRED',
+          lastError: 'UNPROVEN_ORIGIN',
+          updatedAt: now,
+        })
+      continue
+    }
     if (item.status === 'DISPATCHING') {
       const next = reconcile(item, { kind: 'expire' }, now)
       if (next !== item) await replace(index, next)
     } else if (item.status === 'UNKNOWN' && canCreate) {
-      const keys = await effects.search(current, item)
-      await replace(index, reconcile(item, { kind: 'poll', keys }, now))
+      const result = await effects.search(current, item)
+      await replace(index, reconcile(item, { kind: 'poll', ...result }, now))
     } else if (['PENDING', 'FAILED_RECOVERABLE'].includes(item.status)) {
       if (!canCreate) {
         if (item.status === 'PENDING')
@@ -177,7 +274,11 @@ export async function dispatch(
           })
         continue
       }
-      const sent = reconcile(item, { kind: 'dispatch' }, now)
+      const sent = {
+        ...reconcile(item, { kind: 'dispatch' }, now),
+        dispatchId: randomUUID(),
+        dispatchedBy: accountId,
+      }
       await replace(index, sent)
       let result: Remediation
       let fallback = false
@@ -200,6 +301,9 @@ export async function dispatch(
             ...current.sideEffectOutbox,
             {
               kind: 'RELATES',
+              actorAccountId: accountId,
+              projectId: current.projectId,
+              contractVersion: current.contract.version,
               status: 'PENDING',
               subTaskKey: result.subTaskKey,
               runNumber: item.runNumber,
@@ -213,19 +317,46 @@ export async function dispatch(
   }
 
   for (const [index, job] of current.sideEffectOutbox.entries()) {
+    const fail = async (lastError: string) => {
+      const jobs = current.sideEffectOutbox.slice()
+      jobs[index] = { ...job, status: 'FAILED_NONBLOCKING', lastError }
+      await persist({ ...current, sideEffectOutbox: jobs })
+    }
     if (job.status !== 'PENDING') continue
+    if (
+      job.projectId !== current.projectId ||
+      job.contractVersion !== current.contract.version ||
+      !job.actorAccountId
+    ) {
+      await fail('UNPROVEN_ORIGIN')
+      continue
+    }
+    if (job.actorAccountId !== accountId) continue
     if (job.kind === 'RELATES') {
       if (!canCreate) continue
     } else if (
       job.runNumber !== current.latestRunNumber ||
-      current.activeApproval?.verifierAccountId !== accountId
+      current.activeApproval?.verifierAccountId !== accountId ||
+      !x.config.verifierAccountIds.includes(accountId)
     )
       continue
+    const duplicate = current.sideEffectOutbox.some(
+      (other, j) =>
+        j !== index &&
+        other.kind === job.kind &&
+        other.runNumber === job.runNumber &&
+        other.subTaskKey === job.subTaskKey &&
+        other.status !== 'PENDING',
+    )
+    if (duplicate) {
+      await fail('DUPLICATE_SUPPRESSED')
+      continue
+    }
     const reserved = current.sideEffectOutbox.slice()
-    reserved[index] = { ...job, status: 'DISPATCHING' }
+    reserved[index] = { ...job, status: 'DISPATCHING', reservedAt: Date.now() }
     await persist({ ...current, sideEffectOutbox: reserved })
-    let status: 'DONE' | 'FAILED_NONBLOCKING' = 'DONE'
     try {
+      await checkProject(current)
       if (job.kind === 'AUDIT_COMMENT')
         await effects.comment(current, job.runNumber)
       else if (job.kind === 'RELATES') {
@@ -236,10 +367,11 @@ export async function dispatch(
         await effects.close(current, job.subTaskKey)
       }
     } catch {
-      status = 'FAILED_NONBLOCKING'
+      await fail('JIRA_WRITE_UNCONFIRMED')
+      continue
     }
     const jobs = current.sideEffectOutbox.slice()
-    jobs[index] = { ...job, status }
+    jobs[index] = { ...reserved[index], status: 'DONE' }
     await persist({ ...current, sideEffectOutbox: jobs })
   }
   return current

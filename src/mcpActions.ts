@@ -18,7 +18,7 @@ import {
 import { canLock, role, authorizeRemediation } from './services/authzService'
 import { lease } from './services/lease'
 import { prepare } from './services/idempotencyService'
-import { dispatch } from './services/dispatcher'
+import { dispatch, expireReservations } from './services/dispatcher'
 import type {
   State,
   Run,
@@ -139,8 +139,10 @@ function status(
     version: s.version,
     protectionMode: s.protectionMode,
     lifecycleState: s.lifecycleState,
-    contract: s.contract,
-    contractDrift: drift,
+    contract: s.requiresRelock
+      ? { version: s.contract.version, requirements: [] }
+      : s.contract,
+    contractDrift: !!s.requiresRelock || drift,
     activeLease: s.activeLease && {
       ...s.activeLease,
       leaseId:
@@ -157,8 +159,10 @@ function status(
           : latest
             ? 'E1'
             : 'NONE',
-    outbox: s.outbox,
-    sideEffectOutbox: s.sideEffectOutbox,
+    outbox: s.outbox.map(({ dispatchId, dispatchedBy, ...visible }) => visible),
+    sideEffectOutbox: s.sideEffectOutbox.map(
+      ({ actorAccountId, ...visible }) => visible,
+    ),
     remediationAttempts: s.remediationAttempts,
     escalationReport: s.escalationReport,
     untrustedContentNotice: notice,
@@ -191,6 +195,7 @@ export async function listProject(
         const s = await db.state(issue.issueId)
         if (!s || s.projectId !== issue.projectId) continue
         if (requested) {
+          if (s.requiresRelock) continue
           if (s.activeLease && access.now <= s.activeLease.expiresAt) continue
           if (
             s.contract.derivedFromDescription &&
@@ -342,14 +347,15 @@ export async function operate(
     }
   }
   if (op !== LOCK) requireThat(s, 'UNINITIALIZED', 404)
-  const run = s?.latestRunNumber
-    ? await db.run(issue.issueId, s.latestRunNumber)
-    : undefined
-  if (s?.latestRunNumber)
+  const readLatest =
+    s && s.latestRunNumber > (s.projectRunFloor ?? 0) ? s.latestRunNumber : 0
+  const run = readLatest ? await db.run(issue.issueId, readLatest) : undefined
+  if (readLatest)
     requireThat(
       run &&
+        run.projectId === issue.projectId &&
         run.issueId === issue.issueId &&
-        run.runNumber === s.latestRunNumber,
+        run.runNumber === readLatest,
       'MISSING_RUN',
       503,
     )
@@ -375,7 +381,7 @@ export async function operate(
     }
   if (op === EXPORT) {
     const runs: Run[] = []
-    for (let n = 1; n <= s!.latestRunNumber; n++) {
+    for (let n = (s!.projectRunFloor ?? 0) + 1; n <= s!.latestRunNumber; n++) {
       const r = await db.run(issue.issueId, n)
       requireThat(r, 'MISSING_RUN', 503)
       runs.push(r)
@@ -407,13 +413,20 @@ export async function operate(
   const { context: ignored, issueKeyOrId: alias, ...body } = p
   const plan = await prepare<Reply>(
     { operation: op, idempotencyKey: str(p.idempotencyKey, 128) },
-    { ...body, projectId: issue.projectId, panel },
+    {
+      ...body,
+      projectId: issue.projectId,
+      panel,
+      ...(s?.projectEpoch ? { projectEpoch: s.projectEpoch } : {}),
+    },
     async () => ({ scopeId: issue.issueId, accountId }),
     db.cache,
   )
   if (plan.kind === 'replay') return plan.response
   requireThat(!retry, 'CONCURRENT_STATE_CONFLICT', 409)
   if (op === RECONCILE) {
+    // A terminal create anomaly must not strand unrelated reserved jobs.
+    s = await expireReservations(db, s!, x)
     requireThat(
       !s!.outbox.some((o) => o.status === 'RECONCILIATION_ANOMALY'),
       'OUTBOX_RECONCILIATION_ANOMALY',
@@ -529,7 +542,9 @@ export async function operate(
     version: next.version,
     lifecycleState: next.lifecycleState,
     contractVersion: next.contract.version,
-    contractHash: next.contract.contractHash,
+    ...(next.requiresRelock
+      ? {}
+      : { contractHash: next.contract.contractHash }),
     runNumber: next.latestRunNumber,
     ...(op === LEASE ? { activeLease: next.activeLease } : {}),
     ...(op === RECONCILE

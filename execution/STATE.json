@@ -3,7 +3,7 @@
   "specStatus": "FROZEN",
   "project": "agentproof-forge",
   "currentStage": "STAGE_2_DEVELOPMENT",
-  "activeMilestone": "M2.7",
+  "activeMilestone": "M3.2-R1",
   "status": "BLOCKED",
   "completedMilestones": [
     "M1.3",
@@ -68,7 +68,7 @@
       "scope": "Development integration allowed with canonical app.rovo. Require authenticated validation and actual platform verification. Keep standalone SDK test BLOCKED."
     }
   ],
-  "lastUpdated": "2026-12-15T15:24:59+08:00",
+  "lastUpdated": "2026-12-16T08:38:11+08:00",
   "milestones": {
     "M1.1": "BLOCKED",
     "M1.2": "BLOCKED",
@@ -76,32 +76,34 @@
     "M1.3": "PASS",
     "M2.6": "PASS",
     "M2.7": "BLOCKED",
-    "M2.5": "BLOCKED"
+    "M2.5": "BLOCKED",
+    "M3.2-R1": "LOCAL_FIXES_VERIFIED_PENDING_RE_REVIEW"
   },
   "localChecks": {
     "typecheck": "PASS",
     "build": "PASS",
-    "vitest": "68 passed",
-    "forgeLint": "PASS",
+    "vitest": "96 passed",
+    "forgeLint": "BLOCKED",
     "manifestAudit": "BLOCKED",
     "T19": "BLOCKED",
     "isolatedProbeBuild": "PASS",
     "developmentManifestAudit": "PASS",
     "canonicalRovoCompatibility": "BLOCKED",
-    "authenticatedForgeLint": "PASS",
+    "authenticatedForgeLint": "BLOCKED for R1. Archived 3.2.0 result remains valid for that version only.",
     "temporaryForgeLint": "PASS_WITH_WARNING: missing app.rovo",
     "canonicalSdkAudit": "BLOCKED",
     "deployedCanonicalModules": "PASS",
     "canonicalPlatformDeployment": "PASS",
     "standaloneSdkCompatibility": "BLOCKED",
     "oauthPolicy": "9 passed",
-    "localReport": "evidence/integration-tests/review-local.txt",
-    "productForgeLint": "PASS. Authenticated post-upgrade development lint exited 0.",
+    "localReport": "evidence/review-r1/local.txt",
+    "productForgeLint": "BLOCKED for R1. Offline CLI stopped at credential storage.",
     "productManifest": "manifest.yml",
     "securityReview": "evidence/security-tests/local-review.md",
     "securityRetest": "evidence/integration-tests/security-local.txt",
-    "sdkRetest": "evidence/integration-tests/review-sdk.txt",
-    "uiReport": "evidence/integration-tests/review-ui.txt"
+    "sdkRetest": "evidence/review-r1/local.txt",
+    "uiReport": "evidence/integration-tests/review-ui.txt",
+    "offlineArchiveChecks": "7 passed against historical evidence"
   },
   "developmentProbe": {
     "deployment": "SUPERSEDED",
@@ -168,7 +170,7 @@
     "M2.1": "Implemented and locally tested. No live acceptance credit.",
     "M2.2": "Live conditional commits and two-builder race passed.",
     "M2.3": "Live APTEST dispatch, operation permissions and restricted APISO isolation verified.",
-    "M2.5": "68 Vitest and 9 OAuth policy checks passed. T-19 standalone audit BLOCKED.",
+    "M2.5": "96 local application tests and 9 policy checks passed. T-19 standalone audit BLOCKED.",
     "M2.4": "All eight actions and protected workflow verified.",
     "M2.7": "E2 badge, demo Backlog, board, policy and remediation visibility confirmed by operator. Matrix, clipboard and demo panel watermark BLOCKED.",
     "M2.6": "Live Level 1 and required security controls passed, including T-16.",
@@ -259,14 +261,53 @@
       "demoModeEnabled": true
     },
     "isolationEvidence": "evidence/live-tests/t16/",
-    "operatorUiEvidence": "evidence/live-tests/development/operator-ui-2026-12-15.json"
+    "operatorUiEvidence": "evidence/live-tests/development/operator-ui-2026-12-15.json",
+    "scope": "Historical development 3.2.0 only. R1 has no live acceptance credit."
   },
   "reviewPreparation": {
     "status": "PREPARED_FOR_INDEPENDENT_REVIEW",
     "brief": "execution/REVIEW.md",
     "bundle": "python3 scripts/review-bundle.py",
-    "reviewed": false,
+    "reviewed": true,
     "releaseAuthorized": false,
-    "uxIntake": "execution/UI-UX.md"
+    "uxIntake": "execution/UI-UX.md",
+    "decision": "REQUEST_CHANGES",
+    "baseline": "4227e9a4cc8b8cce2e03fb4add6bb9aeb79d175a"
+  },
+  "reviewR1": {
+    "branch": "engineering/review-remediation-r1",
+    "baseline": "4227e9a4cc8b8cce2e03fb4add6bb9aeb79d175a",
+    "baselineDecision": "REQUEST_CHANGES",
+    "findings": {
+      "AP-R01": {
+        "reproduced": true,
+        "localRegression": "PASS",
+        "live": "BLOCKED"
+      },
+      "AP-R02": {
+        "reproduced": true,
+        "localRegression": "PASS",
+        "live": "BLOCKED"
+      },
+      "AP-R03": {
+        "reproduced": true,
+        "localRegression": "PASS",
+        "live": "BLOCKED"
+      },
+      "AP-R04": {
+        "reproduced": true,
+        "localRegression": "PASS",
+        "live": "BLOCKED"
+      },
+      "AP-R05": {
+        "reproduced": true,
+        "localRegression": "PASS",
+        "live": "BLOCKED"
+      }
+    },
+    "evidence": "evidence/review-r1/",
+    "deployed": false,
+    "independentReReview": "PENDING",
+    "level2Executed": false
   }
 }

@@ -425,9 +425,10 @@ test('T-14 and T-15 ambiguous dispatch cannot become a blind retry', () => {
   expect(() => reconcile(first, { kind: 'dispatch' }, 120102)).toThrow(
     'INVALID_OUTBOX_TRANSITION',
   )
-  expect(reconcile(first, empty(['FIX-101']), 120102).subTaskKey).toBe(
-    'FIX-101',
-  )
+  expect(
+    reconcile(first, { ...empty(['FIX-101']), confirmedKey: 'FIX-101' }, 120102)
+      .subTaskKey,
+  ).toBe('FIX-101')
   expect(reconcile(first, empty(['FIX-101', 'FIX-102']), 120102).status).toBe(
     'RECONCILIATION_ANOMALY',
   )
@@ -489,4 +490,52 @@ test('outbox grouping and historical approval bounds', () => {
   const updated = lock(issue, a, description, undefined, verified)
   expect(updated.historicalApprovals).toHaveLength(20)
   expect(updated.historicalApprovals[0].runNumber).toBe(11)
+})
+
+test('AP-R01 all nonterminal and manual earlier dispatch states veto the active approval', () => {
+  const { state } = passed()
+  const rejected = sent(build(), { ...delivery(build()), exitCode: 1 })
+  state.latestRunNumber = state.activeApproval!.runNumber = 2
+  for (const status of [
+    'PENDING',
+    'DISPATCHING',
+    'UNKNOWN',
+    'FAILED_RECOVERABLE',
+    'RECONCILIATION_ANOMALY',
+    'MANUAL_RECOVERY_REQUIRED',
+  ] as const) {
+    state.outbox = [{ ...rejected.state.outbox[0], status }]
+    expect(gateAllows(state, issue, description, {}), status).toBe(false)
+  }
+  state.outbox = [
+    { ...rejected.state.outbox[0], status: 'CREATED', subTaskKey: 'AP-2' },
+  ]
+  expect(gateAllows(state, issue, description, {})).toBe(true)
+  state.outbox[0].projectId = '99'
+  expect(gateAllows(state, issue, description, {})).toBe(false)
+})
+test('AP-R04 maximum policy retains every failed requirement within fifty dispatches', () => {
+  const x = access()
+  x.config.maxRemediationAttempts = 10
+  const rows = Array.from({ length: 25 }, (_, i) => ({
+    reqId: 'REQ-' + (i + 1),
+    description: 'case ' + i,
+  }))
+  let s = lock(issue, x, description, rows)
+  for (let n = 1; n <= 10; n++) {
+    const claimed = build(s)
+    s = submit(claimed, x, 'lease-b', {
+      ...delivery(claimed),
+      exitCode: 1,
+    }).state
+    if (n < 10)
+      expect(
+        s.outbox
+          .filter((o) => o.runNumber === n)
+          .flatMap((o) => o.reqId.split(',')),
+      ).toEqual(rows.map((r) => r.reqId))
+    expect(s.outbox.length).toBeLessThanOrEqual(50)
+  }
+  expect(s.lifecycleState).toBe('ESCALATED')
+  expect(lock(issue, x, description, rows, s).outbox).toEqual([])
 })

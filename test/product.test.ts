@@ -294,12 +294,23 @@ test('T-15 fallback link fails separately from confirmed creation', async () => 
       }
     if (path.endsWith('/issue'))
       return { ok: true, json: async () => ({ key: 'AP-2' }) }
+    if (path.includes('/issue/AP-2?'))
+      return {
+        ok: true,
+        json: async () => ({
+          key: 'AP-2',
+          fields: { project: { id: '20' }, issuetype: { subtask: false } },
+        }),
+      }
     if (path.endsWith('/issueLink')) return { ok: false }
     return original(path, opts)
   })
   await call(4, { ...delivery, testsFailed: 1 })
   const s = await call(1)
   expect(s.outbox[0].status).toBe('CREATED')
+  expect(
+    request.mock.calls.filter(([path]) => path.endsWith('/issueLink')),
+  ).toHaveLength(1)
   expect(s.sideEffectOutbox[0]).toMatchObject({
     kind: 'RELATES',
     status: 'FAILED_NONBLOCKING',
@@ -814,4 +825,559 @@ test('UI project board hides policy and rejects forged project or policy changes
   ).toMatchObject({ statusCode: 403 })
   expect(await store.config('20')).toMatchObject({ version: 1 })
   expect(request.mock.calls.some(([path]) => path.includes('999'))).toBe(false)
+})
+
+// R1 reproductions run against the unchanged 4227e9a application first.
+test('AP-R01 an earlier UNKNOWN blocks Done after a later independent PASS', async () => {
+  const { delivery, vote } = await evidence()
+  await call(4, { ...delivery, exitCode: 1 })
+  const { activeLease } = await call(3, {
+    action: 'CLAIM',
+    role: 'builder',
+    idempotencyKey: 'second',
+  })
+  await call(4, {
+    ...delivery,
+    runId: 'run2',
+    leaseId: activeLease.leaseId,
+    idempotencyKey: 'second-submit',
+  })
+  await call(5, { ...vote, runNumber: 2, runId: 'run2' }, B, true)
+  const s = await call(1)
+  expect(s.lifecycleState).toBe('VERIFIED_READY_FOR_DONE')
+  expect(s.outbox[0]).toMatchObject({ status: 'UNKNOWN', runNumber: 1 })
+  expect((await validate(event)).result).toBe(false)
+  await expect(call(7)).rejects.toThrow('RECORD_UNAVAILABLE')
+})
+test('AP-R02 unrelated label hit cannot become CREATED', async () => {
+  const { delivery } = await evidence()
+  await call(4, { ...delivery, exitCode: 1 })
+  const original = request.getMockImplementation()!
+  request.mockImplementation(async (path, opts) =>
+    path.includes('/search/jql')
+      ? {
+          ok: true,
+          json: async () => ({
+            issues: [
+              { key: 'AP-9', id: '99', fields: { parent: { id: '88' } } },
+            ],
+          }),
+        }
+      : original(path, opts),
+  )
+  await call(6, { idempotencyKey: 'poll' })
+  expect((await call(1)).outbox[0].status).not.toBe('CREATED')
+  expect(createCount).toBe(1)
+})
+test('AP-R03 move isolates prior work and evidence from destination', async () => {
+  const { delivery } = await evidence()
+  denied = ['CREATE_ISSUES']
+  await call(4, { ...delivery, exitCode: 1 })
+  denied = []
+  project = '21'
+  await configure({ ...config, idempotencyKey: 'dest' }, A)
+  const s = await call(1)
+  expect.soft(s.latestRun).toBeUndefined()
+  expect.soft(s.outbox).toHaveLength(0)
+  await call(6, { idempotencyKey: 'new-project' })
+  expect(createCount).toBe(0)
+})
+test('AP-R04 repeated amendments release active outbox capacity', async () => {
+  const { lock, submit } = await import('../src/core/stateMachine')
+  const { lease } = await import('../src/services/lease')
+  const { delivery } = await evidence()
+  const issue = {
+    issueId: '10',
+    issueKey: 'AP-1',
+    projectId: '20',
+    projectKey: 'AP',
+  }
+  const x = {
+    actor: {
+      ...issue,
+      accountId: 'a',
+      permissions: {
+        BROWSE_PROJECTS: true,
+        EDIT_ISSUES: true,
+        ADMINISTER_PROJECTS: true,
+      },
+    },
+    config: (await store.config('20'))!,
+    now: 100,
+  }
+  let state = await store.state('10')
+  for (let n = 0; n < 6; n++) {
+    const s = lock(
+      issue,
+      x,
+      description,
+      Array.from({ length: 10 }, (_, i) => ({
+        reqId: 'REQ-' + (i + 1),
+        description: 'Reject negatives',
+      })),
+      state,
+    )
+    const l = lease(s, x, 'CLAIM', 'builder', 'lease')
+    state = submit(l, x, 'lease', {
+      ...delivery,
+      runId: 'r' + n,
+      contractHash: s.contract.contractHash,
+      contractVersion: s.contract.version,
+      changedFiles: ['file'],
+      requirementProofs: [],
+      exitCode: 1,
+    }).state
+  }
+  expect(state?.outbox).toHaveLength(10)
+})
+test('AP-R05 interrupted side effect reaches an explicit outcome without replay', async () => {
+  const { dispatch } = await import('../src/services/dispatcher')
+  await lock()
+  const s = (await store.state('10'))!
+  s.sideEffectOutbox = [
+    { kind: 'AUDIT_COMMENT', status: 'DISPATCHING', runNumber: 1 },
+  ]
+  const x = {
+    actor: {
+      accountId: 'a',
+      issueId: '10',
+      projectId: '20',
+      permissions: { BROWSE_PROJECTS: true },
+    },
+    config: (await store.config('20'))!,
+    now: Date.now(),
+  }
+  const after = await dispatch(store, s, x)
+  expect(after.sideEffectOutbox[0].status).toBe('FAILED_NONBLOCKING')
+  expect(request.mock.calls.some(([p]) => p.endsWith('/comment'))).toBe(false)
+})
+
+test.each([
+  'parent',
+  'project',
+  'type',
+  'creator',
+  'summary',
+  'marker',
+  'label',
+  'key',
+  'id',
+  'valid',
+])('AP-R02 validate canonical candidate %s', async (field) => {
+  const { delivery } = await evidence()
+  await call(4, { ...delivery, testsFailed: 1 })
+  const item = (await store.state('10'))!.outbox[0]
+  const original = request.getMockImplementation()!
+  const labels = JSON.parse(
+    request.mock.calls.find(([path]) => path.endsWith('/issue'))![1].body,
+  ).fields.labels
+  expect(labels).toContain('ap-rem-' + item.remediationId)
+  expect(labels).toContain('ap-dispatch-' + item.dispatchId)
+  const data = {
+    id: field === 'id' ? '100' : '99',
+    key: field === 'key' ? 'AP-8' : 'AP-9',
+    fields: {
+      project: { id: field === 'project' ? '21' : '20' },
+      parent: { id: field === 'parent' ? '88' : '10' },
+      summary: field === 'summary' ? 'unrelated' : item.title,
+      creator: { accountId: field === 'creator' ? 'b' : 'a' },
+      issuetype: { subtask: field !== 'type' },
+      labels:
+        field === 'marker'
+          ? labels.slice(0, 1)
+          : field === 'label'
+            ? labels.slice(1)
+            : labels,
+    },
+  }
+  request.mockImplementation(async (path, opts) => {
+    if (path.includes('/search/jql'))
+      return {
+        ok: true,
+        json: async () => ({ issues: [{ key: 'AP-9', id: '99' }] }),
+      }
+    if (path.includes('/issue/99?')) return { ok: true, json: async () => data }
+    return original(path, opts)
+  })
+  await call(6, { idempotencyKey: 'recheck' })
+  const [result] = (await call(1)).outbox
+  expect(result.status).toBe(
+    field === 'valid' ? 'CREATED' : 'MANUAL_RECOVERY_REQUIRED',
+  )
+  expect(result.subTaskKey).toBe(field === 'valid' ? 'AP-9' : undefined)
+  expect(result.dispatchId).toBeUndefined()
+  expect(createCount).toBe(1)
+})
+test('AP-R03 new project requires a fresh contract, and only destination evidence is exported', async () => {
+  const { delivery, vote } = await evidence()
+  await call(4, { ...delivery, testsFailed: 1 })
+  project = '21'
+  await configure({ ...config, idempotencyKey: 'dest' }, A)
+  const moved = await call(1)
+  expect(moved.contract.requirements).toEqual([])
+  expect(moved.outbox).toEqual([])
+  expect(moved.latestRun).toBeUndefined()
+  await expect(
+    call(3, {
+      role: 'builder',
+      action: 'CLAIM',
+      idempotencyKey: 'destbuilder',
+    }),
+  ).rejects.toThrow('STALE_CONTRACT_VERSION')
+  const fresh = await call(0, { idempotencyKey: 'newLock' })
+  const { activeLease } = await call(3, {
+    role: 'builder',
+    action: 'CLAIM',
+    idempotencyKey: 'afterRelock',
+  })
+  const binding = {
+    runId: 'dest',
+    contractVersion: fresh.contractVersion,
+    contractHash: fresh.contractHash,
+  }
+  await call(4, {
+    ...delivery,
+    ...binding,
+    leaseId: activeLease.leaseId,
+    idempotencyKey: 'newDelivery',
+  })
+  await call(
+    5,
+    { ...vote, ...binding, runNumber: 2, idempotencyKey: 'newVote' },
+    B,
+    true,
+  )
+  const record = await call(7)
+  expect(record.json.history.map((r: any) => r.runId)).toEqual(['dest'])
+  expect(record.json.trace).toEqual([])
+  expect((await validate(event)).result).toBe(true)
+  project = '20'
+  await expect(lock()).rejects.toThrow('IDEMPOTENCY_KEY_CONFLICT')
+  expect((await call(1)).latestRun).toBeUndefined()
+  expect((await validate(event)).result).toBe(false)
+})
+test('AP-R04 retirement is atomic, chained, isolated from responses and never replayed as work', async () => {
+  const { delivery } = await evidence()
+  await call(4, { ...delivery, exitCode: 1 })
+  const before = (await store.state('10'))!
+  const archive = 'retire-cycle#10#a#' + before.version
+  const conflict = 'ap-idempotency' + archive
+  rows.set(conflict, { requestHash: 'exists' })
+  await expect(call(0, { idempotencyKey: 'amend' })).rejects.toThrow(
+    'CONCURRENT_STATE_CONFLICT',
+  )
+  expect(await store.state('10')).toEqual(before)
+  rows.delete(conflict)
+  const receipt = await call(0, { idempotencyKey: 'amend' })
+  expect(await call(0, { idempotencyKey: 'amend' })).toEqual(receipt)
+  const after = (await store.state('10'))!
+  expect(after.archiveHead).toBe(archive)
+  expect(after.outbox).toEqual([])
+  const entry = (await store.cache(archive))!
+  expect(entry.responseJson).toMatchObject({
+    reason: 'CONTRACT_AMENDED',
+    outbox: before.outbox,
+    projectId: '20',
+  })
+  await call(0, { idempotencyKey: 'amend-again' })
+  const key = (await store.state('10'))!.archiveHead!
+  expect((await store.cache(key))!.responseJson.previous).toBe(archive)
+  expect(await call(1)).not.toHaveProperty('archiveHead')
+  expect(createCount).toBe(1)
+})
+
+test.each(['AUDIT_COMMENT', 'CLOSE_SUBTASK', 'RELATES'] as const)(
+  'AP-R05 %s result lost after Jira write, stale reservation cannot duplicate or change identity',
+  async (kind) => {
+    const { dispatch, jiraEffects } = await import('../src/services/dispatcher')
+    const { delivery, vote } = await evidence()
+    await call(4, delivery)
+    await call(5, vote, B, true)
+    const state = (await store.state('10'))!
+    const config = (await store.config('20'))!
+    const actor = (accountId: string) => ({
+      actor: {
+        accountId,
+        projectId: '20',
+        issueId: '10',
+        permissions: {
+          BROWSE_PROJECTS: true,
+          CREATE_ISSUES: true,
+          TRANSITION_ISSUES: true,
+        },
+      },
+      config,
+      now: Date.now(),
+    })
+    const post = vi.fn(async () => {})
+    const effects = { ...jiraEffects, comment: post, link: post, close: post }
+    const job = {
+      kind,
+      status: 'PENDING' as const,
+      projectId: '20',
+      contractVersion: 1,
+      actorAccountId: 'b',
+      runNumber: 1,
+      ...(kind === 'AUDIT_COMMENT' ? {} : { subTaskKey: 'AP-2' }),
+    }
+    const initial = {
+      ...state,
+      version: state.version + 1,
+      sideEffectOutbox: [job],
+    }
+    await store.commit({ before: state, state: initial })
+    await dispatch(store, initial, actor('a'), effects)
+    expect(post).not.toHaveBeenCalled()
+    const interrupted = {
+      ...store,
+      commit: vi
+        .fn(store.commit)
+        .mockImplementationOnce(store.commit)
+        .mockRejectedValueOnce(new Error('interrupted')),
+    }
+    await expect(
+      dispatch(interrupted, initial, actor('b'), effects),
+    ).rejects.toThrow('interrupted')
+    expect(post).toHaveBeenCalledTimes(1)
+    const reserved = (await store.state('10'))!
+    expect(reserved.sideEffectOutbox[0]).toMatchObject({
+      status: 'DISPATCHING',
+      actorAccountId: 'b',
+      reservedAt: expect.any(Number),
+    })
+    await dispatch(store, reserved, actor('b'), effects)
+    expect((await store.state('10'))!.version).toBe(reserved.version)
+    const clock = vi
+      .spyOn(Date, 'now')
+      .mockReturnValue(reserved.sideEffectOutbox[0].reservedAt! + 120000)
+    try {
+      const recovered = await dispatch(store, reserved, actor('a'), effects)
+      expect(recovered.sideEffectOutbox[0]).toMatchObject({
+        status: 'FAILED_NONBLOCKING',
+        lastError: 'UNKNOWN_AFTER_INTERRUPTION',
+        actorAccountId: 'b',
+      })
+      await dispatch(store, recovered, actor('b'), effects)
+      expect(post).toHaveBeenCalledTimes(1)
+      expect((await validate(event)).result).toBe(true)
+    } finally {
+      clock.mockRestore()
+    }
+  },
+)
+test('AP-R05 duplicate pending jobs and concurrent dispatchers perform one write', async () => {
+  const { dispatch, jiraEffects } = await import('../src/services/dispatcher')
+  const { delivery, vote } = await evidence()
+  await call(4, delivery)
+  await call(5, vote, B, true)
+  const prior = (await store.state('10'))!
+  const job = { ...prior.sideEffectOutbox[0], status: 'PENDING' as const }
+  const state = {
+    ...prior,
+    version: prior.version + 1,
+    sideEffectOutbox: [job, { ...job }],
+  }
+  await store.commit({ before: prior, state })
+  const x = {
+    actor: {
+      accountId: 'b',
+      projectId: '20',
+      issueId: '10',
+      permissions: { BROWSE_PROJECTS: true },
+    },
+    config: (await store.config('20'))!,
+    now: Date.now(),
+  }
+  const comment = vi.fn(async () => {})
+  const results = await Promise.allSettled(
+    [1, 2].map(() => dispatch(store, state, x, { ...jiraEffects, comment })),
+  )
+  expect(results.filter((r) => r.status === 'fulfilled')).toHaveLength(1)
+  expect(comment).toHaveBeenCalledTimes(1)
+  expect(
+    (await store.state('10'))!.sideEffectOutbox.map((j) => j.status),
+  ).toEqual(['DONE', 'FAILED_NONBLOCKING'])
+})
+test('AP-R01/02 definitive recovery unblocks a later approval without a second create', async () => {
+  const { delivery, vote } = await evidence()
+  await call(4, { ...delivery, exitCode: 1 })
+  const { activeLease } = await call(3, {
+    action: 'CLAIM',
+    role: 'builder',
+    idempotencyKey: 'newLease',
+  })
+  await call(4, {
+    ...delivery,
+    runId: 'second',
+    leaseId: activeLease.leaseId,
+    idempotencyKey: 'newRun',
+  })
+  await call(5, { ...vote, runNumber: 2, runId: 'second' }, B, true)
+  expect((await validate(event)).result).toBe(false)
+  const item = (await store.state('10'))!.outbox[0]
+  const original = request.getMockImplementation()!
+  request.mockImplementation(async (path, opts) => {
+    if (path.includes('/search/jql'))
+      return {
+        ok: true,
+        json: async () => ({ issues: [{ key: 'AP-9', id: '99' }] }),
+      }
+    if (path.includes('/issue/99?'))
+      return {
+        ok: true,
+        json: async () => ({
+          id: '99',
+          key: 'AP-9',
+          fields: {
+            project: { id: '20' },
+            parent: { id: '10' },
+            issuetype: { subtask: true },
+            creator: { accountId: 'a' },
+            summary: item.title,
+            labels: [
+              'ap-rem-' + item.remediationId,
+              'ap-dispatch-' + item.dispatchId,
+            ],
+          },
+        }),
+      }
+    return original(path, opts)
+  })
+  await call(6, { idempotencyKey: 'confirm' })
+  expect(createCount).toBe(1)
+  expect((await validate(event)).result).toBe(true)
+  expect((await call(7)).json.trace[0].subTaskKey).toBe('AP-9')
+})
+test('AP-R03/04 move retires mixed jobs atomically, source jobs never execute as destination admin', async () => {
+  const { delivery } = await evidence()
+  await call(4, { ...delivery, exitCode: 1 })
+  const state = (await store.state('10'))!
+  const work = {
+    ...state,
+    version: state.version + 1,
+    sideEffectOutbox: [
+      {
+        kind: 'RELATES' as const,
+        runNumber: 1,
+        subTaskKey: 'AP-7',
+        status: 'PENDING' as const,
+        actorAccountId: 'a',
+        projectId: '20',
+        contractVersion: 1,
+      },
+    ],
+  }
+  await store.commit({ before: state, state: work })
+  project = '21'
+  await configure({ ...config, idempotencyKey: 'dest' }, A)
+  request.mockClear()
+  await call(6, { idempotencyKey: 'recover' })
+  const current = (await store.state('10'))!
+  const archive = (await store.cache(current.archiveHead!))!.responseJson
+  expect(archive).toMatchObject({
+    reason: 'PROJECT_MOVED',
+    projectId: '20',
+    outbox: work.outbox,
+    sideEffectOutbox: work.sideEffectOutbox,
+  })
+  expect(current.outbox).toEqual([])
+  expect(current.sideEffectOutbox).toEqual([])
+  expect(
+    request.mock.calls.filter(
+      ([path, opts]) => opts?.method === 'POST' || path.includes('search/jql'),
+    ),
+  ).toEqual([])
+})
+
+test('AP-R05 stale side effects expire even when manual remediation halts polling', async () => {
+  const { delivery } = await evidence()
+  await call(4, { ...delivery, exitCode: 1 })
+  const prior = (await store.state('10'))!
+  const state = {
+    ...prior,
+    version: prior.version + 1,
+    outbox: prior.outbox.map((o) => ({
+      ...o,
+      status: 'MANUAL_RECOVERY_REQUIRED' as const,
+    })),
+    sideEffectOutbox: [
+      {
+        kind: 'RELATES' as const,
+        status: 'DISPATCHING' as const,
+        runNumber: 1,
+        reservedAt: 1,
+        actorAccountId: 'b',
+      },
+    ],
+  }
+  await store.commit({ before: prior, state })
+  await expect(call(6, { idempotencyKey: 'recover' })).rejects.toThrow(
+    'OUTBOX_MANUAL_RECOVERY_REQUIRED',
+  )
+  expect((await store.state('10'))!.sideEffectOutbox[0]).toMatchObject({
+    status: 'FAILED_NONBLOCKING',
+    actorAccountId: 'b',
+    lastError: 'UNKNOWN_AFTER_INTERRUPTION',
+  })
+  expect(createCount).toBe(1)
+})
+
+test('AP-R03 Jira move after reservation prevents a stale create before storage observes the move', async () => {
+  const { delivery } = await evidence()
+  const original = request.getMockImplementation()!
+  request.mockImplementation(async (path, opts) => {
+    if (path.endsWith('/issue/10?fields=project'))
+      return {
+        ok: true,
+        json: async () => ({ id: '10', fields: { project: { id: '21' } } }),
+      }
+    return original(path, opts)
+  })
+  await call(4, { ...delivery, exitCode: 1 })
+  expect(createCount).toBe(0)
+  expect((await store.state('10'))!.outbox[0].status).toBe('UNKNOWN')
+  project = '21'
+  const next = await call(1)
+  expect(next.outbox).toEqual([])
+  expect(next.latestRun).toBeUndefined()
+})
+test('AP-R01/04 manual and ambiguous work stay archived across a new verified cycle', async () => {
+  const { delivery, vote } = await evidence()
+  await call(4, { ...delivery, exitCode: 1 })
+  for (let i = 0; i < 3; i++) await call(6, { idempotencyKey: 'poll-' + i })
+  const prior = (await store.state('10'))!
+  expect(prior.outbox[0].status).toBe('MANUAL_RECOVERY_REQUIRED')
+  const revised = await call(0, {
+    idempotencyKey: 'revise',
+    expectedVersion: prior.version,
+  })
+  const { activeLease } = await call(3, {
+    role: 'builder',
+    action: 'CLAIM',
+    idempotencyKey: 'reviseClaim',
+  })
+  const binding = {
+    runId: 'fresh',
+    contractVersion: revised.contractVersion,
+    contractHash: revised.contractHash,
+  }
+  await call(4, {
+    ...delivery,
+    ...binding,
+    leaseId: activeLease.leaseId,
+    idempotencyKey: 'freshSubmit',
+  })
+  await call(
+    5,
+    { ...vote, ...binding, runNumber: 2, idempotencyKey: 'freshVote' },
+    B,
+    true,
+  )
+  expect((await validate(event)).result).toBe(true)
+  const end = (await store.state('10'))!
+  expect(end.outbox).toEqual([])
+  expect((await store.cache(end.archiveHead!))!.responseJson.outbox).toEqual(
+    prior.outbox,
+  )
+  expect(createCount).toBe(1)
 })

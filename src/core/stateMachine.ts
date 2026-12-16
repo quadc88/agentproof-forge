@@ -28,6 +28,16 @@ function invalidate(
   s.activeLease = null
   s.demoVerification = null
 }
+// Unique internal receipt key. The repository writes its snapshot in the same
+// conditional transaction as the version bump. Never expose this pointer via MCP.
+function retirement(prior: State, x: Access) {
+  return [
+    'retire-cycle',
+    prior.issueId,
+    x.actor.accountId,
+    String(prior.version),
+  ].join('#')
+}
 export function lock(
   i: Issue,
   x: Access,
@@ -73,8 +83,15 @@ export function lock(
     demoVerification: null,
     escalationReport: null,
     historicalApprovals: prior?.historicalApprovals ?? [],
-    outbox: prior?.outbox ?? [],
-    sideEffectOutbox: prior?.sideEffectOutbox ?? [],
+    outbox: [],
+    sideEffectOutbox: [],
+    ...(prior
+      ? {
+          archiveHead: retirement(prior, x),
+          projectRunFloor: prior.projectRunFloor ?? 0,
+          projectEpoch: prior.projectEpoch,
+        }
+      : {}),
   }
   invalidate(s, 'CONTRACT_AMENDED')
   return entity(s)
@@ -90,6 +107,14 @@ export function resolveMove(state: State, i: Issue, x: Access): State {
   }
   if (i.projectId !== state.projectId) {
     invalidate(s, 'PROJECT_MOVED')
+    s.archiveHead = retirement(state, x)
+    s.projectRunFloor = state.latestRunNumber
+    s.projectEpoch = state.version + 1
+    s.requiresRelock = true
+    s.outbox = []
+    s.sideEffectOutbox = []
+    s.escalationReport = null
+    s.remediationAttempts = 0
     if (s.lifecycleState !== 'ESCALATED') s.lifecycleState = 'CONTRACT_LOCKED'
   }
   if (
@@ -239,7 +264,14 @@ export function verdict(
     }
     s.sideEffectOutbox = [
       ...s.sideEffectOutbox,
-      { kind: 'AUDIT_COMMENT', status: 'PENDING', runNumber: run.runNumber },
+      {
+        kind: 'AUDIT_COMMENT',
+        status: 'PENDING',
+        runNumber: run.runNumber,
+        actorAccountId: actor,
+        projectId: s.projectId,
+        contractVersion: s.contract.version,
+      },
     ]
     for (const item of s.outbox)
       if (
@@ -253,6 +285,9 @@ export function verdict(
       )
         s.sideEffectOutbox.push({
           kind: 'CLOSE_SUBTASK',
+          actorAccountId: actor,
+          projectId: s.projectId,
+          contractVersion: s.contract.version,
           status: 'PENDING',
           runNumber: run.runNumber,
           subTaskKey: item.subTaskKey,

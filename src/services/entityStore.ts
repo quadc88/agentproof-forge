@@ -6,6 +6,7 @@ import {
 } from '@forge/kvs'
 import type { Config, Run, State } from '../types/protocol'
 import { entity, ProtocolError, requireThat } from '../core/guards'
+import { digest } from '../checks'
 import type { Entry } from './idempotencyService'
 
 export type Reply = Record<string, unknown>
@@ -79,6 +80,58 @@ export async function commit(change: Commit) {
       }),
       { entityName: names.state, conditions: cond },
     )
+    if (before) {
+      const retired =
+        before.projectId !== projectId ||
+        before.contract.version !== state.contract.version
+      requireThat(retired === (state.archiveHead !== before.archiveHead))
+    }
+    if (before && state.archiveHead !== before.archiveHead) {
+      const key = state.archiveHead
+      requireThat(key && key.length <= 500)
+      const [operation, scopeId, accountId, id, ...extra] = key.split('#')
+      requireThat(
+        operation === 'retire-cycle' &&
+          scopeId === issueId &&
+          accountId &&
+          id === String(before.version) &&
+          !extra.length,
+      )
+      const moved = before.projectId !== projectId
+      requireThat(
+        (moved || state.contract.version === before.contract.version + 1) &&
+          !state.outbox.length &&
+          !state.sideEffectOutbox.length,
+      )
+      const responseJson = {
+        reason: moved ? 'PROJECT_MOVED' : 'CONTRACT_AMENDED',
+        projectId: before.projectId,
+        contractVersion: before.contract.version,
+        contractHash: before.contract.contractHash,
+        throughRun: before.latestRunNumber,
+        previous: before.archiveHead,
+        outbox: before.outbox,
+        sideEffectOutbox: before.sideEffectOutbox,
+        escalationReport: before.escalationReport,
+      }
+      const requestHash = digest(responseJson)
+      const receipt: Entry<Reply> = {
+        operation,
+        scopeId,
+        accountId,
+        requestHash,
+        statusCode: 200,
+        responseJson,
+        createdAt: Date.now(),
+      }
+      tx.set(key, entity({ requestHash, data: encode(receipt) }), {
+        entityName: names.cache,
+        conditions: new Filter<{ requestHash: string; data: string }>().and(
+          'requestHash',
+          F.notExists(),
+        ),
+      })
+    }
     if (configVersion !== undefined) {
       tx.check<{ version: number }>(projectId, {
         entityName: names.config,

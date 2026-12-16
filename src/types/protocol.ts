@@ -104,6 +104,11 @@ export type Approval = Binding &
     approvedAt: number
   }
 export type Remediation = {
+  // Optional only for pre-R1 rows. Never dispatch work with unproven origin.
+  projectId?: string
+  contractVersion?: number
+  dispatchId?: string
+  dispatchedBy?: string
   remediationId: string
   reqId: string
   runNumber: number
@@ -128,6 +133,10 @@ export type Remediation = {
   updatedAt: number
 }
 export type State = Issue & {
+  archiveHead?: string
+  projectRunFloor?: number
+  projectEpoch?: number
+  requiresRelock?: boolean
   protectionMode: Mode
   lifecycleState: Exclude<Lifecycle, 'UNINITIALIZED'>
   contract: Contract
@@ -152,6 +161,11 @@ export type State = Issue & {
   })[]
   outbox: Remediation[]
   sideEffectOutbox: {
+    projectId?: string
+    contractVersion?: number
+    reservedAt?: number
+    actorAccountId?: string
+    lastError?: string
     kind: 'AUDIT_COMMENT' | 'CLOSE_SUBTASK' | 'RELATES'
     runNumber: number
     status: 'PENDING' | 'DISPATCHING' | 'DONE' | 'FAILED_NONBLOCKING'
