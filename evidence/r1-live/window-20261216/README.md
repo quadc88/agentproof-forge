@@ -1,0 +1,15 @@
+# Development 3.3.0 · closed R1 window
+
+The operator's [post-upgrade reading](usage.json) showed zero charges and sufficient headroom. From 05:59:37 to 06:07:42 UTC on 16 December, the driver counted 60 live operations including the log query, setup and retries. Two new parents and three children were observed. No deployment or historical fixture change. No further live budget.
+
+Join [requests](ledger.jsonl) and [sanitized results](results.jsonl) by n. Profile 0 is A and 1 is B. Requests and receipts use SHA-256 digests. Outbox columns are run, remediation ID, state, last error and child key. A prior error can remain after successful creation. Jobs list kind, state, error and child. Calls 6–7 and 9–10 cover connection and discovery with subsequent identity checks at 8 and 11. See [UI logs](ui-logs.json) for 1 and [interruption](interrupt.json) for 19–24. The migration restriction cleared at 25. Checks 26–27 showed Backlog, no children and unchanged version 6. The missing response at 22 was never replayed. The first HTTP 403 is not validator evidence.
+
+| Finding | Observed | Remaining live proof · BLOCKED |
+| --- | --- | --- |
+| R01 | APTEST-12 failed precheck under B. Exact replay matched. Three recoverable CREATE_ISSUES failures. Jira denied Done at 28 with generic fail-closed text. A's corrected submission created APTEST-13 through 15 before B verified the detached commit. B's verdict replay matched. E2 and CLEAR at 35. Export matched commit and embedded JSON. Jira accepted Done at 37 and readback confirmed it. | Earlier unresolved work at E2 was never present. Denial does not isolate the reason. |
+| R02 | No UNKNOWN creation. No unrelated child created. | Wrong-parent and identity rejection and deduplication under ambiguity. |
+| R04 | Returned APTEST-12 to Backlog via transition 11. Same-version amendments yielded one success and one conflict. Exact replay matched. Contract v2 showed zero attempts, no active work, no trust, blocked gate and latest run number 2. | Archive contents and rollback on actual archive collision. |
+| R05 | B's four follow-ups failed nonblocking. All three children were still in Backlog at 38. | No interrupted reservation, timeout recovery or interrupted-job duplicate check. |
+| R03 | APTEST-16 had a builder lease and three failed dispatches. Task 10255 moved ID 66416 to APISO-2. No children at 57. A saw no lease, current run, visible requirements or work, with relock required. B denied Browse Projects. A reconciliation returned empty work at 60. | No prior approval on this fixture. No in-flight move race or independent Jira read after final reconciliation. |
+
+No installed fixture-scoped controls for the missing injected states were identified. Do not introduce shared faults. Run node evidence/r1-live/window-20261216/check.mjs offline. [Local results](offline.txt) include a native reconciler test with simulated host and reconstructed data. No browser or live clipboard claim. [Operator report](browser.json) and empty logs leave the blank panel unexplained. No evidence links the earlier blank panel to the later migration.

@@ -1,0 +1,12 @@
+{
+  "id": "66412",
+  "issue": "APTEST-12",
+  "label": "ap-r1-c0d3e321-981d-4ffb-90f6-0470bcb93e73",
+  "project": "10202",
+  "before": {
+    "key": "APTEST-12",
+    "project": "10202",
+    "state": "Backlog",
+    "children": []
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "19": "HTTP 403 on Done request. No validator response established.",
+  "20": "HTTP 403 reading transition options.",
+  "21": "HTTP 403 reading issue status. Tenant is restricted: migration",
+  "22": "B reconciliation returned a client exception without a usable tool receipt. Outcome unknown. Do not replay.",
+  "23": "HTTP 403. Tenant is restricted: migration",
+  "24": "HTTP 403. Tenant is restricted: migration"
+}

@@ -1,0 +1,8 @@
+{
+ "source":"Operator Developer Console observation",
+ "observedAt":"2026-12-16T13:55:00+08:00",
+ "actualExtraUSD":0,"forecastUSD":0,"allVisibleChargesUSD":0,
+ "functionsGBSeconds":[129.1635,200000],"kvsReadsGB":[0.0006,0.1],"kvsWritesGB":[0.0002,0.1],"logsGB":[0,1],"objectRequests":[0,5000],
+ "containerCompute":0,"containerMemory":0,"llmInputCredits":0,"llmOutputCredits":0,
+ "backendMetricRefreshTime":"NOT_DISPLAYED","accountBilling":"UNVERIFIED"
+}

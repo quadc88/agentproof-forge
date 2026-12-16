@@ -1,0 +1,7 @@
+{
+  "EDIT_ISSUES": true,
+  "MOVE_ISSUES": true,
+  "TRANSITION_ISSUES": true,
+  "CREATE_ISSUES": true,
+  "BULK_CHANGE": true
+}

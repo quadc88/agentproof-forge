@@ -1,0 +1,60 @@
+{"n":1,"at":"2026-12-16T05:59:37.097Z","op":"forge logs development ui"}
+{"n":2,"op":"GET tenant_info","at":"2026-12-16T06:01:14.291Z"}
+{"n":3,"op":"GET myself","at":"2026-12-16T06:01:15.249Z"}
+{"n":4,"op":"GET project/APTEST","at":"2026-12-16T06:01:16.297Z"}
+{"n":5,"op":"GET mypermissions","at":"2026-12-16T06:01:17.437Z"}
+{"n":6,"op":"MCP connect a","at":"2026-12-16T06:01:18.503Z"}
+{"n":7,"op":"MCP list a","at":"2026-12-16T06:01:18.503Z"}
+{"n":8,"op":"get-next-agent-action","at":"2026-12-16T06:01:19.798Z","who":0,"digest":"be5ca463edcaf045733d52bd65af1d01d3550036b7fbbdeefe4638c4845bc1d0"}
+{"n":9,"op":"MCP connect b","at":"2026-12-16T06:01:23.798Z"}
+{"n":10,"op":"MCP list b","at":"2026-12-16T06:01:23.798Z"}
+{"n":11,"op":"get-next-agent-action","at":"2026-12-16T06:01:24.711Z","who":1,"digest":"09c6702d336d0553073632f82386402f6f9055187229212357ab34b9fffe1e05"}
+{"n":12,"op":"POST issue","at":"2026-12-16T06:01:30.465Z","digest":"84fbb37cc6aa9f78c36073258a023c020b0d81582499908d6f8e6504e0098f85"}
+{"n":13,"op":"GET issue/66412","at":"2026-12-16T06:01:32.834Z"}
+{"n":14,"op":"register-acceptance-contract","at":"2026-12-16T06:01:33.883Z","who":0,"issue":"66412","digest":"c6a2404dec54089a14b898f9b12dcbe15b3cc4bdfab35c6b700328e2c91be11a"}
+{"n":15,"op":"claim-agent-task","at":"2026-12-16T06:01:37.073Z","who":1,"issue":"66412","digest":"6c3b676ac994c05e2414f0854a6b9e4acb4762c81dda9e9ae4ddab9776f71cef"}
+{"n":16,"op":"submit-delivery-evidence","at":"2026-12-16T06:01:39.405Z","who":1,"issue":"66412","digest":"539d6baafb311de3b6b5fc8999f77f7190f1db46de5a6dcf8444edd414c4de3d"}
+{"n":17,"op":"submit-delivery-evidence","at":"2026-12-16T06:01:41.920Z","who":1,"issue":"66412","digest":"539d6baafb311de3b6b5fc8999f77f7190f1db46de5a6dcf8444edd414c4de3d"}
+{"n":18,"op":"get-verification-status","at":"2026-12-16T06:01:43.388Z","who":1,"issue":"66412","digest":"22377ac2bdc25c96724b8e04ceeb5899f017309aa64fc6174c41551807c0eff8"}
+{"n":19,"op":"POST issue/66412/transitions","at":"2026-12-16T06:03:36.721Z","digest":"2b5e1802ec7ce8e41f2a05f3382ec6cd00fbd6231d756798a65c66319a6567d3"}
+{"n":20,"op":"GET issue/66412/transitions","at":"2026-12-16T06:03:47.954Z"}
+{"n":21,"op":"GET issue/66412","at":"2026-12-16T06:03:56.058Z"}
+{"n":22,"op":"reconcile-remediations","at":"2026-12-16T06:03:56.127Z","who":1,"issue":"66412","digest":"2237601fbab90ac22062bc0b220aea3bb4a64b24336ce13a66ab0323c0dfa571"}
+{"n":23,"op":"GET issue/66412","at":"2026-12-16T06:04:21.628Z"}
+{"n":24,"op":"GET issue/66412","at":"2026-12-16T06:05:04.633Z"}
+{"n":25,"op":"GET issue/66412","at":"2026-12-16T06:05:34.480Z"}
+{"n":26,"op":"GET issue/66412","at":"2026-12-16T06:05:43.456Z"}
+{"n":27,"op":"get-verification-status","at":"2026-12-16T06:05:44.302Z","who":0,"issue":"66412","digest":"22377ac2bdc25c96724b8e04ceeb5899f017309aa64fc6174c41551807c0eff8"}
+{"n":28,"op":"POST issue/66412/transitions","at":"2026-12-16T06:05:46.806Z","digest":"2b5e1802ec7ce8e41f2a05f3382ec6cd00fbd6231d756798a65c66319a6567d3"}
+{"n":29,"op":"claim-agent-task","at":"2026-12-16T06:05:58.063Z","who":0,"issue":"66412","digest":"25a24106491bb3df5fdc0bbf70daf88c9db92b8657e7f6b7b7d5a375c69da882"}
+{"n":30,"op":"submit-delivery-evidence","at":"2026-12-16T06:05:59.775Z","who":0,"issue":"66412","digest":"77a15379b5122a44cf1ae90fa167b1b2e871916eeb52e134465c2ee223fcb934"}
+{"n":31,"op":"get-verification-status","at":"2026-12-16T06:06:05.320Z","who":1,"issue":"66412","digest":"22377ac2bdc25c96724b8e04ceeb5899f017309aa64fc6174c41551807c0eff8"}
+{"n":32,"op":"claim-agent-task","at":"2026-12-16T06:06:21.972Z","who":1,"issue":"66412","digest":"b44e06830eb05e7b509bcb6068dc64c4f3c674541016c0ebc47a5403a2d005ac"}
+{"n":33,"op":"record-verification-verdict","at":"2026-12-16T06:06:23.100Z","who":1,"issue":"66412","digest":"d5097b54b60eb29966bd7a5cfd7284b478f0790d63e128ceaffc07e7b67c678a"}
+{"n":34,"op":"record-verification-verdict","at":"2026-12-16T06:06:26.899Z","who":1,"issue":"66412","digest":"d5097b54b60eb29966bd7a5cfd7284b478f0790d63e128ceaffc07e7b67c678a"}
+{"n":35,"op":"get-verification-status","at":"2026-12-16T06:06:27.966Z","who":0,"issue":"66412","digest":"22377ac2bdc25c96724b8e04ceeb5899f017309aa64fc6174c41551807c0eff8"}
+{"n":36,"op":"export-acceptance-record","at":"2026-12-16T06:06:28.933Z","who":1,"issue":"66412","digest":"22377ac2bdc25c96724b8e04ceeb5899f017309aa64fc6174c41551807c0eff8"}
+{"n":37,"op":"POST issue/66412/transitions","at":"2026-12-16T06:06:31.314Z","digest":"2b5e1802ec7ce8e41f2a05f3382ec6cd00fbd6231d756798a65c66319a6567d3"}
+{"n":38,"op":"GET issue/66412","at":"2026-12-16T06:06:32.811Z"}
+{"n":39,"op":"POST issue/66412/transitions","at":"2026-12-16T06:06:44.229Z","digest":"dfe4c083d93f9a436daa0e21a52e1c48f6ea3579683b7b9852213aefea0c9b5d"}
+{"n":40,"op":"register-acceptance-contract","at":"2026-12-16T06:06:45.599Z","who":0,"issue":"66412","digest":"3f31de32e03b11fa2db70f3370347436581d09eb0f9522c6d266468e85263c93"}
+{"n":41,"op":"register-acceptance-contract","at":"2026-12-16T06:06:45.599Z","who":0,"issue":"66412","digest":"0dcd23e48fd99db356186a4d990a25cfeb1d8621c2513f3c63083c1f4f29d309"}
+{"n":42,"op":"register-acceptance-contract","at":"2026-12-16T06:06:48.195Z","who":0,"issue":"66412","digest":"3f31de32e03b11fa2db70f3370347436581d09eb0f9522c6d266468e85263c93"}
+{"n":43,"op":"get-verification-status","at":"2026-12-16T06:06:49.176Z","who":0,"issue":"66412","digest":"22377ac2bdc25c96724b8e04ceeb5899f017309aa64fc6174c41551807c0eff8"}
+{"n":44,"op":"GET project/APISO","at":"2026-12-16T06:07:00.618Z"}
+{"n":45,"op":"POST permissions/check","at":"2026-12-16T06:07:01.811Z","digest":"af7180a67f4bf1f9d412fc87043bb340aea6e8540ad99deedb1d00894a89e95b"}
+{"n":46,"op":"GET mypermissions","at":"2026-12-16T06:07:02.828Z"}
+{"n":47,"op":"POST issue","at":"2026-12-16T06:07:03.862Z","digest":"a85e811749281e9e6037068c4db98741f751f742109fddbba4243ad68d72dcaf"}
+{"n":48,"op":"GET issue/66416","at":"2026-12-16T06:07:05.726Z"}
+{"n":49,"op":"register-acceptance-contract","at":"2026-12-16T06:07:06.746Z","who":0,"issue":"66416","digest":"5eae89dadcff34b2b2cba553ba4915c3ba4ebffa0c0cc28e1307d7d3a40a5e91"}
+{"n":50,"op":"claim-agent-task","at":"2026-12-16T06:07:09.211Z","who":1,"issue":"66416","digest":"6cf9229fcebc2d5bd83cf6eb9b69ca18a4531333b99b34714bfe2ede5863fa5e"}
+{"n":51,"op":"submit-delivery-evidence","at":"2026-12-16T06:07:10.492Z","who":1,"issue":"66416","digest":"ee7e9d51332f81ea0d826f8f4e5a6d798797b23b8ccfe867ad55da94a705a489"}
+{"n":52,"op":"get-verification-status","at":"2026-12-16T06:07:11.631Z","who":1,"issue":"66416","digest":"ea70bfdad78cf6d27ae045ce2cba84c821818703f2af43e982b4c62dfd8d8721"}
+{"n":53,"op":"claim-agent-task","at":"2026-12-16T06:07:12.540Z","who":0,"issue":"66416","digest":"32d0061a338a7af3d66fbb9be3acc4ead1ac964653d155d6f95b50bf38a86e17"}
+{"n":54,"op":"get-verification-status","at":"2026-12-16T06:07:14.113Z","who":0,"issue":"66416","digest":"ea70bfdad78cf6d27ae045ce2cba84c821818703f2af43e982b4c62dfd8d8721"}
+{"n":55,"op":"GET issue/66416","at":"2026-12-16T06:07:15.480Z"}
+{"n":56,"op":"POST bulk/issues/move","at":"2026-12-16T06:07:23.096Z","digest":"fc8b54ced85f5dbd6d1c2081d3614747263b24e87603bdad879e4c9978cadbd7"}
+{"n":57,"op":"GET issue/66416","at":"2026-12-16T06:07:31.284Z"}
+{"n":58,"op":"get-verification-status","at":"2026-12-16T06:07:32.319Z","who":0,"issue":"66416","digest":"ea70bfdad78cf6d27ae045ce2cba84c821818703f2af43e982b4c62dfd8d8721"}
+{"n":59,"op":"get-verification-status","at":"2026-12-16T06:07:33.302Z","who":1,"issue":"66416","digest":"ea70bfdad78cf6d27ae045ce2cba84c821818703f2af43e982b4c62dfd8d8721"}
+{"n":60,"op":"reconcile-remediations","at":"2026-12-16T06:07:39.553Z","who":0,"issue":"66416","digest":"13db29b1cb3184d977d58cd05507037282f34304b73eb7797446d639ae49f5ec"}

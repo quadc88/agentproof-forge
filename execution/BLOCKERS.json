@@ -4,7 +4,7 @@
     {
       "id": "M1.1",
       "status": "BLOCKED",
-      "reason": "Pre-upgrade usage on 2026-12-16 at 09:58 MYT was within allowance. Billing settings, metric refresh time and post-upgrade usage remain unverified. Standalone SDK discrepancy persists."
+      "reason": "13:55 MYT post-upgrade observation shows zero actual and forecast charges. Billing settings, metric refresh time and standalone SDK compatibility remain unverified."
     },
     {
       "id": "M1.2",
@@ -19,7 +19,7 @@
     {
       "id": "M2.7",
       "status": "BLOCKED",
-      "reason": "Operator confirmed Control Tower, E2, demo warning and blocking reasons, policy v3 and separate follow-up failures. Matrix, independent notes, private clipboard, keyboard and role-specific UI checks still require observation."
+      "reason": "Operator confirmed Control Tower, E2, demo warning and blocking reasons, policy v3 and separate follow-up failures. Matrix, independent notes, private clipboard, keyboard and role-specific UI checks still require observation. APTEST-3 panel appears blank and APTEST-5 panel not expanded. No matching resolver log entries."
     },
     {
       "id": "M3.2-R1",
@@ -29,7 +29,7 @@
     {
       "id": "R1-live",
       "status": "BLOCKED",
-      "reason": "Bounded fresh fixtures and reviewed fixture-only fault controls authorized subject to post-upgrade usage evidence. Latest reading is pre-deployment. Live window unopened. 3.3.0 has no identified fixture-only switch for unknown creates, interrupted reservations or archive collisions. Preserve each unobserved case as BLOCKED."
+      "reason": "60/60 calls consumed. Migration cleared. Missing unresolved earlier work at E2, UNKNOWN identity validation, move with approval, archive collision rollback and interrupted reservation recovery. See evidence/r1-live/window-20261216/README.md."
     },
     {
       "id": "PRODUCT-COMPLETION",

@@ -46,3 +46,5 @@ The single authorized upgrade was consumed. [Read-only verification](../evidence
 ## R1 final live window
 
 Bounded authorization received for APTEST and APISO. [Window status and control limits](../evidence/r1-live/README.md) and [remaining operator checklist](HANDOFF.md) supersede the earlier request for a fixture grant. Preserve the consumed deployment limit, all five unresolved live findings and remaining P0/P1 gates.
+
+Window closed at 60 calls. [Live results](../evidence/r1-live/window-20261216/README.md) supersede the pending cost gate. No further live authority.

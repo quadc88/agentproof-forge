@@ -1,0 +1,6 @@
+{
+  "source": "Operator post-upgrade observation, 2026-12-16",
+  "APTEST-3": {"status":"Done","visibleChildren":3,"panel":"Visible, content appears blank"},
+  "APTEST-5": {"status":"Backlog","panel":"Not expanded"},
+  "unverified":["requirement matrix","clipboard","demo watermark"]
+}
