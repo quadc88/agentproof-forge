@@ -14,6 +14,7 @@ export function useData<T extends object>(method: string) {
           idempotencyKey: crypto.randomUUID(),
         })
         if (result.error) {
+          set(undefined)
           fail(result.error)
           return
         }

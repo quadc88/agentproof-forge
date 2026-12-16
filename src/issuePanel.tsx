@@ -28,6 +28,7 @@ type Status = State & {
   jira?: Record<string, { name: string; done: boolean }>
   gateStatus: string
   blockingReasons: string[]
+  maxAttempts: number
   canTransition: boolean
   canReview: boolean
   trustLevel: string
@@ -168,7 +169,9 @@ function Panel() {
                     : 'inprogress'
               }
             >
-              {lifecycle(s.lifecycleState)}
+              {s.contractDrift
+                ? 'Requirements changed'
+                : lifecycle(s.lifecycleState)}
             </Lozenge>
             <Text>
               {demo
@@ -258,6 +261,20 @@ function Panel() {
           <Heading size="small">
             Recent attempts · latest 10 in this project
           </Heading>
+          {!s.history?.length && (
+            <Text>No recorded attempts in this project.</Text>
+          )}
+          {s.maxAttempts && (
+            <Text>
+              Remediation attempts · {s.remediationAttempts} of {s.maxAttempts}
+            </Text>
+          )}
+          {s.escalationReport && (
+            <Text>
+              Human review required · {words(s.escalationReport.reason)} ·{' '}
+              {s.escalationReport.unresolvedReqs.join(', ')}
+            </Text>
+          )}
           {s.history?.map((h) => (
             <Stack key={h.number}>
               <Text>
@@ -308,6 +325,7 @@ function Panel() {
           })}
           {s.sideEffectOutbox.map((j, i) => (
             <Text key={i}>
+              Run {j.runNumber} · {j.subTaskKey}{' '}
               {j.kind === 'CLOSE_SUBTASK'
                 ? 'Close Jira subtask'
                 : words(j.kind)}{' '}

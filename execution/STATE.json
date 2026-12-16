@@ -23,7 +23,7 @@
   "priorityGates": {
     "P0_coreAndLevel1Runner": "BLOCKED",
     "P1_uiAndExports": "BLOCKED",
-    "P1_plus_level2CodexRunner": "PENDING_P0_AND_P1",
+    "P1_plus_level2CodexRunner": "BLOCKED",
     "productDevelopmentAuthorized": true,
     "level2NoCostAuthorized": false
   },
@@ -77,7 +77,7 @@
     "M2.6": "PASS",
     "M2.7": "BLOCKED",
     "M2.5": "BLOCKED",
-    "M3.2-R1": "LOCAL_FIXES_VERIFIED_PENDING_RE_REVIEW"
+    "M3.2-R1": "CONDITIONAL_APPROVAL_FOR_FURTHER_DEVELOPMENT"
   },
   "localChecks": {
     "typecheck": "PASS",
@@ -307,7 +307,7 @@
     },
     "evidence": "evidence/review-r1/",
     "deployed": false,
-    "independentReReview": "PENDING",
+    "independentReReview": "CONDITIONAL_APPROVAL_FOR_FURTHER_DEVELOPMENT",
     "level2Executed": false,
     "implementationCommit": "761c04d",
     "handoff": "execution/HANDOFF.md",
@@ -320,6 +320,15 @@
     "branch": "engineering/product-completion",
     "ui": "LOCAL_CHECKS_PASS",
     "live": "BLOCKED",
-    "level2": "IN_PROGRESS"
+    "level2": "SCRIPTED_LOCAL_CHECKS_PASS",
+    "uiCheckpoint": "3f47a5c",
+    "codexInvoked": false,
+    "deployed": false,
+    "appTests": 117,
+    "oauthTests": 9,
+    "archiveChecks": 7,
+    "offlineLint": "BLOCKED",
+    "standaloneSdk": "BLOCKED",
+    "evidence": "evidence/product-completion/local.txt"
   }
 }

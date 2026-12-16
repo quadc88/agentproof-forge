@@ -387,6 +387,17 @@ export async function operate(
       s = moved
     }
   }
+  if (op === STATUS && !s && !panel)
+    return {
+      statusCode: 404,
+      error: 'UNINITIALIZED',
+      ...issue,
+      actorAccountId: accountId,
+      policyVersion: x.config.version,
+      maxAttempts: x.config.maxRemediationAttempts,
+      canBuild: x.config.builderAccountIds.includes(accountId),
+      canVerify: x.config.verifierAccountIds.includes(accountId),
+    }
   if (op !== LOCK) requireThat(s, 'UNINITIALIZED', 404)
   const readLatest =
     s && s.latestRunNumber > (s.projectRunFloor ?? 0) ? s.latestRunNumber : 0
@@ -444,6 +455,8 @@ export async function operate(
     }
     return {
       ...preview(s!, issue, description),
+      policyVersion: x.config.version,
+      maxAttempts: x.config.maxRemediationAttempts,
       canTransition: x.actor.permissions.TRANSITION_ISSUES === true,
       ...(panel ? { history, jira } : {}),
       ...status(

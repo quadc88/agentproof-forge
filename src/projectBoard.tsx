@@ -70,6 +70,9 @@ function Policy({
       ))}
       <Label labelFor="max">Maximum remediation attempts (1–10)</Label>
       <Textfield id="max" value={max} onChange={(e) => limit(e.target.value)} />
+      {!/^([1-9]|10)$/.test(max) && (
+        <Text>Enter a whole number from 1 to 10.</Text>
+      )}
       <Checkbox
         label="Allow new demo contracts (never unlocks Done)"
         isChecked={demo}
@@ -111,7 +114,7 @@ function BoardPage() {
       {data && (
         <Stack space="space.150">
           <Text>
-            First 25 visible issues · {data.items.length} tracked ·{' '}
+            Up to 25 visible issues · {data.items.length} tracked ·{' '}
             {data.items.filter((i) => i.leased).length} leased ·{' '}
             {data.items.reduce((n, i) => n + i.open, 0)} pending Jira creations
           </Text>

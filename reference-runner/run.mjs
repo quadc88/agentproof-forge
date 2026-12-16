@@ -15,7 +15,7 @@ import { fileURLToPath } from 'node:url'
 import assert from 'node:assert/strict'
 import { target as authorizedTarget, verifyActors } from './target.mjs'
 const root = fileURLToPath(new URL('../', import.meta.url))
-const tools = [
+export const tools = [
   'register-acceptance-contract',
   'get-verification-status',
   'get-next-agent-action',
@@ -26,7 +26,7 @@ const tools = [
   'export-acceptance-record',
 ]
 const files = ['package.json', 'shipping.ts', 'shipping.test.ts']
-const requirements = [
+export const requirements = [
   'Charge 500 cents for orders below 5000 cents.',
   'Ship for free at and above 5000 cents.',
   'Reject negative and non-integer subtotals.',
@@ -93,6 +93,7 @@ export function tests(dir, fail) {
   return { gitCommitSha, report }
 }
 export async function loop(issueKeyOrId, clients, sessions, fixture) {
+  assert(!sessions)
   if (fixture)
     assert.deepEqual(
       fixture.requirements,
@@ -159,7 +160,7 @@ export async function loop(issueKeyOrId, clients, sessions, fixture) {
       })
       binding = { contractVersion: c.contractVersion, contractHash: c.contractHash }
     }
-    let final, previousReport
+    let final
     for (const fail of [true, false]) {
       const leaseId = clients ? await claim(0) : undefined
       if (clients) {
@@ -170,12 +171,7 @@ export async function loop(issueKeyOrId, clients, sessions, fixture) {
       if (!fail) {
         const path = join(builder, 'shipping.ts')
         const expected = readFileSync(path, 'utf8').replace('subtotal > 5000', 'subtotal >= 5000')
-        const proposed = sessions ? sessions.fix(builder, previousReport) : expected
-        if (sessions) {
-          // Refuse unrelated edits before executing any agent-supplied code.
-          assert.ok(proposed.trim() === expected.trim())
-        }
-        writeFileSync(path, proposed)
+        writeFileSync(path, expected)
       }
       git(builder, 'add', '--', ...files)
       git(
@@ -185,7 +181,6 @@ export async function loop(issueKeyOrId, clients, sessions, fixture) {
         fail ? 'Add shipping policy and regression tests' : 'Include threshold in free shipping',
       )
       const { gitCommitSha, report } = tests(builder, fail)
-      previousReport = report
       final = { gitCommitSha, ...binding, runId: randomUUID() }
       if (clients) {
         const receipt = await call(0, 4, {
@@ -221,12 +216,10 @@ export async function loop(issueKeyOrId, clients, sessions, fixture) {
       return
     }
     const verdictsJson = JSON.stringify(
-      sessions
-        ? sessions.verify(verifier, final.gitCommitSha, reproduction.report)
-        : JSON.parse(reproduction.report.requirementProofsJson).map((p) => ({
-            ...p,
-            status: 'PASS',
-          })),
+      JSON.parse(reproduction.report.requirementProofsJson).map((p) => ({
+        ...p,
+        status: 'PASS',
+      })),
     )
     const reportJson = JSON.stringify({
       reproductionCommand: 'npm test',
@@ -251,16 +244,15 @@ async function main() {
   const [flag, issue] = process.argv.slice(2)
   assert.ok(['--development', '--level2'].includes(flag) && /^APTEST-[1-9]\d*$/.test(issue))
   const state = JSON.parse(readFileSync(join(root, 'execution/STATE.json')))
+  if(flag==='--level2')return (await import('./level2.mjs')).live(state,issue)
   const fixture = authorizedTarget(state, issue)
-  const sessions =
-    flag === '--level2' ? (await import('./agents.mjs')).agents(state.priorityGates) : undefined
   const profiles = [process.env.BUILDER_MCP_PROFILE, process.env.VERIFIER_MCP_PROFILE]
   assert.deepEqual(profiles, ['a', 'b'])
   const { connect } = await import('../scripts/oauth/client.mjs')
   const clients = []
   try {
     for (const profile of profiles) clients.push(await connect(profile, tools))
-    const record = await loop(issue, clients, sessions, fixture)
+    const record = await loop(issue, clients, undefined, fixture)
     const { builderAccountId, verifierAccountId } = record.json.proof
     verifyActors([builderAccountId, verifierAccountId].map(actorAccountId => ({ actorAccountId, projectId: record.json.proof.projectId })))
     assert.deepEqual(JSON.parse(record.markdown.split('~~~json')[1].split('~~~')[0]), record.json)
@@ -274,7 +266,7 @@ async function main() {
     await Promise.allSettled(clients.map((c) => c.close()))
   }
 }
-if (resolve(process.argv[1]) === fileURLToPath(import.meta.url))
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url))
   main().catch(() => {
     console.error(
       'Runner stopped. Check authorization, profiles, tool inventory and expected test results.',

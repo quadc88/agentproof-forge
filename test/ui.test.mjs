@@ -167,3 +167,31 @@ test('creation, closure, permission and E2 remain distinct', async () => {
   expect(view.root.findByType('Link').props.href).toBe('/browse/AP-2')
   expect(view.root.findAllByType('Frame')).toHaveLength(0)
 })
+test('Control Tower shows a bounded page, creation and side effects with no policy controls for viewers', async () => {
+  const view = await mount(0, {
+    admin: false,
+    items: [
+      {
+        issueId: '10',
+        issueKey: 'AP-1',
+        mode: 'DEMO_SANDBOX',
+        lifecycleState: 'DEMO_LOGICAL_VERIFIED',
+        gateStatus: 'BLOCKED',
+        blockingReasons: ['Demo evidence cannot authorize Done.'],
+        open: 0,
+        created: 3,
+        failedEffects: 3,
+      },
+    ],
+  })
+  const text = JSON.stringify(view.toJSON())
+  for (const phrase of [
+    'DEMO',
+    'Pending Jira creation',
+    'Failed follow-up actions',
+    'Demo evidence cannot authorize Done',
+    'Creation does not confirm closure',
+  ])
+    expect(text).toContain(phrase)
+  expect(view.root.findAllByType('Textfield')).toHaveLength(0)
+})

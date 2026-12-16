@@ -16,7 +16,13 @@ button.onclick = async () => {
     } catch {
       area.hidden = false
       area.select()
-      if (!document.execCommand?.('copy')) {
+      let copied = false
+      try {
+        copied = !!document.execCommand?.('copy')
+      } catch {
+        /* Keep the selection for manual copy. */
+      }
+      if (!copied) {
         output.value = 'Press Ctrl+C or ⌘C to copy.'
         return
       }

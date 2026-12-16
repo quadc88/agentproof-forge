@@ -1,0 +1,328 @@
+npm run typecheck
+
+> agentproof-forge@0.0.1 typecheck
+> tsc --noEmit
+
+exit 0 npm run typecheck
+npm run build
+
+> agentproof-forge@0.0.1 build
+> tsc && esbuild src/copy.ts --bundle --minify --outfile=static/copy/bundle.js
+
+
+  static/copy/bundle.js  94.7kb
+
+⚡ Done in 13ms
+exit 0 npm run build
+npm test -- --reporter=verbose
+
+> agentproof-forge@0.0.1 test
+> vitest run --dir test --reporter=verbose
+
+
+ RUN  v5.1.2 <repository>
+
+ ✓ test/core.test.ts > contract and payload boundaries > ADF marks, lists and breaks preserve requirement text 6ms
+ ✓ test/core.test.ts > contract and payload boundaries > T-18 secret values cannot reach a record or an error message 3ms
+ ✓ test/core.test.ts > contract and payload boundaries > T-18 nesting, UTF-8 and collection limits 2ms
+ ✓ test/core.test.ts > identity and leases > T-01 both transports reject self-certification regardless of label 2ms
+ ✓ test/core.test.ts > identity and leases > T-02 admin without the verifier role cannot vote 1ms
+ ✓ test/core.test.ts > identity and leases > T-03 and T-16 resolve access before exposing records 1ms
+ ✓ test/core.test.ts > identity and leases > T-07 local second claim denied even for same account 0ms
+ ✓ test/core.test.ts > identity and leases > T-08 lease boundaries, renewal and release 1ms
+ ✓ test/core.test.ts > identity and leases > T-09 permission recheck precedes replay, account isolation and payload binding 3ms
+ ✓ test/core.test.ts > formal and demo outcomes > T-04 strict cannot downgrade 1ms
+ ✓ test/core.test.ts > formal and demo outcomes > T-05 demo stays watermarked and cannot pass Done 4ms
+ ✓ test/core.test.ts > formal and demo outcomes > T-06, T-11 authoritative gate checks both live and transition edits 2ms
+ ✓ test/core.test.ts > formal and demo outcomes > T-10 stale run, hash, version, or commit cannot count 6ms
+ ✓ test/core.test.ts > formal and demo outcomes > T-12 move requires destination access and invalidates approval 1ms
+ ✓ test/core.test.ts > formal and demo outcomes > T-13 fabricated digest is E1 only, malformed PASS fails 1ms
+ ✓ test/core.test.ts > formal and demo outcomes > T-17 five failed attempts escalate and close leases 2ms
+ ✓ test/core.test.ts > T-14 and T-15 ambiguous dispatch cannot become a blind retry 1ms
+ ✓ test/core.test.ts > T-03 browse cannot change project policy or dispatch remediation 0ms
+ ✓ test/core.test.ts > records reject a verdict whose binding differs from stored E1 1ms
+ ✓ test/core.test.ts > duplicate requirements and nonzero test runs are not evidence of complete delivery 0ms
+ ✓ test/core.test.ts > outbox grouping and historical approval bounds 1ms
+ ✓ test/core.test.ts > AP-R01 all nonterminal and manual earlier dispatch states veto the active approval 1ms
+ ✓ test/core.test.ts > AP-R04 maximum policy retains every failed requirement within fifty dispatches 6ms
+ ✓ test/ui.test.mjs > policy saves versioned IDs and hides editor on loss of administration 18ms
+ ✓ test/ui.test.mjs > panel distinguishes untracked from failed access 3ms
+ ✓ test/ui.test.mjs > demo export shows warning and drift removes copy and review 3ms
+ ✓ test/ui.test.mjs > strict panel aligns all three requirement rows and review results by ID 3ms
+ ✓ test/ui.test.mjs > demo panel aligns all three requirement rows and review results by ID 6ms
+ ✓ test/ui.test.mjs > creation, closure, permission and E2 remain distinct 9ms
+ ✓ test/ui.test.mjs > Control Tower shows a bounded page, creation and side effects with no policy controls for viewers 4ms
+stdout | test/probe.test.ts > validator denies read failure
+{
+  reason: 'entity-read',
+  issueIdType: 'string',
+  elapsedMs: 1,
+  hasFields: true,
+  descriptionEdited: false
+}
+
+stdout | test/probe.test.ts > validator normalizes numeric Jira IDs and rejects unsafe numbers
+{
+  reason: 'untracked',
+  issueIdType: 'number',
+  elapsedMs: 0,
+  hasFields: false,
+  descriptionEdited: false
+}
+
+stdout | test/probe.test.ts > validator normalizes numeric Jira IDs and rejects unsafe numbers
+{
+  reason: 'issue-id',
+  issueIdType: 'number',
+  elapsedMs: 0,
+  hasFields: false,
+  descriptionEdited: false
+}
+
+stdout | test/probe.test.ts > validator normalizes numeric Jira IDs and rejects unsafe numbers
+{
+  reason: 'issue-id',
+  issueIdType: 'number',
+  elapsedMs: 0,
+  hasFields: false,
+  descriptionEdited: false
+}
+
+stdout | test/probe.test.ts > validator normalizes numeric Jira IDs and rejects unsafe numbers
+{
+  reason: 'issue-id',
+  issueIdType: 'number',
+  elapsedMs: 0,
+  hasFields: false,
+  descriptionEdited: false
+}
+
+ ✓ test/probe.test.ts > description key order is stable, live and transition drift each deny 3ms
+ ✓ test/probe.test.ts > UTF-8 ceiling includes JSON quotes 3ms
+ ✓ test/probe.test.ts > missing identity cannot reach Jira 2ms
+ ✓ test/probe.test.ts > browse-only permission flags stop the race before storage 2ms
+ ✓ test/probe.test.ts > validator denies read failure 2ms
+ ✓ test/probe.test.ts > T-19 probe subset only: approved tag, two actions, wiring and egress 4ms
+ ✓ test/probe.test.ts > reject injected external access, licensing, remotes and providers 3ms
+ ✓ test/probe.test.ts > no Forge LLM imports or dependencies 3ms
+ ✓ test/probe.test.ts > development manifest differs only by the temporary metadata omission 6ms
+ ✓ test/probe.test.ts > the probe keeps the frozen runtime and interpolates the registered identity 1ms
+ ✓ test/probe.test.ts > validator normalizes numeric Jira IDs and rejects unsafe numbers 2ms
+ ✓ test/probe.test.ts > backend principal only, conflicting identities rejected 1ms
+ ✓ test/copy.test.mjs > copy frame exports the actual watermarked and formal records, never stale content 14ms
+ ✓ test/level2.test.mjs > single-file grammar rejects executable input, unrelated paths and test changes 57ms
+ ✓ test/level2.test.mjs > test and role namespaces cannot inherit secrets, host files, external interfaces or each other 331ms
+ ✓ test/level2.test.mjs > verdict coverage and actual failing reproduction override unsupported PASS 14ms
+ ✓ test/level2.test.mjs > journal refuses stale writers, mismatched target, loose permissions and corruption 15ms
+ ✓ test/level2.test.mjs > controller stops on budget without a delivery 18ms
+ ✓ test/level2.test.mjs > controller stops on escalated without a delivery 25ms
+ ✓ test/level2.test.mjs > controller stops on manual without a delivery 26ms
+ ✓ test/level2.test.mjs > controller stops on lease without a delivery 22ms
+stdout | test/product.test.ts > local protocol loop runs Git, failing test, fix, independent checkout and eight handlers
+{"gitCommitSha":"77c5d08384b1615db7757935cb28f8c5613f1fc6","changedFilesJson":"[\"package.json\",\"shipping.test.ts\",\"shipping.ts\"]","testCommand":"npm test","exitCode":1,"testsPassed":2,"testsFailed":1,"testsSkipped":0,"logSha256":"3ecac8bf5129520dc844cc60ce0d3e8e96b9678a6e97606f071ce4e7cb6e3ab3","testOutputExcerpt":"REQ-1 charge 500 cents below the threshold passed\nREQ-2 free shipping from 5000 cents inclusive failed\nREQ-3 reject negative or fractional cents passed","requirementProofsJson":"[{\"reqId\":\"REQ-1\",\"note\":\"REQ-1 charge 500 cents below the threshold · passed\"},{\"reqId\":\"REQ-2\",\"note\":\"REQ-2 free shipping from 5000 cents inclusive · failed\"},{\"reqId\":\"REQ-3\",\"note\":\"REQ-3 reject negative or fractional cents · passed\"}]"}
+
+ ✓ test/access.test.ts > T-16 blocked Jira access prevents every storage read 5ms
+ ✓ test/access.test.ts > consent error 401 never retries as app 1ms
+ ✓ test/access.test.ts > consent error 403 never retries as app 1ms
+ ✓ test/access.test.ts > T-03 uses immutable IDs and empty default roles after Jira resolution 2ms
+ ✓ test/level2.test.mjs > controller stops on identity without a delivery 12ms
+ ✓ test/level2.test.mjs > controller stops on demo without a delivery 26ms
+ ✓ test/level2.test.mjs > controller stops on wrong target without a delivery 13ms
+ ✓ test/level2.test.mjs > controller stops on expired without a delivery 8ms
+ ✓ test/level2.test.mjs > controller stops on denied without a delivery 20ms
+ ✓ test/level2.test.mjs > controller stops on scope change without a delivery 10ms
+ ✓ test/level2.test.mjs > live entry refuses absent authorization before loading credentials 1ms
+ ✓ test/level2.test.mjs > role launcher passes prompts to isolated executable doubles with a fresh home each time 226ms
+stdout | test/product.test.ts > local protocol loop runs Git, failing test, fix, independent checkout and eight handlers
+{"gitCommitSha":"66a6d5957000f31e155ad3f4e1599add0ee9433f","changedFilesJson":"[\"shipping.ts\"]","testCommand":"npm test","exitCode":0,"testsPassed":3,"testsFailed":0,"testsSkipped":0,"logSha256":"893bddc9bf69e935feed3b84492166c3d3ea57b517b1621f8c987dff6c4edf76","testOutputExcerpt":"REQ-1 charge 500 cents below the threshold passed\nREQ-2 free shipping from 5000 cents inclusive passed\nREQ-3 reject negative or fractional cents passed","requirementProofsJson":"[{\"reqId\":\"REQ-1\",\"note\":\"REQ-1 charge 500 cents below the threshold · passed\"},{\"reqId\":\"REQ-2\",\"note\":\"REQ-2 free shipping from 5000 cents inclusive · passed\"},{\"reqId\":\"REQ-3\",\"note\":\"REQ-3 reject negative or fractional cents · passed\"}]"}
+
+stdout | test/product.test.ts > local protocol loop runs Git, failing test, fix, independent checkout and eight handlers
+{"gitCommitSha":"66a6d5957000f31e155ad3f4e1599add0ee9433f","changedFilesJson":"[\"shipping.ts\"]","testCommand":"npm test","exitCode":0,"testsPassed":3,"testsFailed":0,"testsSkipped":0,"logSha256":"efb4ef814eab9eabb0fed4c03d0ea379e733809b3890d7505d5135b7f40fe66f","testOutputExcerpt":"REQ-1 charge 500 cents below the threshold passed\nREQ-2 free shipping from 5000 cents inclusive passed\nREQ-3 reject negative or fractional cents passed","requirementProofsJson":"[{\"reqId\":\"REQ-1\",\"note\":\"REQ-1 charge 500 cents below the threshold · passed\"},{\"reqId\":\"REQ-2\",\"note\":\"REQ-2 free shipping from 5000 cents inclusive · passed\"},{\"reqId\":\"REQ-3\",\"note\":\"REQ-3 reject negative or fractional cents · passed\"}]"}
+
+ ✓ test/product.test.ts > T-01/02/06/09/11/12/15 authenticated flow, property ignored, gate fail closed 25ms
+ ✓ test/product.test.ts > T-03/16 permission revocation before cache or state read 2ms
+ ✓ test/product.test.ts > T-07 local competing conditional writes 3ms
+ ✓ test/product.test.ts > T-14/15 ambiguous dispatch, bounded polls, no repeat create 6ms
+ ✓ test/product.test.ts > T-19 product manifest is Jira only with eight concise actions 21ms
+ ✓ test/product.test.ts > transport preserves frozen report fields and rejects identity or lease overrides 3ms
+ ✓ test/product.test.ts > identical concurrent requests receive one lease receipt 2ms
+ ✓ test/product.test.ts > T-15 fallback link fails separately from confirmed creation 5ms
+ ✓ test/product.test.ts > T-19 every declared action maps to a product handler 15ms
+ ✓ test/product.test.ts > local protocol loop runs Git, failing test, fix, independent checkout and eight handlers 1971ms
+ ✓ test/product.test.ts > T-05 demo UI never clears gate 2ms
+ ✓ test/product.test.ts > T-04/08/13 deny missing lease, invalid reproduction and downgrade 2ms
+ ✓ test/product.test.ts > T-17 fifth failed submission closes the lease and blocks discovery 7ms
+ ✓ test/product.test.ts > missing or corrupt storage metadata cannot authorize a protected issue 1ms
+ ✓ test/product.test.ts > UI resolver ignores payload principal and target, rejects self and respects another verifier lease 9ms
+ ✓ test/product.test.ts > T-14 duplicate JQL matches stop reconciliation and never retry creation 3ms
+ ✓ test/product.test.ts > T-03/15 missing creation permission is recoverable and never calls Jira create 1ms
+ ✓ test/product.test.ts > UI requires a trusted runtime principal and a registered method 0ms
+ ✓ test/product.test.ts > Forge entry points cannot bundle local runners, OAuth or host process and filesystem APIs 44ms
+ ✓ test/product.test.ts > existing installation keeps its gate and all entity fields, never a fixture approval 11ms
+ ✓ test/product.test.ts > live runtime principal shape accepted on MCP, conflicts fail before storage 1ms
+ ✓ test/product.test.ts > actual Forge HTTP 400 conflict code maps to a version conflict, never generic validation errors 3ms
+ ✓ test/product.test.ts > MCP-10 rejects missing, extra, duplicate, disguised or mistyped fields without consuming the lease 4ms
+ ✓ test/product.test.ts > T-09 simultaneous project policy saves replay once, conflicting updates and revoked access fail 1ms
+ ✓ test/product.test.ts > UI project board hides policy and rejects forged project or policy changes from browse-only user 2ms
+ ✓ test/product.test.ts > AP-R01 an earlier UNKNOWN blocks Done after a later independent PASS 3ms
+ ✓ test/product.test.ts > AP-R02 unrelated label hit cannot become CREATED 2ms
+ ✓ test/product.test.ts > AP-R03 move isolates prior work and evidence from destination 2ms
+ ✓ test/product.test.ts > AP-R04 repeated amendments release active outbox capacity 2ms
+ ✓ test/product.test.ts > AP-R05 interrupted side effect reaches an explicit outcome without replay 1ms
+ ✓ test/product.test.ts > AP-R02 validate canonical candidate parent 2ms
+ ✓ test/product.test.ts > AP-R02 validate canonical candidate project 1ms
+ ✓ test/product.test.ts > AP-R02 validate canonical candidate type 1ms
+ ✓ test/product.test.ts > AP-R02 validate canonical candidate creator 1ms
+ ✓ test/product.test.ts > AP-R02 validate canonical candidate summary 1ms
+ ✓ test/product.test.ts > AP-R02 validate canonical candidate marker 1ms
+ ✓ test/product.test.ts > AP-R02 validate canonical candidate label 1ms
+ ✓ test/product.test.ts > AP-R02 validate canonical candidate key 1ms
+ ✓ test/product.test.ts > AP-R02 validate canonical candidate id 1ms
+ ✓ test/product.test.ts > AP-R02 validate canonical candidate valid 1ms
+ ✓ test/product.test.ts > AP-R03 new project requires a fresh contract, and only destination evidence is exported 3ms
+ ✓ test/product.test.ts > AP-R04 retirement is atomic, chained, isolated from responses and never replayed as work 2ms
+ ✓ test/product.test.ts > AP-R05 AUDIT_COMMENT result lost after Jira write, stale reservation cannot duplicate or change identity 4ms
+ ✓ test/product.test.ts > AP-R05 CLOSE_SUBTASK result lost after Jira write, stale reservation cannot duplicate or change identity 4ms
+ ✓ test/product.test.ts > AP-R05 RELATES result lost after Jira write, stale reservation cannot duplicate or change identity 2ms
+ ✓ test/product.test.ts > AP-R05 duplicate pending jobs and concurrent dispatchers perform one write 2ms
+ ✓ test/product.test.ts > AP-R01/02 definitive recovery unblocks a later approval without a second create 2ms
+ ✓ test/product.test.ts > AP-R03/04 move retires mixed jobs atomically, source jobs never execute as destination admin 1ms
+ ✓ test/product.test.ts > AP-R05 stale side effects expire even when manual remediation halts polling 1ms
+ ✓ test/product.test.ts > AP-R03 Jira move after reservation prevents a stale create before storage observes the move 1ms
+ ✓ test/product.test.ts > AP-R01/04 manual and ambiguous work stay archived across a new verified cycle 3ms
+ ✓ test/product.test.ts > panel separates gate, current issue permission and contract drift 2ms
+ ✓ test/product.test.ts > child status requires matching visible Jira parent and project 1ms
+ ✓ test/product.test.ts > Level 2 broker resumes an ambiguous delivery, repairs repeated failure and handles verifier rejection 5811ms
+
+ Test Files  7 passed (7)
+      Tests  117 passed (117)
+   Start at  08:58:37
+   Duration  8.52s (tests 85%, import 8%, transform 6%)
+
+exit 0 npm test -- --reporter=verbose
+node --test scripts/oauth/policy.test.mjs
+TAP version 13
+# Subtest: require all base scopes and only read access to Jira
+ok 1 - require all base scopes and only read access to Jira
+  ---
+  duration_ms: 4.389143
+  type: 'test'
+  ...
+# Subtest: drop refresh, ID tokens and unrelated response fields before storage
+ok 2 - drop refresh, ID tokens and unrelated response fields before storage
+  ---
+  duration_ms: 4.255252
+  type: 'test'
+  ...
+# Subtest: callback checks exact URI, state, duplicates, issuer, PKCE and denial
+ok 3 - callback checks exact URI, state, duplicates, issuer, PKCE and denial
+  ---
+  duration_ms: 0.828989
+  type: 'test'
+  ...
+# Subtest: hidden reader restores TTY, handles fragmented paste and accepts once
+ok 4 - hidden reader restores TTY, handles fragmented paste and accepts once
+  ---
+  duration_ms: 1.027309
+  type: 'test'
+  ...
+# Subtest: profile verification checks exact project, issue, identity separation and permissions
+ok 5 - profile verification checks exact project, issue, identity separation and permissions
+  ---
+  duration_ms: 1.317164
+  type: 'test'
+  ...
+# Subtest: level two cannot start before P0, P1 and explicit no-cost authorization
+ok 6 - level two cannot start before P0, P1 and explicit no-cost authorization
+  ---
+  duration_ms: 0.555505
+  type: 'test'
+  ...
+# Subtest: allow only development tools and private Atlassian consent origin
+ok 7 - allow only development tools and private Atlassian consent origin
+  ---
+  duration_ms: 0.340386
+  type: 'test'
+  ...
+# Subtest: conditional grant alone cannot start a product run, even if one approval flag changes
+ok 8 - conditional grant alone cannot start a product run, even if one approval flag changes
+  ---
+  duration_ms: 2.637823
+  type: 'test'
+  ...
+# Subtest: bounded testing requires both the cost decision and the development grant
+ok 9 - bounded testing requires both the cost decision and the development grant
+  ---
+  duration_ms: 0.834409
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 567.085368
+exit 0 node --test scripts/oauth/policy.test.mjs
+node scripts/check-deployment.cjs --hg1
+Development v2 snapshot matches canonical modules, handlers, scopes, Jira installation and active entity index.
+exit 0 node scripts/check-deployment.cjs --hg1
+node scripts/check-hg1.cjs
+P-03 and P-04 fixture evidence verified. 4 races. 7 gate invocations. 521 ms maximum handler time.
+P-02 PASS. Distinct authenticated account hashes for the same project and issue.
+P-05 PASS. All five flags match both roles. A committed, B denied at ADMINISTER_PROJECTS.
+exit 0 node scripts/check-hg1.cjs
+node scripts/check-aptest.cjs
+Verified APTEST snapshots for both users, project-only bindings, Done validator and Description screens.
+exit 0 node scripts/check-aptest.cjs
+node scripts/check-product.cjs --installed --indexes
+Major 3 development scopes, functions, modules and zero egress verified.
+Same Jira installation verified on development major 3.
+All product entity indexes active.
+A and B discovered all eight development tools with expected input and required keys.
+exit 0 node scripts/check-product.cjs --installed --indexes
+node scripts/check-security.mjs
+A project discovery and seven issue actions exercised. B project call denied.
+T-01 self-certification rejected for same principal with changed label. Premature export denied.
+T-06 tampered and missing display blocked. Both drift controls blocked at E1. T-11 after E2 remains open.
+Jira confirmed three remediation sub-tasks. Same keys after reconciliation.
+exit 0 node scripts/check-security.mjs
+node scripts/check-acceptance.mjs
+Policy v3 and both account checks verified. Level 1 exercised eight tools.
+T-02, T-03 and T-07 verified from role, permission and overlapping lease calls.
+APTEST-3 E2: Independently Reproduced Done export and Jira workflow verified.
+APTEST-4 E2: Independently Reproduced Done export and Jira workflow verified.
+APTEST-5 LOGICAL_SEPARATION_ONLY Backlog export and Jira workflow verified.
+exit 0 node scripts/check-acceptance.mjs
+node scripts/check-t16.mjs
+T-16 PASS. One exclusive scheme, one restricted project and one issue. Distinct MCP principals. A read the locked contract. Four B responses contained only the browse denial.
+exit 0 node scripts/check-t16.mjs
+npm run audit:manifest
+
+> agentproof-forge@0.0.1 audit:manifest
+> node --require ./scripts/offline.cjs scripts/audit.cjs
+
+manifest.yml SDK validation success: false
+app should NOT have additional property 'rovo'
+exit 1 npm run audit:manifest
+npm run lint:offline
+
+> agentproof-forge@0.0.1 lint:offline
+> sh scripts/lint.sh
+
+✔ Successfully set usage-analytics as false.
+
+
+Error: The CLI couldn't securely store your login credentials in the local credentials file. Set the FORGE_EMAIL and FORGE_API_TOKEN environment variables instead. See https://go.atlassian.com/dac/platform/forge/getting-started/#log-in-with-an-atlassian-api-token for more.
+
+Rerunning the command with --verbose may give more details.
+exit 1 npm run lint:offline
+Syntax OK reference-runner/agents.mjs
+Syntax OK reference-runner/journal.mjs
+Syntax OK reference-runner/level2.mjs
+Syntax OK reference-runner/run.mjs
+Syntax OK reference-runner/sandbox.mjs
+Syntax OK reference-runner/target.mjs
+Syntax OK scripts/oauth/client.mjs

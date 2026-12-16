@@ -33,7 +33,7 @@ export function developmentTools(list, tools) {
     )
   )
 }
-export async function connect(profile, tools, consent, inventory) {
+export async function connect(profile, tools, consent, inventory, requireExplicitScope = false) {
   check(['a', 'b'].includes(profile))
   const root = join(homedir(), '.agentproof-probe'),
     dir = join(root, 'sdk-' + profile)
@@ -70,7 +70,7 @@ export async function connect(profile, tools, consent, inventory) {
       typeof t.access_token === 'string' &&
       t.access_token.length > 0,
   )
-  if (t.scope !== undefined) verifyScope(t.scope)
+  if (requireExplicitScope || t.scope !== undefined) verifyScope(t.scope)
   const valid = () =>
     check(
       Number.isFinite(t.expires_in) &&

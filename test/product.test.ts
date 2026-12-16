@@ -1437,3 +1437,120 @@ test('child status requires matching visible Jira parent and project', async () 
   request.mockResolvedValueOnce({ status: 403 })
   expect(await childStatus(issue, 'AP-2')).toBeUndefined()
 })
+
+test('Level 2 broker resumes an ambiguous delivery, repairs repeated failure and handles verifier rejection', async () => {
+  const { controller } = await import('../reference-runner/level2.mjs')
+  const { mkdtempSync, rmSync } = await import('node:fs')
+  const dir = mkdtempSync('/tmp/ap-journal-')
+  const h = await import('../src/mcpActions')
+  const handlers = [
+    h.register,
+    h.statusAction,
+    h.discover,
+    h.claim,
+    h.deliver,
+    h.review,
+    h.recover,
+    h.exportRecord,
+  ]
+  const original = request.getMockImplementation()!
+  request.mockImplementation(async (path, opts) =>
+    path.endsWith('/issue')
+      ? { ok: true, json: async () => ({ key: 'AP-' + (++createCount + 1) }) }
+      : original(path, opts),
+  )
+  let lost = true,
+    stale = false,
+    repairs = 0,
+    reviews = 0
+  const votes: string[] = []
+  const submissions: string[] = []
+  const used = new Set<number>()
+  const options = {
+    dir,
+    target: {
+      id: '10',
+      key: 'AP-1',
+      projectId: '20',
+      policyVersion: 1,
+      maxAttempts: 5,
+    },
+    verify: () => {},
+    clients: [A, B].map((ctx) => ({
+      async call(name: string, p: any) {
+        denied =
+          ctx === B
+            ? ['ADMINISTER_PROJECTS', 'CREATE_ISSUES', 'EDIT_ISSUES']
+            : []
+        const i = operations.indexOf(name as any)
+        used.add(i)
+        if (i === 4) submissions.push(JSON.stringify(p))
+        const reply: any = await handlers[i](p, ctx)
+        if (reply.error && reply.error !== 'UNINITIALIZED')
+          throw Error(reply.error)
+        if (i === 5) {
+          votes.push(JSON.stringify(p))
+          if (votes.length === 1) throw Error('vote lost')
+        }
+        if (i === 4 && lost) {
+          lost = false
+          throw Error('response lost')
+        }
+        if (i === 1 && stale) return { ...reply, contractDrift: true }
+        return reply
+      },
+    })),
+    rolesApi: {
+      builder: ({ source, review, failedTests }: any) => {
+        repairs++
+        if (repairs === 3) expect(review[1].status).toBe('FAIL')
+        else expect(failedTests).toContain('failed')
+        return {
+          source: source.replace(
+            /return .*/,
+            [
+              'return subtotal >= 5001 ? 0 : 500',
+              'return subtotal >= 5000 ? 0 : 500',
+              'return subtotal < 5000 ? 500 : 0',
+            ][repairs - 1],
+          ),
+          rationale:
+            'Re-evaluate shipping boundaries from independent findings.',
+        }
+      },
+      verifier: ({ reproduction, ...data }: any) => {
+        expect(JSON.stringify(data)).not.toMatch(
+          /leaseId|actorAccountId|review|rationale/,
+        )
+        reviews++
+        return JSON.parse(reproduction.requirementProofsJson).map(
+          (r: any, i: number) => ({
+            ...r,
+            note: 'Checked shipping calculation at specified boundary.',
+            status: reviews === 1 && i === 1 ? 'FAIL' : 'PASS',
+          }),
+        )
+      },
+    },
+  }
+  try {
+    await expect(controller(options)).rejects.toThrow('response lost')
+    stale = true
+    await expect(controller(options)).rejects.toThrow('Stale contract')
+    expect(submissions).toHaveLength(1)
+    stale = false
+    await expect(controller(options)).rejects.toThrow('vote lost')
+    expect(await controller(options)).toMatchObject({
+      outcome: 'VERIFIED_READY_FOR_DONE',
+      rounds: 4,
+    })
+    expect(votes[0]).toEqual(votes[1])
+    expect(submissions[0]).toEqual(submissions[1])
+    expect(submissions).toHaveLength(5)
+    expect(used.size).toBe(8)
+    expect(reviews).toBe(2)
+    expect((await validate(event)).result).toBe(true)
+  } finally {
+    rmSync(dir, { recursive: true, force: true })
+  }
+}, 60000)

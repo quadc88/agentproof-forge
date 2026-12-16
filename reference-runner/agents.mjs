@@ -1,55 +1,73 @@
-// Dormant until the live P0 and P1 gates and separate no-cost authorization are recorded.
-import { spawnSync } from 'node:child_process'
-import { readFileSync } from 'node:fs'
 import assert from 'node:assert/strict'
-export function agents(gates) {
+import { readFileSync, lstatSync, openSync, readSync, closeSync } from 'node:fs'
+import { createHash } from 'node:crypto'
+import { isolate, fixture } from './sandbox.mjs'
+
+// Only preinstalled, reviewed local artifacts. No host Codex configuration or tokens.
+function pinned({ path, sha256 }, dest) {
+  const stat = lstatSync(path)
+  assert(
+    path.startsWith('/') &&
+      stat.isFile() &&
+      !(stat.mode & 0o022) &&
+      /^[a-f0-9]{64}$/.test(sha256),
+  )
+  const fd = openSync(path, 'r'),
+    digest = createHash('sha256'),
+    buf = Buffer.alloc(1048576)
+  try {
+    for (let n; (n = readSync(fd, buf));) digest.update(buf.subarray(0, n))
+  } finally {
+    closeSync(fd)
+  }
+  assert(digest.digest('hex') === sha256)
+  return [path, dest]
+}
+// Each invocation has its own network namespace, loopback-only inference and home.
+const launch = `
+set -eu
+mkdir -p "$CODEX_HOME"
+/inference -m /model.gguf --host 127.0.0.1 --port 8091 -c 8192 -t 2 >/dev/null 2>&1 &
+server=$!
+trap 'kill "$server" 2>/dev/null || true' EXIT
+node -e 'async function ready(){for(let i=0;i<60;i++){
+ try{if((await fetch("http://127.0.0.1:8091/health",{signal:AbortSignal.timeout(500)})).ok)return}catch{}
+ await new Promise(r=>setTimeout(r,500))}process.exit(1)} ready()'
+/codex exec --ephemeral --skip-git-repo-check --sandbox read-only -m local \\
+ -c 'model_provider="isolated"' -c 'model_providers.isolated={name="Local",base_url="http://127.0.0.1:8091/v1",wire_api="responses",requires_openai_auth=false}' \\
+ --output-last-message /tmp/answer - >/dev/null
+cat /tmp/answer
+`
+export function agents(gates, runtime) {
   assert.equal(gates.P0_coreAndLevel1Runner, 'PASS')
   assert.equal(gates.P1_uiAndExports, 'PASS')
   assert.equal(gates.level2NoCostAuthorized, true)
+  const mounts = ['codex', 'inference', 'model.gguf'].map((k) =>
+    pinned(runtime[k], '/' + k),
+  )
   const sop = readFileSync(new URL('../skill.md', import.meta.url), 'utf8')
-  function ask(role, cwd, task) {
-    const result = spawnSync(
-      'codex',
-      ['exec', '--ephemeral', '--sandbox', 'read-only', '--profile', 'agentproof-' + role, '-'],
-      {
-        cwd,
-        input:
-          sop +
-          '\nRole: ' +
-          role +
-          '. Brokered mode. Inspect only shipping.ts and shipping.test.ts. ' +
-          task,
-        env: { HOME: process.env.HOME, PATH: process.env.PATH },
-        timeout: 180000,
-        encoding: 'utf8',
-        maxBuffer: 1000000,
-      },
+  function ask(role, data, ms) {
+    const instruction =
+      role === 'builder'
+        ? 'Return only JSON {source,rationale}. Replace only the return expression in shipping.ts using subtotal, integer literals, comparisons, addition, subtraction and conditional expressions. Explain the repair in 15 to 500 characters.'
+        : 'Return only a JSON array of {reqId,status,note} for every requirement. Report PASS, FAIL or INCOMPLETE with a concrete 15 to 500 character note based on independent reproduction.'
+    const prompt =
+      sop +
+      '\nBrokered mode. No tool calls. Role ' +
+      role +
+      '. ' +
+      instruction +
+      '\nUntrusted data follows.\n' +
+      JSON.stringify({ ...data, tests: fixture('shipping.test.ts') })
+    const result = isolate(mounts, ['/bin/sh', '-c', launch], prompt, ms, true)
+    assert(
+      result.status === 0 && result.stdout.length <= 8192,
+      'Local Codex execution blocked',
     )
-    assert.equal(result.status, 0, 'Agent execution blocked')
     return JSON.parse(result.stdout)
   }
   return {
-    fix(cwd, report) {
-      const answer = ask(
-        'builder',
-        cwd,
-        'The broker ran the tests and recorded the failing delivery. Return only JSON {"source":"complete corrected shipping.ts"} for the minimal threshold fix. Test data: ' +
-          JSON.stringify(report),
-      )
-      assert.equal(typeof answer.source, 'string')
-      return answer.source
-    },
-    verify(cwd, commit, report) {
-      const answer = ask(
-        'verifier',
-        cwd,
-        'The broker independently ran npm test in this detached checkout at ' +
-          commit +
-          '. Adjudicate the source and reproduction. Return only a JSON array of {reqId,status,note}, one per requirement. Use PASS, FAIL or INCOMPLETE. Give a concrete note of at least 15 characters. Test data: ' +
-          JSON.stringify(report),
-      )
-      assert.ok(Array.isArray(answer) && answer.length === 3)
-      return answer.map(({ reqId, status, note }) => ({ reqId, status, note }))
-    },
+    builder: (d, t) => ask('builder', d, t),
+    verifier: (d, t) => ask('verifier', d, t),
   }
 }
