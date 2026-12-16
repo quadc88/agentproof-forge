@@ -1,0 +1,199 @@
+{
+  "profile": "b",
+  "at": "2026-12-16T01:55:16.828Z",
+  "step": "verified",
+  "inventory": [
+    {
+      "name": "claim-agent-task_development",
+      "inputs": [
+        "action",
+        "agentLabel",
+        "idempotencyKey",
+        "issueKeyOrId",
+        "leaseId",
+        "leaseTtlSeconds",
+        "role"
+      ],
+      "required": [
+        "action",
+        "idempotencyKey",
+        "issueKeyOrId",
+        "role"
+      ]
+    },
+    {
+      "name": "export-acceptance-record_development",
+      "inputs": [
+        "issueKeyOrId"
+      ],
+      "required": [
+        "issueKeyOrId"
+      ]
+    },
+    {
+      "name": "get-next-agent-action_development",
+      "inputs": [
+        "maxIssues",
+        "projectKeyOrId",
+        "role"
+      ],
+      "required": [
+        "projectKeyOrId",
+        "role"
+      ]
+    },
+    {
+      "name": "get-verification-status_development",
+      "inputs": [
+        "issueKeyOrId"
+      ],
+      "required": [
+        "issueKeyOrId"
+      ]
+    },
+    {
+      "name": "reconcile-remediations_development",
+      "inputs": [
+        "idempotencyKey",
+        "issueKeyOrId"
+      ],
+      "required": [
+        "idempotencyKey",
+        "issueKeyOrId"
+      ]
+    },
+    {
+      "name": "record-verification-verdict_development",
+      "inputs": [
+        "agentLabel",
+        "contractHash",
+        "contractVersion",
+        "gitCommitSha",
+        "idempotencyKey",
+        "issueKeyOrId",
+        "leaseId",
+        "reportJson",
+        "runId",
+        "runNumber"
+      ],
+      "required": [
+        "contractHash",
+        "contractVersion",
+        "gitCommitSha",
+        "idempotencyKey",
+        "issueKeyOrId",
+        "leaseId",
+        "reportJson",
+        "runId",
+        "runNumber"
+      ]
+    },
+    {
+      "name": "register-acceptance-contract_development",
+      "inputs": [
+        "expectedVersion",
+        "idempotencyKey",
+        "issueKeyOrId",
+        "requestedMode",
+        "requirementsJson"
+      ],
+      "required": [
+        "idempotencyKey",
+        "issueKeyOrId"
+      ]
+    },
+    {
+      "name": "submit-delivery-evidence_development",
+      "inputs": [
+        "agentLabel",
+        "contractHash",
+        "contractVersion",
+        "gitCommitSha",
+        "idempotencyKey",
+        "issueKeyOrId",
+        "leaseId",
+        "repoId",
+        "reportJson",
+        "runId"
+      ],
+      "required": [
+        "contractHash",
+        "contractVersion",
+        "gitCommitSha",
+        "idempotencyKey",
+        "issueKeyOrId",
+        "leaseId",
+        "repoId",
+        "reportJson",
+        "runId"
+      ]
+    }
+  ],
+  "scopeMatch": true,
+  "identityMatch": true,
+  "project": "10202",
+  "admin": false,
+  "eligibleTasks": 0,
+  "permissionsChecked": 57,
+  "grantedByProject": [
+    "BROWSE_PROJECTS"
+  ],
+  "grantedByIssue": {
+    "66402": [
+      "BROWSE_PROJECTS"
+    ],
+    "66403": [
+      "BROWSE_PROJECTS"
+    ],
+    "66404": [
+      "BROWSE_PROJECTS"
+    ]
+  },
+  "states": [
+    {
+      "issue": "APTEST-3",
+      "version": 22,
+      "mode": "STRICT_AUTHENTICATED",
+      "state": "VERIFIED_READY_FOR_DONE",
+      "trust": "E2",
+      "run": 2,
+      "commit": "f96b0dded715923b0f6f17a0c986b4b029bb8b7b",
+      "contract": 1,
+      "drift": false,
+      "requirements": 3,
+      "created": 3,
+      "pending": 0,
+      "failedEffects": 4
+    },
+    {
+      "issue": "APTEST-4",
+      "version": 30,
+      "mode": "STRICT_AUTHENTICATED",
+      "state": "VERIFIED_READY_FOR_DONE",
+      "trust": "E2",
+      "run": 3,
+      "commit": "4c69b1644a58d54260b9bfb67f9e9a9df8b9c52a",
+      "contract": 2,
+      "drift": false,
+      "requirements": 3,
+      "created": 3,
+      "pending": 0,
+      "failedEffects": 4
+    },
+    {
+      "issue": "APTEST-5",
+      "version": 5,
+      "mode": "DEMO_SANDBOX",
+      "state": "DEMO_LOGICAL_VERIFIED",
+      "trust": "LOGICAL_SEPARATION_ONLY",
+      "run": 1,
+      "commit": "041faeda722e3c25677fb8f8a202a2d78b455ded",
+      "contract": 1,
+      "drift": false,
+      "requirements": 3,
+      "created": 0,
+      "pending": 0,
+      "failedEffects": 0
+    }
+  ]
+}

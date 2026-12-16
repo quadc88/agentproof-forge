@@ -1,0 +1,11 @@
+# Renewed identities · 16 December 2026
+
+The scope of these observations is development 3.2.0, before the approved upgrade. [Installation and eligibility](renewed-installation.json) and [workflow](renewed-workflow.json) match the existing deployment. Transition 41 has one enabled AgentProof development validator and screen 10434. No transition was attempted.
+
+Independent clients for [A](renewed-a-1797386105026.json) and [B](renewed-b-1797386116828.json) validated their private session files, issuer, app endpoint, expiry and exact four OAuth scopes. Each listed exactly eight development tools. Names, input fields and required keys matched the manifest. One get-next-agent-action per account checked APTEST and compared the returned actor to the corresponding distinct historical SHA-256 identity. Both matched. A had project administration and B did not.
+
+The [Jira bulk permission check](https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-permissions/#api-rest-api-3-permissions-check-post) was a read-only query under the scoped Jira administrative credential, using the independently verified subject IDs in memory. It checked 57 project permissions per subject at project 10202 and issues 66402–66404. A had the five required permissions at each scope. B had only Browse Projects. No credential substitution occurred on MCP calls. Only matched flags, grants and sanitized tool and state metadata were retained.
+
+After checking the current project and Jira status of the three original issues, each profile called get-verification-status once per issue. All six calls returned the corresponding authenticated actor, no lease and no drift. Both views agreed. The run, contract version and commit match each historical export. APTEST-3 and APTEST-4 remain strict E2 with three creations each and four failed follow-up actions each. Creation success does not confirm closure. APTEST-5 remains demo-only in Backlog. No delivery, verdict, reconciliation or Jira write was requested.
+
+Run `node evidence/development-validation/check-renewal.cjs` to replay the comparisons. This does not authenticate or rerun any platform test. Tool discovery is not a new execution of all eight actions. The current cost gate remains separate.

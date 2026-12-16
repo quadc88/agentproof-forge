@@ -45,11 +45,6 @@
       "id": "DEV-HEADROOM",
       "status": "BLOCKED",
       "reason": "Current Developer Console usage, forecast and headroom unavailable to the CLI. Previous operator reading predates additional usage. Preserve the single unused upgrade."
-    },
-    {
-      "id": "DEV-MCP-IDENTITIES",
-      "status": "BLOCKED",
-      "reason": "Saved A and B access tokens expired 2026-12-15. Neither session retains a refresh token. Renew independently for read-only product discovery. Jira scheme and A REST checks do not establish B effective access."
     }
   ],
   "resolvedBlockers": [
@@ -112,6 +107,11 @@
       "id": "T-16",
       "status": "RESOLVED",
       "reason": "APISO-1 stored contract visible to A. B denied by key, ID, export and project discovery. Evidence in evidence/live-tests/t16/."
+    },
+    {
+      "id": "DEV-MCP-IDENTITIES",
+      "status": "RESOLVED",
+      "reason": "2026-12-16 A and B renewed independently. Both matched expected accounts, tool schemas and issue state on 3.2.0. Jira bulk checks confirmed effective permissions. Reuse while valid."
     }
   ]
 }

@@ -383,12 +383,24 @@
     "deployment": "BLOCKED",
     "postUpgradeVerification": "BLOCKED",
     "mcpProfiles": {
-      "a": "EXPIRED",
-      "b": "EXPIRED"
+      "a": "VERIFIED_AT_RENEWAL",
+      "b": "VERIFIED_AT_RENEWAL"
     },
-    "independentMcp": "BLOCKED",
+    "independentMcp": "PASS_PRE_UPGRADE_3.2.0",
     "browser": "BLOCKED",
     "liveR1": "BLOCKED",
-    "level2": "BLOCKED"
+    "level2": "BLOCKED",
+    "renewalEvidence": "evidence/development-validation/renewal.md",
+    "readOnlyChecks": {
+      "version": "3.2.0",
+      "date": "2026-12-16",
+      "toolSchemasPerProfile": 8,
+      "permissionsCheckedPerAccount": 57,
+      "accountB": "BROWSE_PROJECTS_ONLY",
+      "issueStatesMatched": 3,
+      "workflowBinding": "PASS",
+      "transitionAttempted": false
+    },
+    "refreshTokenSupport": "NOT_IMPLEMENTED_FOLLOW_UP"
   }
 }
