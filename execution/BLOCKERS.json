@@ -29,17 +29,27 @@
     {
       "id": "R1-live",
       "status": "BLOCKED",
-      "reason": "Offline Forge lint stopped at credential storage. R1 authenticated validation, Jira candidate and interrupted write behavior, move isolation, archival transactions and Done checks remain unverified live. Require authorization and current free headroom before any live call. Preserve historical fixtures."
+      "reason": "Live R1 behavior remains unverified. Require a fresh fixture grant, approved fault controls and confirmed headroom. See execution/HANDOFF.md."
     },
     {
       "id": "PRODUCT-COMPLETION",
       "status": "BLOCKED",
-      "reason": "Review permits validation preparation only. Candidate review, fresh cost verification, explicit authorization, authenticated lint, browser checks, R1 live checks and final P0/P1 remain outstanding. Level 2 remains separately gated."
+      "reason": "One conditional development upgrade authorized. Authenticated lint and existing scope checks passed. Fresh usage evidence pending. No deployment attempted. Post-upgrade UI and P0/P1 still unverified."
     },
     {
       "id": "L2-SUBSCRIPTION",
       "status": "BLOCKED",
       "reason": "Installed CLI 0.177.4 lacks a verified included-only reservation. Remote role isolation must be enforced server-side. No approved isolated single-turn server exists. Never expose the host daemon, login cache or credentials. See evidence/validation-candidate/cli.txt."
+    },
+    {
+      "id": "DEV-HEADROOM",
+      "status": "BLOCKED",
+      "reason": "Current Developer Console usage, forecast and headroom unavailable to the CLI. Previous operator reading predates additional usage. Preserve the single unused upgrade."
+    },
+    {
+      "id": "DEV-MCP-IDENTITIES",
+      "status": "BLOCKED",
+      "reason": "Saved A and B access tokens expired 2026-12-15. Neither session retains a refresh token. Renew independently for read-only product discovery. Jira scheme and A REST checks do not establish B effective access."
     }
   ],
   "resolvedBlockers": [

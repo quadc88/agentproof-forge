@@ -1,0 +1,8 @@
+
+> agentproof-forge@0.0.1 build
+> tsc && esbuild src/copy.ts --bundle --minify --outfile=static/copy/bundle.js
+
+
+  static/copy/bundle.js  94.7kb
+
+⚡ Done in 12ms

@@ -1,0 +1,55 @@
+{
+  "at": "2026-12-16T01:30:11.616832+00:00",
+  "cloudId": "97a2e2bd-bab7-41bc-b194-9a856e948667",
+  "projectId": "10202",
+  "account": "A via Jira REST only",
+  "issues": [
+    {
+      "key": "APTEST-3",
+      "id": "66402",
+      "status": "Done",
+      "children": {
+        "APTEST-9": "Backlog",
+        "APTEST-10": "Backlog",
+        "APTEST-11": "Backlog"
+      },
+      "permissions": {
+        "BROWSE_PROJECTS": true,
+        "EDIT_ISSUES": true,
+        "TRANSITION_ISSUES": true,
+        "CREATE_ISSUES": true,
+        "ADMINISTER_PROJECTS": true
+      }
+    },
+    {
+      "key": "APTEST-4",
+      "id": "66403",
+      "status": "Done",
+      "children": {
+        "APTEST-6": "Backlog",
+        "APTEST-7": "Backlog",
+        "APTEST-8": "Backlog"
+      },
+      "permissions": {
+        "BROWSE_PROJECTS": true,
+        "EDIT_ISSUES": true,
+        "TRANSITION_ISSUES": true,
+        "CREATE_ISSUES": true,
+        "ADMINISTER_PROJECTS": true
+      }
+    },
+    {
+      "key": "APTEST-5",
+      "id": "66404",
+      "status": "Backlog",
+      "children": {},
+      "permissions": {
+        "BROWSE_PROJECTS": true,
+        "EDIT_ISSUES": true,
+        "TRANSITION_ISSUES": true,
+        "CREATE_ISSUES": true,
+        "ADMINISTER_PROJECTS": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "at": "2026-12-16T01:33:28.061822+00:00",
+  "scheme": 10103,
+  "accountBDirectGrants": [
+    "BROWSE_PROJECTS"
+  ],
+  "forgeSystemRoleGrants": 57,
+  "source": "Jira scheme GET via A. Not an effective permission probe as B."
+}

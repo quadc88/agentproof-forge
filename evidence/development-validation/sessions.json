@@ -1,0 +1,19 @@
+{
+  "checkedAt": "2026-12-16T01:30:28.052Z",
+  "profiles": [
+    {
+      "profile": "a",
+      "scopeMatches": true,
+      "expiresAt": "2026-12-15T09:36:39.100Z",
+      "expired": true,
+      "refreshStored": false
+    },
+    {
+      "profile": "b",
+      "scopeMatches": true,
+      "expiresAt": "2026-12-15T09:41:09.096Z",
+      "expired": true,
+      "refreshStored": false
+    }
+  ]
+}
