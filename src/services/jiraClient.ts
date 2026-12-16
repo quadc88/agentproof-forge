@@ -206,8 +206,12 @@ export async function projectStatus(
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           version,
-          lifecycleState,
-          readyForDone: lifecycleState === 'VERIFIED_READY_FOR_DONE',
+          // A property can lag or be edited. Never project a workflow decision.
+          snapshotOnly: true,
+          evidenceState:
+            lifecycleState === 'VERIFIED_READY_FOR_DONE'
+              ? 'E2_RECORDED'
+              : lifecycleState,
         }),
       },
     )

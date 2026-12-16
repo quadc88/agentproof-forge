@@ -1,10 +1,11 @@
+import { subscriptionBoundary, subscriptionTurn } from './subscription.mjs'
 import assert from 'node:assert/strict'
 import { readFileSync, lstatSync, openSync, readSync, closeSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 import { isolate, fixture } from './sandbox.mjs'
 
 // Only preinstalled, reviewed local artifacts. No host Codex configuration or tokens.
-function pinned({ path, sha256 }, dest) {
+function pinned({ path, sha256 }, dest, check) {
   const stat = lstatSync(path)
   assert(
     path.startsWith('/') &&
@@ -16,7 +17,10 @@ function pinned({ path, sha256 }, dest) {
     digest = createHash('sha256'),
     buf = Buffer.alloc(1048576)
   try {
-    for (let n; (n = readSync(fd, buf));) digest.update(buf.subarray(0, n))
+    for (let n; (n = readSync(fd, buf));) {
+      check()
+      digest.update(buf.subarray(0, n))
+    }
   } finally {
     closeSync(fd)
   }
@@ -38,13 +42,16 @@ node -e 'async function ready(){for(let i=0;i<60;i++){
  --output-last-message /tmp/answer - >/dev/null
 cat /tmp/answer
 `
-export function agents(gates, runtime) {
+export function agents(gates, runtime, check = () => {}) {
   assert.equal(gates.P0_coreAndLevel1Runner, 'PASS')
   assert.equal(gates.P1_uiAndExports, 'PASS')
   assert.equal(gates.level2NoCostAuthorized, true)
-  const mounts = ['codex', 'inference', 'model.gguf'].map((k) =>
-    pinned(runtime[k], '/' + k),
-  )
+  assert([undefined, 'offline', 'subscription'].includes(runtime.adapter))
+  const subscription = runtime.adapter === 'subscription'
+  const broker = subscription ? subscriptionBoundary() : undefined
+  const mounts = (
+    subscription ? ['codex'] : ['codex', 'inference', 'model.gguf']
+  ).map((k) => pinned(runtime[k], '/' + k, check))
   const sop = readFileSync(new URL('../skill.md', import.meta.url), 'utf8')
   function ask(role, data, ms) {
     const instruction =
@@ -59,7 +66,9 @@ export function agents(gates, runtime) {
       instruction +
       '\nUntrusted data follows.\n' +
       JSON.stringify({ ...data, tests: fixture('shipping.test.ts') })
-    const result = isolate(mounts, ['/bin/sh', '-c', launch], prompt, ms, true)
+    const result = subscription
+      ? subscriptionTurn(mounts[0], role, prompt, ms, broker)
+      : isolate(mounts, ['/bin/sh', '-c', launch], prompt, ms, true)
     assert(
       result.status === 0 && result.stdout.length <= 8192,
       'Local Codex execution blocked',

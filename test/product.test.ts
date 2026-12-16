@@ -1463,6 +1463,8 @@ test('Level 2 broker resumes an ambiguous delivery, repairs repeated failure and
     stale = false,
     repairs = 0,
     reviews = 0
+  let shorten = true
+  const renewals: string[] = []
   const votes: string[] = []
   const submissions: string[] = []
   const used = new Set<number>()
@@ -1488,6 +1490,19 @@ test('Level 2 broker resumes an ambiguous delivery, repairs repeated failure and
         const reply: any = await handlers[i](p, ctx)
         if (reply.error && reply.error !== 'UNINITIALIZED')
           throw Error(reply.error)
+        if (i === 1 && reply.activeLease && shorten)
+          return {
+            ...reply,
+            activeLease: {
+              ...reply.activeLease,
+              expiresAt: Date.now() + 100000,
+            },
+          }
+        if (i === 3 && p.action === 'RENEW') {
+          shorten = false
+          renewals.push(JSON.stringify(p))
+          if (renewals.length === 1) throw Error('renew response lost')
+        }
         if (i === 5) {
           votes.push(JSON.stringify(p))
           if (votes.length === 1) throw Error('vote lost')
@@ -1534,7 +1549,10 @@ test('Level 2 broker resumes an ambiguous delivery, repairs repeated failure and
     },
   }
   try {
+    await expect(controller(options)).rejects.toThrow('renew response lost')
     await expect(controller(options)).rejects.toThrow('response lost')
+    expect(renewals).toHaveLength(2)
+    expect(renewals[0]).toEqual(renewals[1])
     stale = true
     await expect(controller(options)).rejects.toThrow('Stale contract')
     expect(submissions).toHaveLength(1)
@@ -1554,3 +1572,83 @@ test('Level 2 broker resumes an ambiguous delivery, repairs repeated failure and
     rmSync(dir, { recursive: true, force: true })
   }
 }, 60000)
+
+test('the Jira projection makes no Done claim even at E2', async () => {
+  const { projectStatus } = await import('../src/services/jiraClient')
+  await projectStatus('10', 'VERIFIED_READY_FOR_DONE', 19)
+  const [path, opts] = request.mock.calls.at(-1)!
+  expect(path).toContain('agentproof_projection')
+  expect(JSON.parse(opts.body)).toEqual({
+    version: 19,
+    snapshotOnly: true,
+    evidenceState: 'E2_RECORDED',
+  })
+})
+
+test('Level 2 validates the escalated run after a lost response before accepting the terminal state', async () => {
+  const { controller } = await import('../reference-runner/level2.mjs')
+  const { mkdtempSync, rmSync } = await import('node:fs')
+  const dir = mkdtempSync('/tmp/ap-terminal-')
+  await configure(
+    {
+      ...config,
+      maxRemediationAttempts: 1,
+      expectedVersion: 1,
+      idempotencyKey: 'single-round',
+    },
+    A,
+  )
+  const h = await import('../src/mcpActions')
+  const handlers = [h.register, h.statusAction, h.discover, h.claim, h.deliver]
+  let wrong = true,
+    deliveries = 0
+  const options = {
+    dir,
+    target: {
+      id: '10',
+      key: 'AP-1',
+      projectId: '20',
+      policyVersion: 2,
+      maxAttempts: 1,
+    },
+    verify: () => {},
+    clients: [A, B].map((ctx) => ({
+      async call(name: string, p: any) {
+        const i = operations.indexOf(name as any)
+        const result: any = await handlers[i](p, ctx)
+        if (i === 4) {
+          deliveries++
+          throw Error('lost escalation response')
+        }
+        if (i === 1 && wrong && result.latestRun)
+          return {
+            ...result,
+            latestRun: { ...result.latestRun, gitCommitSha: '0'.repeat(40) },
+          }
+        return result
+      },
+    })),
+    rolesApi: {
+      builder(): never {
+        throw Error('No repair permitted')
+      },
+      verifier(): never {
+        throw Error('No verification permitted')
+      },
+    },
+  }
+  try {
+    await expect(controller(options)).rejects.toThrow(
+      'lost escalation response',
+    )
+    await expect(controller(options)).rejects.toThrow('Run mismatch')
+    wrong = false
+    expect(await controller(options)).toMatchObject({
+      outcome: 'ESCALATED',
+      rounds: 1,
+    })
+    expect(deliveries).toBe(1)
+  } finally {
+    rmSync(dir, { recursive: true, force: true })
+  }
+}, 15000)

@@ -55,6 +55,12 @@ export async function controller(options) {
     closeSync(fd)
   }
 }
+function budgets(limits) {
+  const budget = { ...caps, rounds: 5, ...limits }
+  for (const [k, v] of Object.entries(budget))
+    assert(Number.isSafeInteger(v) && v > 0 && v <= caps[k])
+  return budget
+}
 async function drive({
   dir,
   target,
@@ -64,9 +70,7 @@ async function drive({
   verify,
   now = Date.now,
 }) {
-  const budget = { ...caps, rounds: 5, ...limits }
-  for (const [k, v] of Object.entries(budget))
-    assert(Number.isSafeInteger(v) && v > 0 && v <= caps[k])
+  const budget = budgets(limits)
   const { data: d, save } = journal(dir, { target, budget, requirements })
   assert(!d.denied, 'Review the prior authorization failure')
   const remaining = () => {
@@ -143,7 +147,8 @@ async function drive({
       args.issueKeyOrId === target.id &&
         [0, 3, 4, 5, 6].includes(i) &&
         (i === 3
-          ? args.action === 'CLAIM' &&
+          ? (args.action === 'CLAIM' ||
+              (args.action === 'RENEW' && args.leaseId === d.lease)) &&
             [0, 1].includes(w) &&
             roles[w] === args.role
           : w === Number(i === 5)) &&
@@ -164,7 +169,8 @@ async function drive({
         assert(
           r.activeLease?.holderAccountId === ids[w] &&
             r.activeLease.role === roles[w] &&
-            r.activeLease.leaseId,
+            r.activeLease.leaseId &&
+            (args.action !== 'RENEW' || r.activeLease.leaseId === args.leaseId),
         )
         d.lease = r.activeLease.leaseId
       } else if (i === 4 || i === 5) {
@@ -250,7 +256,12 @@ async function drive({
     )
     if (r.verdict)
       assert(
-        r.verdict.verifierAccountId === ids[1] &&
+        r.verdict.runId === r.runId &&
+          r.verdict.runNumber === n &&
+          r.verdict.gitCommitSha === r.gitCommitSha &&
+          r.verdict.contractVersion === 1 &&
+          r.verdict.contractHash === d.contract.contractHash &&
+          r.verdict.verifierAccountId === ids[1] &&
           local.verdicts &&
           JSON.stringify(
             r.verdict.verdicts.map(({ reqId, status, note }) => [
@@ -294,14 +305,44 @@ async function drive({
       n = d.rounds.length,
       last = d.rounds.at(-1),
       pending = d.pending
-    if (s.lifecycleState === 'ESCALATED') return { outcome: 'ESCALATED' }
+    if (d.terminal)
+      assert(
+        s.lifecycleState === 'ESCALATED' &&
+          s.latestRun?.runId === d.terminal.runId,
+        'Terminal run changed',
+      )
     const submitted = n - Number(!!last && !last.submitted)
     if (pending?.i === 4 && s.latestRunNumber === n) bound(s, n)
     else bound(s, submitted)
+    if (s.lifecycleState === 'ESCALATED') {
+      assert(
+        n > 0 &&
+          s.latestRunNumber === n &&
+          !s.activeLease &&
+          s.remediationAttempts === target.maxAttempts &&
+          s.escalationReport?.unresolvedReqs?.length,
+        'Invalid escalation',
+      )
+      const run = s.latestRun
+      assert(
+        run.verdict
+          ? run.verdict.verdicts.some((v) => v.status !== 'PASS')
+          : run.precheckFindings.length > 0,
+        'Missing failure',
+      )
+      assert(
+        !pending || pending.i === (run.verdict ? 5 : 4),
+        'Unexpected escalation',
+      )
+      d.terminal = { outcome: 'ESCALATED', runId: run.runId, rounds: n }
+      save()
+      return d.terminal
+    }
     if (pending) {
       const { w, i } = pending,
         current = w ? await status(w) : s
       assert(current.version === s.version)
+      if (i === 3 && pending.args.action === 'RENEW') owned(current, w)
       if (i === 3 && current.activeLease)
         assert(
           current.activeLease.holderAccountId === ids[w] &&
@@ -415,7 +456,14 @@ async function drive({
       stage(w, 3, { role: roles[w], action: 'CLAIM' })
       continue
     }
-    owned(current, w, budget.agent + budget.test + 30000)
+    owned(current, w)
+    const margin = budget.agent + budget.test + 60000
+    if (current.activeLease.expiresAt <= now() + margin) {
+      assert(d.renewed !== d.lease, 'Renewal did not restore lease window')
+      d.renewed = d.lease
+      stage(w, 3, { action: 'RENEW', role: roles[w], leaseId: d.lease })
+      continue
+    }
     const sources = d.rounds.map((r) => r.source)
     let source = last?.source ?? fixture('shipping.ts')
     if (!w && last) {
@@ -483,7 +531,9 @@ export async function live(state, issue) {
   assert(
     grant?.authorizedBy === 'operator' &&
       grant.freeHeadroomVerified === true &&
-      grant.localInferenceOnly === true,
+      (grant.runtime?.adapter === 'subscription'
+        ? grant.subscriptionIncludedOnly === true
+        : grant.localInferenceOnly === true),
   )
   assert(
     g.environment === 'development' &&
@@ -516,15 +566,31 @@ export async function live(state, issue) {
       target.maxAttempts >= 1 &&
       target.maxAttempts <= 10,
   )
-  const rolesApi = agents(state.priorityGates, grant.runtime)
-  assert(Date.now() < target.validUntil)
+
+  // Fail before creating a journal or opening either Jira client.
+  if (grant.runtime.adapter === 'subscription')
+    agents(state.priorityGates, grant.runtime)
   const dir = homedir() + '/.agentproof-level2-' + target.id
   mkdirSync(dir, { recursive: true, mode: 0o700 })
+  const budget = budgets(grant.limits)
+  const { data } = journal(dir, { target, budget, requirements })
+  assert(!data.denied, 'Review the prior authorization failure')
+  const deadline = Math.min(data.started + budget.wall, target.validUntil)
+  function checkTime() {
+    const left = deadline - Date.now()
+    assert(left > 0 && Date.now() >= data.started, 'Startup budget')
+    return left
+  }
+  checkTime()
+  const rolesApi = agents(state.priorityGates, grant.runtime, checkTime)
   const { connect } = await import('../scripts/oauth/client.mjs')
+  const signal = AbortSignal.timeout(checkTime())
   const clients = []
   try {
-    for (const p of ['a', 'b'])
-      clients.push(await connect(p, tools, undefined, undefined, true))
+    for (const p of ['a', 'b']) {
+      checkTime()
+      clients.push(await connect(p, tools, undefined, undefined, true, signal))
+    }
     const result = await controller({
       dir,
       target,

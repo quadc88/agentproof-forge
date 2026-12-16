@@ -28,5 +28,5 @@ SEQ-01 (operator approved 2026-12-15) permits independent Stage 2 code and local
 
 ## Stage 3 — Independent Acceptance & Authorized Submission
 - [x] **M3.1** Prepare [handoff](HANDOFF.md), [review brief and evidence bundle](REVIEW.md) for independent GPT audit. Packaging only. Independent review and release remain pending.
-- [ ] **M3.2** [R1](R1.md) corrections and local regression checks complete. Conditional development approval received. Revised UI and [Level 2](LEVEL2.md) implemented and tested locally under sprint authorization. Consolidated independent review and live validation remain BLOCKED.
+- [ ] **M3.2** [R1](R1.md) corrections and local regression checks complete. Conditional development approval received. Revised UI and [Level 2](LEVEL2.md) implemented and tested locally under sprint authorization. Independent review permits bounded development validation preparation only. See the [candidate checklist](HANDOFF.md). Live acceptance remains BLOCKED.
 - [ ] **M3.3 [HUMAN GATE 2 — `P-06b`]** Authorized `forge deploy -e production`, enable Sharing installation link, verify 1-click install on a separate clean Jira site, record <4 min demo video, submit Devpost before 2026-12-22 12:00 PM PT.

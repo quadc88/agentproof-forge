@@ -3,7 +3,7 @@
   "specStatus": "FROZEN",
   "project": "agentproof-forge",
   "currentStage": "STAGE_2_DEVELOPMENT",
-  "activeMilestone": "PRODUCT-COMPLETION",
+  "activeMilestone": "VALIDATION-CANDIDATE",
   "status": "BLOCKED",
   "completedMilestones": [
     "M1.3",
@@ -82,26 +82,26 @@
   "localChecks": {
     "typecheck": "PASS",
     "build": "PASS",
-    "vitest": "96 passed",
+    "vitest": "122 passed",
     "forgeLint": "BLOCKED",
     "manifestAudit": "BLOCKED",
     "T19": "BLOCKED",
     "isolatedProbeBuild": "PASS",
     "developmentManifestAudit": "PASS",
     "canonicalRovoCompatibility": "BLOCKED",
-    "authenticatedForgeLint": "BLOCKED for R1. Archived 3.2.0 result remains valid for that version only.",
+    "authenticatedForgeLint": "BLOCKED for validation candidate. Prior 3.2.0 validation is historical.",
     "temporaryForgeLint": "PASS_WITH_WARNING: missing app.rovo",
     "canonicalSdkAudit": "BLOCKED",
     "deployedCanonicalModules": "PASS",
     "canonicalPlatformDeployment": "PASS",
     "standaloneSdkCompatibility": "BLOCKED",
     "oauthPolicy": "9 passed",
-    "localReport": "evidence/review-r1/local.txt",
-    "productForgeLint": "BLOCKED for R1. Offline CLI stopped at credential storage.",
+    "localReport": "evidence/validation-candidate/local.txt",
+    "productForgeLint": "BLOCKED at offline credential storage.",
     "productManifest": "manifest.yml",
     "securityReview": "evidence/security-tests/local-review.md",
     "securityRetest": "evidence/integration-tests/security-local.txt",
-    "sdkRetest": "evidence/review-r1/local.txt",
+    "sdkRetest": "evidence/validation-candidate/local.txt",
     "uiReport": "evidence/integration-tests/review-ui.txt",
     "offlineArchiveChecks": "7 passed against historical evidence"
   },
@@ -265,14 +265,14 @@
     "scope": "Historical development 3.2.0 only. R1 has no live acceptance credit."
   },
   "reviewPreparation": {
-    "status": "READY_FOR_PRODUCT_COMPLETION_REVIEW",
+    "status": "AWAITING_CANDIDATE_REVIEW_AND_AUTHORIZATION",
     "brief": "execution/REVIEW.md",
     "bundle": "python3 scripts/review-bundle.py",
     "reviewed": false,
     "releaseAuthorized": false,
     "uxIntake": "execution/UI-UX.md",
     "decision": "PENDING",
-    "baseline": "f7ff619a67dc7d9c4e7fb36fb8d3e35e95a5f6d5"
+    "baseline": "0c580fd4fd6af734feb8230780d6eb57939ef1a2"
   },
   "reviewR1": {
     "branch": "engineering/review-remediation-r1",
@@ -331,7 +331,7 @@
     "standaloneSdk": "BLOCKED",
     "evidence": "evidence/product-completion/local.txt",
     "integrationCheckpoint": "f1fd0b8",
-    "review": "PENDING",
+    "review": "CONDITIONAL_APPROVAL_FOR_BOUNDED_DEVELOPMENT_VALIDATION_PREPARATION",
     "validationPlan": "execution/HANDOFF.md",
     "liveAuthorization": false,
     "remainingGates": [
@@ -344,6 +344,19 @@
       "P1 browser checks",
       "T-20 Level 2",
       "release"
-    ]
+    ],
+    "reviewedRevision": "0c580fd4fd6af734feb8230780d6eb57939ef1a2"
+  },
+  "validationCandidate": {
+    "baseline": "0c580fd4fd6af734feb8230780d6eb57939ef1a2",
+    "decision": "CONDITIONAL_APPROVAL_FOR_BOUNDED_DEVELOPMENT_VALIDATION_PREPARATION",
+    "local": "PASS_WITH_SEPARATE_PLATFORM_BLOCKERS",
+    "live": "BLOCKED",
+    "subscription": "BLOCKED",
+    "costVerification": "BLOCKED",
+    "deploymentAuthorized": false,
+    "realAgentSessions": 0,
+    "evidence": "evidence/validation-candidate/",
+    "checklist": "execution/HANDOFF.md"
   }
 }

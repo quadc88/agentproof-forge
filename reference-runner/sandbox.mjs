@@ -110,6 +110,10 @@ export function isolate(mounts, command, input, ms, model = false) {
     '--symlink',
     'usr/bin',
     '/bin',
+    '--size',
+    '16777216',
+    '--tmpfs',
+    '/session',
     '--dev',
     '/dev',
     '--proc',
@@ -125,7 +129,7 @@ export function isolate(mounts, command, input, ms, model = false) {
     '/tmp/home',
     '--setenv',
     'CODEX_HOME',
-    '/tmp/home/codex',
+    '/session/codex',
     '--setenv',
     'PATH',
     '/usr/local/bin:/usr/bin',
@@ -162,7 +166,7 @@ export function isolate(mounts, command, input, ms, model = false) {
   return r
 }
 
-function git(cwd, ...args) {
+function runGit(left, cwd, ...args) {
   const stamp = '2026-01-01T00:00:00Z'
   const r = spawnSync(
     '/usr/bin/git',
@@ -177,7 +181,7 @@ function git(cwd, ...args) {
     ],
     {
       cwd,
-      timeout: 5000,
+      timeout: Math.min(5000, left()),
       killSignal: 'SIGKILL',
       encoding: 'utf8',
       maxBuffer: 65536,
@@ -196,7 +200,8 @@ function git(cwd, ...args) {
   return r.stdout.trim()
 }
 // Rebuild the entire short history deterministically. A verifier only sees a detached clone.
-export function checkout(sources, expected, work) {
+export function checkout(sources, expected, work, left = () => 5000) {
+  const git = (...args) => runGit(left, ...args)
   const dir = mkdtempSync('/tmp/ap-git-'),
     clone = dir + '/review'
   try {
@@ -247,48 +252,59 @@ export function checkout(sources, expected, work) {
   }
 }
 export function measure(sources, expected, ms) {
-  return checkout(sources, expected, (dir, gitCommitSha, changed) => {
-    const mounts = Object.keys(pins).map((name) => [
-      dir + '/' + name,
-      '/tmp/' + name,
-    ])
-    mounts.push([root + 'node_modules', '/tmp/node_modules'])
-    const testCommand =
-      'node --disable-wasm-trap-handler node_modules/vitest/vitest.mjs run --reporter=json --maxWorkers=1 --no-cache --outputFile=report.json'
-    const { stdout, status } = isolate(
-      mounts,
-      [
-        '/bin/sh',
-        '-c',
-        testCommand + ' >/dev/null; code=$?; cat report.json; exit $code',
-      ],
-      '',
-      ms,
-    )
-    const rows = JSON.parse(stdout).testResults.flatMap(
-      (t) => t.assertionResults,
-    )
-    assert(rows.length === requirements.length)
-    const proofs = requirements.map(({ reqId }) => {
-      const row = rows.find((t) => t.title.startsWith(reqId + ' '))
-      assert(row && ['passed', 'failed'].includes(row.status))
-      return { reqId, note: row.title + ' · ' + row.status }
-    })
-    const failed = rows.filter((r) => r.status === 'failed').length
-    assert(status === Number(failed > 0))
-    return {
-      gitCommitSha,
-      report: {
-        testCommand,
-        exitCode: status,
-        testsPassed: rows.length - failed,
-        testsFailed: failed,
-        testsSkipped: 0,
-        changedFilesJson: JSON.stringify(changed),
-        logSha256: hash(stdout),
-        testOutputExcerpt: proofs.map((p) => p.note).join('\n'),
-        requirementProofsJson: JSON.stringify(proofs),
-      },
-    }
-  })
+  const deadline = performance.now() + ms
+  function left() {
+    const t = Math.floor(deadline - performance.now())
+    assert(t > 0, 'Git and test budget exhausted')
+    return t
+  }
+  return checkout(
+    sources,
+    expected,
+    (dir, gitCommitSha, changed) => {
+      const mounts = Object.keys(pins).map((name) => [
+        dir + '/' + name,
+        '/tmp/' + name,
+      ])
+      mounts.push([root + 'node_modules', '/tmp/node_modules'])
+      const testCommand =
+        'node --disable-wasm-trap-handler node_modules/vitest/vitest.mjs run --reporter=json --maxWorkers=1 --no-cache --outputFile=report.json'
+      const { stdout, status } = isolate(
+        mounts,
+        [
+          '/bin/sh',
+          '-c',
+          testCommand + ' >/dev/null; code=$?; cat report.json; exit $code',
+        ],
+        '',
+        left(),
+      )
+      const rows = JSON.parse(stdout).testResults.flatMap(
+        (t) => t.assertionResults,
+      )
+      assert(rows.length === requirements.length)
+      const proofs = requirements.map(({ reqId }) => {
+        const row = rows.find((t) => t.title.startsWith(reqId + ' '))
+        assert(row && ['passed', 'failed'].includes(row.status))
+        return { reqId, note: row.title + ' · ' + row.status }
+      })
+      const failed = rows.filter((r) => r.status === 'failed').length
+      assert(status === Number(failed > 0))
+      return {
+        gitCommitSha,
+        report: {
+          testCommand,
+          exitCode: status,
+          testsPassed: rows.length - failed,
+          testsFailed: failed,
+          testsSkipped: 0,
+          changedFilesJson: JSON.stringify(changed),
+          logSha256: hash(stdout),
+          testOutputExcerpt: proofs.map((p) => p.note).join('\n'),
+          requirementProofsJson: JSON.stringify(proofs),
+        },
+      }
+    },
+    left,
+  )
 }

@@ -1,0 +1,30 @@
+codex-cli 0.177.4
+Logged in using ChatGPT
+      --remote <ADDR>
+  -s, --sandbox <SANDBOX_MODE>
+      --skip-git-repo-check
+          Persists even with --ephemeral. Does not override an explicitly untrusted project
+      --ephemeral
+      --ignore-user-config
+          Do not load `$CODEX_HOME/config.toml`; auth still uses `CODEX_HOME`
+      --ignore-rules
+  -o, --output-last-message <FILE>
+ThreadStartParams approvalPolicy, approvalsReviewer, baseInstructions, config, cwd, developerInstructions, ephemeral, model, modelProvider, personality, sandbox, serviceName, serviceTier, sessionStartSource, threadSource
+TurnStartParams approvalPolicy, approvalsReviewer, clientUserMessageId, cwd, disabledPluginIds, effort, input, model, outputSchema, parentTurnId, personality, rootTurnId, sandboxPolicy, serviceTier, serviceTierForTurn, summary, threadId, toolOutput, turnTrigger
+GetAccountRateLimitsResponse accountId, ordinaryUsageAllowed, rateLimitResetCredits, rateLimitUpsell, rateLimits, rateLimitsByLimitId
+SpendControlLimitSnapshot limit, remainingPercent, resetsAt, unit, used
+CreditsSnapshot balance, hasCredits, unlimited
+RateLimitSnapshot credits, individualLimit, limitId, limitName, normalModelSlug, planType, primary, rateLimitReachedType, secondary, spendControlReached
+mkdir -p "$CODEX_HOME"; /codex exec --ignore-user-config --ignore-rules --skip-git-repo-check --ephemeral --sandbox read-only --remote unix:///tmp/nonexistent.sock --output-last-message /tmp/answer -
+Empty stdin, no network or server, exit 1 WARNING: proceeding, even though we could not create PATH aliases: Cannot create Codex helper binaries because CODEX_HOME resolves to "/tmp/home/codex" under the system temporary directory "/tmp". Set CODEX_HOME to an existing writable directory outside the system temporary directory.
+Error: --remote supports prompt, resume by UUID, model, reasonin
+mkdir -p "$CODEX_HOME"; /codex exec --ignore-user-config --ignore-rules --remote unix:///tmp/nonexistent.sock --output-last-message /tmp/answer -
+Empty stdin, no network or server, exit 1 WARNING: proceeding, even though we could not create PATH aliases: Cannot create Codex helper binaries because CODEX_HOME resolves to "/tmp/home/codex" under the system temporary directory "/tmp". Set CODEX_HOME to an existing writable directory outside the system temporary directory.
+Error: --remote supports prompt, resume by UUID, model, reasonin
+mkdir -p "$CODEX_HOME"; /codex exec  --remote unix:///tmp/nonexistent.sock --output-last-message /tmp/answer -
+Empty stdin, no network or server, exit 1 WARNING: proceeding, even though we could not create PATH aliases: Cannot create Codex helper binaries because CODEX_HOME resolves to "/tmp/home/codex" under the system temporary directory "/tmp". Set CODEX_HOME to an existing writable directory outside the system temporary directory.
+No prompt provided via stdin.
+mkdir -p "$CODEX_HOME"; /codex exec --ephemeral --sandbox read-only --remote unix:///tmp/nonexistent.sock --output-last-message /tmp/answer -
+No network, credentials or server, exit 1 Error: --remote supports prompt, resume by UUID, model, reasoning effort, and output options; configure other agent settings on the server
+mkdir -p "$CODEX_HOME"; /codex exec  --remote unix:///tmp/nonexistent.sock --output-last-message /tmp/answer -
+No network, credentials or server, exit 1 Error: failed to connect to remote app server at `unix:///tmp/nonexistent.sock`: No such file or directory (os error 2)

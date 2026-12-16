@@ -33,7 +33,14 @@ export function developmentTools(list, tools) {
     )
   )
 }
-export async function connect(profile, tools, consent, inventory, requireExplicitScope = false) {
+export async function connect(
+  profile,
+  tools,
+  consent,
+  inventory,
+  requireExplicitScope = false,
+  deadline,
+) {
   check(['a', 'b'].includes(profile))
   const root = join(homedir(), '.agentproof-probe'),
     dir = join(root, 'sdk-' + profile)
@@ -86,7 +93,11 @@ export async function connect(profile, tools, consent, inventory, requireExplici
       check(String(url.url ?? url) === endpoint)
       const headers = new Headers(init?.headers)
       headers.set('Authorization', 'Bearer ' + t.access_token)
-      return fetch(endpoint, { ...init, redirect: 'error', headers })
+      const signal =
+        deadline && init?.signal
+          ? AbortSignal.any([deadline, init.signal])
+          : (deadline ?? init?.signal)
+      return fetch(endpoint, { ...init, signal, redirect: 'error', headers })
     },
   })
   try {

@@ -200,7 +200,7 @@ test.each([
       now: () => Date.now() + (reason === 'expired' ? 2000000 : 0),
     })
     if (reason === 'escalated')
-      expect(await result).toEqual({ outcome: 'ESCALATED' })
+      await expect(result).rejects.toThrow('Invalid escalation')
     else await expect(result).rejects.toThrow()
     expect(mutations.every((i) => i === 0)).toBe(true)
     if (reason === 'budget') expect(count).toBe(2)
@@ -260,3 +260,86 @@ test('role launcher passes prompts to isolated executable doubles with a fresh h
     rmSync(dir, { recursive: true, force: true })
   }
 }, 10000)
+
+test('subscription option fails closed before model files, login or transport', async () => {
+  const { agents } = await import('../reference-runner/agents.mjs')
+  expect(() =>
+    agents(
+      {
+        P0_coreAndLevel1Runner: 'PASS',
+        P1_uiAndExports: 'PASS',
+        level2NoCostAuthorized: true,
+      },
+      { adapter: 'subscription', includedOnly: true },
+    ),
+  ).toThrow('SUBSCRIPTION_BLOCKED')
+})
+test('subscription client uses only a single isolated role socket with executable doubles', async () => {
+  const { createServer } = await import('node:net')
+  const { subscriptionTurn } =
+    await import('../reference-runner/subscription.mjs')
+  const dir = mkdtempSync('/tmp/ap-sub-')
+  const file = dir + '/double',
+    server = createServer(),
+    socket = dir + '/role.sock'
+  try {
+    await new Promise((resolve) => server.listen(socket, resolve))
+    chmodSync(socket, 0o600)
+    writeFileSync(
+      file,
+      `#!/usr/local/bin/node
+ const fs=require('fs'),assert=require('assert')
+ const args=process.argv.slice(2)
+ assert.deepEqual(args,['exec','--remote','unix:///session/role.sock','--output-last-message','/tmp/answer','-'])
+ assert(fs.statSync('/session/role.sock').isSocket())
+ for(const p of ['/model.gguf','/inference','/home',process.env.CODEX_HOME+'/auth.json','/tmp/.git'])assert(!fs.existsSync(p))
+ assert(!process.env.OPENAI_API_KEY)
+ assert.equal(fs.readFileSync(0,'utf8'),'synthetic data')
+ fs.writeFileSync('/tmp/answer','{"ok":true}')
+ `,
+      { mode: 0o700 },
+    )
+    let revoked = 0
+    const broker = {
+      reserve: (role) => ({
+        socket,
+        role,
+        login: 'chatgpt',
+        includedOnly: true,
+        noPurchases: true,
+        ephemeral: true,
+        toolsDisabled: true,
+        singleTurn: true,
+      }),
+      revoke: () => revoked++,
+    }
+    const run = () =>
+      subscriptionTurn(
+        [file, '/codex'],
+        'builder',
+        'synthetic data',
+        3000,
+        broker,
+      )
+    expect(JSON.parse(run().stdout)).toEqual({ ok: true })
+    const valid = broker.reserve
+    for (const patch of [
+      { role: 'verifier' },
+      { noPurchases: false },
+      { includedOnly: false },
+      { login: 'api' },
+      { toolsDisabled: false },
+    ]) {
+      broker.reserve = (role) => ({ ...valid(role), ...patch })
+      expect(run).toThrow()
+    }
+    expect(revoked).toBe(6)
+  } finally {
+    server.close()
+    rmSync(dir, { recursive: true, force: true })
+  }
+})
+test('checkout and tests share one deadline', async () => {
+  const { measure } = await import('../reference-runner/sandbox.mjs')
+  expect(() => measure([src], null, 0)).toThrow('Git and test budget')
+})

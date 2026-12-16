@@ -1,0 +1,13 @@
+# Development validation candidate
+
+The reviewed baseline is 0c580fd4fd6af734feb8230780d6eb57939ef1a2. See [local output](local.txt) and [CLI observations](cli.txt). The archived checks cover historical results only. The two nonzero exits remain acceptance blockers. No real AI session or platform mutation occurred.
+
+## Codex subscription boundary
+
+The installed CLI 0.177.4 reports a ChatGPT login. Only login type was retained. Version, help and local generated app-server schema fields were inspected. The native executable was also probed inside a network namespace with an empty home, no credentials and a nonexistent Unix socket. The first diagnostics include a truncated error and a temporary-home warning. After moving CODEX_HOME to its own tmpfs, the full error confirms that remote sandbox and ephemeral settings must be enforced by the server. The minimal client reached the intended missing-socket error. No server received a prompt.
+
+The optional adapter uses the native Codex executable and one role-specific Unix socket. It requires no inference binary or GGUF. The [CLI reference](https://developers.openai.com/codex/cli/reference/) describes remote transport. The [authentication guide](https://developers.openai.com/codex/auth/) treats cached tokens as sensitive. Never mount the host login cache, host daemon socket, project, journal or SSH socket. Ignoring user config still leaves authentication tied to CODEX_HOME. Neither read-only shell mode nor an ephemeral thread isolates a host server.
+
+The [OpenAI rate card](https://help.openai.com/en/articles/12642688-chatgpt-rate-card-for-plus-pro-and-business) explains that Codex can consume credits after an included limit. Account snapshots expose usage and spend information. No installed exec option or inspected turn parameter established a per-turn included-only guarantee. A reported balance cannot reserve allowance against concurrent use. Auto-recharge and account settings were not independently checked. No credit purchase, reset or API-key fallback was attempted.
+
+**BLOCKED.** A trusted, independently verified server would need to enforce separate ephemeral, tool-free sessions under the existing ChatGPT login, disallow paid fallback and credit purchases, reserve included usage per turn and revoke the single-use endpoint. No such server or reservation mechanism was verified. The production boundary refuses configuration flags as evidence and stops before journal creation or Jira login. Only executable and broker doubles exercised this path. The existing offline inference route retains separate approval and compatibility gates.
