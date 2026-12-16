@@ -1,0 +1,15 @@
+{
+  "source": "Operator report with final R1 authorization",
+  "developmentVersion": "3.3.0",
+  "controlTowerLoads": true,
+  "independentE2Visible": ["APTEST-3", "APTEST-4"],
+  "nonAuthoritativeDemoAndDoneBlockingReasonsVisible": "APTEST-5",
+  "policyVersion": 3,
+  "creationAndFailedFollowUpsSeparated": true,
+  "unverified": [
+    "Three requirement rows and independent notes",
+    "Private clipboard contents on both fixtures",
+    "Keyboard operation and denied clipboard fallback",
+    "Viewer-specific transition permission, admin controls and child visibility"
+  ]
+}

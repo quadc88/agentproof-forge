@@ -1,0 +1,20 @@
+
+> agentproof-forge@0.0.1 typecheck
+> tsc --noEmit
+
+
+> agentproof-forge@0.0.1 test
+> vitest run --dir test -t R1 local rehearsal
+
+
+ RUN  v5.1.2 <repository>
+
+
+ Test Files  1 passed | 6 skipped (7)
+      Tests  3 passed | 122 skipped (125)
+   Start at  13:53:57
+   Duration  919ms (import 54%, transform 40%, tests 3%, worker 2%)
+
+node evidence/r1-live/check-private-copy.cjs
+APTEST-3 comparison logic verified with synthetic identities, LF and CRLF, and six negative controls.
+APTEST-5 comparison logic verified with synthetic identities, LF and CRLF, and six negative controls.

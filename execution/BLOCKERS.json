@@ -19,7 +19,7 @@
     {
       "id": "M2.7",
       "status": "BLOCKED",
-      "reason": "3.3.0 status reads matched both actors. Browser matrix, clipboard, permissions and watermark observations on this version remain outstanding."
+      "reason": "Operator confirmed Control Tower, E2, demo warning and blocking reasons, policy v3 and separate follow-up failures. Matrix, independent notes, private clipboard, keyboard and role-specific UI checks still require observation."
     },
     {
       "id": "M3.2-R1",
@@ -29,7 +29,7 @@
     {
       "id": "R1-live",
       "status": "BLOCKED",
-      "reason": "Live R1 behavior remains unverified. Require a fresh fixture grant, approved fault controls and confirmed headroom. See execution/HANDOFF.md."
+      "reason": "Bounded fresh fixtures and reviewed fixture-only fault controls authorized subject to post-upgrade usage evidence. Latest reading is pre-deployment. Live window unopened. 3.3.0 has no identified fixture-only switch for unknown creates, interrupted reservations or archive collisions. Preserve each unobserved case as BLOCKED."
     },
     {
       "id": "PRODUCT-COMPLETION",

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>AgentProof · Private copy check</title>
+<style>
+body{font:18px/1.5 system-ui;color:#172b4d;background:#f7f8fa;max-width:38rem;margin:10vh auto;padding:1rem}
+main{background:white;border:1px solid #dcdfe4;border-radius:12px;padding:2rem}
+button{background:#0052cc;color:white;border:0;padding:1rem;font:inherit;border-radius:6px}
+button:focus{outline:3px solid #38bdf8;outline-offset:4px}
+output{display:block;margin-top:1rem;font-weight:bold}
+</style>
+<main>
+<h1>Private copy check</h1>
+<p>Open this file locally. Copy the acceptance record from APTEST-3 or APTEST-5. Focus the button and press Ctrl+V or ⌘V.</p>
+<button type="button" autofocus>Paste here with the keyboard</button>
+<output aria-live="polite">Waiting for a record</output>
+<p>Only paste an AgentProof record. This page makes no requests and stores no record. It leaves your system clipboard unchanged. Share only the issue key and result.</p>
+</main>
+<script>
+const expected={
+  "A": "85c4c5df163e8c8843c98f2f9c25d006a0ab1acd605784a95cc83053e7f87ca1",
+  "B": "b09b45294927ee02c0e59e5c6c3b66c0e494cf91ed4ad2755e069d8ed907758d",
+  "APTEST-3": "788642ef1a372fd8813e277aa4d71a925d74c34bb9caa57ec6f68d5f51698b98",
+  "APTEST-5": "0aae06d4c70b64a90e544c4c2aa9692738cc40fcb6d61a9e7d1ebfcd5246c8af"
+}
+async function digest(text){
+ const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text))
+ return Array.from(new Uint8Array(bytes),b=>b.toString(16).padStart(2,'0')).join('')
+}
+async function check(raw){
+ if(raw.length>500000)throw Error()
+ const text=raw.replaceAll('\r\n','\n')
+ const parts=text.split('\n\n~~~json\n\n')
+ if(parts.length!==2||!parts[1].endsWith('\n\n~~~'))throw Error()
+ const record=JSON.parse(parts[1].slice(0,-5))
+ const key=record.issueKey
+ if(!['APTEST-3','APTEST-5'].includes(key))throw Error()
+ const canonical=()=>[parts[0],'~~~json',JSON.stringify(record,null,2).replaceAll('~','\\u007e'),'~~~'].join('\n\n')
+ if(text!==canonical())throw Error()
+ const bindings=key==='APTEST-3'?{builderAccountId:'A',verifierAccountId:'B'}:{actorAccountId:'B'}
+ for(const [field,profile] of Object.entries(bindings)){
+ const value=record.proof[field]
+ if(typeof value!=='string'||await digest(value)!==expected[profile])throw Error()
+ record.proof[field]='['+profile+']'
+ }
+ if(await digest(canonical())!==expected[key])throw Error()
+ return key+' · Match'
+}
+const output=document.querySelector('output')
+let serial=0
+document.querySelector('button').addEventListener('paste',async event=>{
+ event.preventDefault()
+ const id=++serial
+ output.textContent='Checking…'
+ try{
+ const result=await check(event.clipboardData.getData('text/plain'))
+ if(id===serial)output.textContent=result
+ }catch{if(id===serial)output.textContent='Unable to confirm a match. Check the copied record and browser support.'}
+})
+</script>
+</html>

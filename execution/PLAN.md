@@ -42,3 +42,7 @@ Both renewed identities were verified on development 3.2.0. The current client r
 ## Development 3.3.0 · 2026-12-16
 
 The single authorized upgrade was consumed. [Read-only verification](../evidence/development-validation/upgrade/README.md) passed against the existing installation. Preserve the verified checkpoint and use the [remaining checklist](HANDOFF.md). No additional deployment, live mutation or real agent execution is authorized.
+
+## R1 final live window
+
+Bounded authorization received for APTEST and APISO. [Window status and control limits](../evidence/r1-live/README.md) and [remaining operator checklist](HANDOFF.md) supersede the earlier request for a fixture grant. Preserve the consumed deployment limit, all five unresolved live findings and remaining P0/P1 gates.

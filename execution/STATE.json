@@ -3,7 +3,7 @@
   "specStatus": "FROZEN",
   "project": "agentproof-forge",
   "currentStage": "STAGE_2_DEVELOPMENT",
-  "activeMilestone": "DEVELOPMENT_3_3_BROWSER_AND_R1_GATES",
+  "activeMilestone": "R1_LIVE_PENDING_POST_UPGRADE_USAGE",
   "status": "BLOCKED",
   "completedMilestones": [
     "M1.3",
@@ -399,7 +399,8 @@
       "workflowBinding": "PASS",
       "transitionAttempted": false
     },
-    "resumeCheck": "2026-12-16T05:44:50.348Z"
+    "resumeCheck": "2026-12-16T05:44:50.348Z",
+    "browserObservations": "evidence/r1-live/operator-ui.json"
   },
   "historicalDeployment320": {
     "environment": "development",
@@ -455,5 +456,34 @@
     "isolationEvidence": "evidence/live-tests/t16/",
     "operatorUiEvidence": "evidence/live-tests/development/operator-ui-2026-12-15.json",
     "scope": "Historical development 3.2.0 only. R1 has no live acceptance credit."
+  },
+  "r1LiveWindow": {
+    "baseline": "ba9eecf0dfc2",
+    "developmentVersion": "3.3.0",
+    "authorization": "CONDITIONAL_ON_VERIFIED_POST_UPGRADE_COST",
+    "status": "BLOCKED",
+    "startedAt": null,
+    "limits": {
+      "minutes": 30,
+      "parents": 2,
+      "children": 6,
+      "toolCallsIncludingRetries": 60
+    },
+    "liveCalls": 0,
+    "parentsCreated": 0,
+    "childrenCreated": 0,
+    "projects": [
+      "APTEST",
+      "APISO"
+    ],
+    "findings": {
+      "AP-R01": "BLOCKED",
+      "AP-R02": "BLOCKED",
+      "AP-R03": "BLOCKED",
+      "AP-R04": "BLOCKED",
+      "AP-R05": "BLOCKED"
+    },
+    "evidence": "evidence/r1-live/",
+    "localRehearsals": 3
   }
 }

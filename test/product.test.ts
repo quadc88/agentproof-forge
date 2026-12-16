@@ -1652,3 +1652,127 @@ test('Level 2 validates the escalated run after a lost response before accepting
     rmSync(dir, { recursive: true, force: true })
   }
 }, 15000)
+
+// Local rehearsal of the APTEST role split. No production-only test hooks.
+test.each(['recover', 'amend', 'move'])(
+  'R1 local rehearsal · browse-only builder leaves recoverable work before %s',
+  async (action) => {
+    await configure(
+      {
+        ...config,
+        expectedVersion: 1,
+        idempotencyKey: 'role-split',
+        verifierAccountIds: ['b'],
+      },
+      A,
+    )
+    const { contractVersion, contractHash } = await lock()
+    denied = [
+      'EDIT_ISSUES',
+      'TRANSITION_ISSUES',
+      'ADMINISTER_PROJECTS',
+      'CREATE_ISSUES',
+    ]
+    const { activeLease } = await claim('builder', B)
+    const failed = {
+      contractVersion,
+      contractHash,
+      leaseId: activeLease.leaseId,
+      idempotencyKey: 'b-failure',
+      repoId: 'local',
+      runId: 'b-run',
+      changedFilesJson: '["shipping.ts"]',
+      testCommand: 'npm test',
+      gitCommitSha: 'a'.repeat(40),
+      exitCode: 1,
+      testsPassed: 0,
+      testsFailed: 1,
+      testsSkipped: 0,
+      logSha256: '1'.repeat(64),
+      testOutputExcerpt: '1 failed',
+      requirementProofsJson: JSON.stringify([
+        {
+          reqId: 'REQ-1',
+          note: 'Negative price did not produce the expected error.',
+        },
+      ]),
+    }
+    const first = await call(4, failed, B)
+    expect(await call(4, failed, B)).toEqual(first)
+    const status = await call(1, {}, B)
+    expect(status).toMatchObject({
+      gateStatus: 'BLOCKED',
+      remediationAttempts: 1,
+      outbox: [{ status: 'FAILED_RECOVERABLE', lastError: 'CREATE_ISSUES' }],
+    })
+    await expect(call(6, { idempotencyKey: 'b-recover' }, B)).rejects.toThrow(
+      'CREATE_ISSUES',
+    )
+    expect(createCount).toBe(0)
+    denied = []
+    if (action === 'recover') {
+      const original = request.getMockImplementation()!
+      request.mockImplementation(async (path, opts) =>
+        path.endsWith('/issue')
+          ? {
+              ok: true,
+              json: async () => ({ key: 'AP-' + (++createCount + 1) }),
+            }
+          : original(path, opts),
+      )
+      const key = { idempotencyKey: 'a-recover' }
+      const receipt = await call(6, key)
+      expect(await call(6, key)).toEqual(receipt)
+      expect((await call(1)).outbox).toMatchObject([
+        { status: 'CREATED', subTaskKey: 'AP-2' },
+      ])
+      expect(createCount).toBe(1)
+      expect((await validate(event)).result).toBe(false)
+      return
+    }
+    if (action === 'amend') {
+      const race = await Promise.allSettled(
+        ['first', 'second'].map((idempotencyKey) =>
+          call(0, { idempotencyKey, expectedVersion: status.version }),
+        ),
+      )
+      expect(race.filter((r) => r.status === 'fulfilled')).toHaveLength(1)
+      const losing = race.find((r) => r.status === 'rejected')
+      expect(losing?.reason.code).toBe('CONCURRENT_STATE_CONFLICT')
+      const winner = race.findIndex((r) => r.status === 'fulfilled')
+      const replay = await call(0, {
+        idempotencyKey: winner ? 'second' : 'first',
+        expectedVersion: status.version,
+      })
+      expect(replay.contractVersion).toBe(2)
+      expect(await call(1)).toMatchObject({
+        outbox: [],
+        remediationAttempts: 0,
+        gateStatus: 'BLOCKED',
+      })
+      const state = await store.state('10')
+      expect(
+        (await store.cache(state!.archiveHead!))?.responseJson,
+      ).toMatchObject({ outbox: [{ status: 'FAILED_RECOVERABLE' }] })
+    } else {
+      await call(3, {
+        action: 'CLAIM',
+        role: 'builder',
+        idempotencyKey: 'before-move',
+      })
+      project = '30'
+      const moved = await call(1)
+      expect(moved).toMatchObject({
+        projectId: '30',
+        outbox: [],
+        contractDrift: true,
+        contract: { requirements: [] },
+        gateStatus: 'BLOCKED',
+      })
+      expect(moved.activeLease).toBeFalsy()
+      expect(moved.latestRun).toBeUndefined()
+      await call(6, { idempotencyKey: 'after-move' })
+    }
+    expect(createCount).toBe(0)
+  },
+)
