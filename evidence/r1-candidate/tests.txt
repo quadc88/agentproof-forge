@@ -1,0 +1,37 @@
+
+  static/copy/bundle.js  94.7kb
+
+⚡ Done in 12ms
+
+  static/copy/bundle.js  94.7kb
+
+⚡ Done in 11ms
+
+> agentproof-forge@0.0.1 build
+> tsc && esbuild src/copy.ts --bundle --minify --outfile=static/copy/bundle.js
+
+
+> agentproof-forge@0.0.1 build
+> tsc && esbuild src/copy.ts --bundle --minify --outfile=static/copy/bundle.js
+
+Bound: False checked delta: ['dist/mcpActions.js', 'dist/services/dispatcher.js', 'dist/services/r1Pins.js', 'dist/services/r1Window.js', 'src/mcpActions.ts', 'src/services/dispatcher.ts', 'src/services/r1Pins.ts', 'src/services/r1Window.ts']
+<repo>/dist/r1-5j0hyu1o
+
+> agentproof-forge@0.0.1 typecheck
+> tsc --noEmit
+
+
+> agentproof-forge@0.0.1 test
+> vitest run --dir test -t AP-R0[1-5]|R1 consolidation|R1 local rehearsal|fails closed before commit|unbound issue|P one durable|Q exact collision|Q occupied marker
+
+
+ RUN  v5.1.2 <repo>/dist/tmpvr7rvpf5
+
+
+ Test Files  2 passed (2)
+      Tests  48 passed | 30 skipped (78)
+   Start at  14:40:39
+   Duration  511ms (transform 56%, tests 22%, import 21%, worker 1%)
+
+305660561cfa714b1437396d97b8342f75626271c98072b42aba092543dc0a4f  <repo>/dist/r1-5j0hyu1o/clean.json
+7c1a9c28712cbbefa8e8ad69099dd4878ae3b68a50575e9a396592e2eb7a9185  <repo>/dist/r1-5j0hyu1o/instrumented.json

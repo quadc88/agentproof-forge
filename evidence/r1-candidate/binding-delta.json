@@ -1,0 +1,10 @@
+{
+  "synthetic": true,
+  "changedFiles": {
+    "clean": [],
+    "instrumented": [
+      "dist/services/r1Pins.js",
+      "src/services/r1Pins.ts"
+    ]
+  }
+}

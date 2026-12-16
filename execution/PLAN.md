@@ -50,3 +50,5 @@ Bounded authorization received for APTEST and APISO. [Window status and control 
 Window closed at 60 calls. [Live results](../evidence/r1-live/window-20261216/README.md) supersede the pending cost gate. No further live authority.
 
 Browser consolidation on 2026-12-16 supersedes earlier blank-panel and copy checks. [Release checklist](HANDOFF.md) and [remaining live assertions](R1-REMAINING.md) govern further work. The proposed budget is unapproved.
+
+[Development instrumentation](R1-CANDIDATE.md) compiled locally with an unbound review build and an independently staged clean restoration. The accepted preparation plan grants no live operations pending actual implementation review, fresh cost checks and authorization.
