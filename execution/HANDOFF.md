@@ -1,21 +1,15 @@
-# AgentProof development handoff · 2026-12-15
+# AgentProof R1 · Independent re-review handoff
 
-Development 3.2.0 is installed on one-atlas-vrjv.atlassian.net. Both identities and stored policy v3 were verified. [Live results and evidence index](../evidence/live-tests/development/README.md) cover Level 1, independent approval, role denial, concurrency, drift, demo isolation, exports and workflow transitions. APTEST-3 and APTEST-4 are Done with E2. APTEST-5 remains demo-only in Backlog. APTEST-6 through APTEST-11 are the existing remediation subtasks. B lacks comment and closure privileges. The nonblocking failures are expected and must remain visible.
+**Stop at independent re-review.** The reviewer requested changes on `4227e9a4cc8b8cce2e03fb4add6bb9aeb79d175a`. Review branch `engineering/review-remediation-r1` contains local corrections for all five reproduced findings. No R1 deployment or live validation occurred. The existing development installation remains 3.2.0.
 
-## T-16 complete
+Start with [the remediation decisions](R1.md), [failure and regression evidence](../evidence/review-r1/README.md) and [the frozen acceptance matrix](../specs/ACCEPTANCE.md). Compare the baseline with the review branch. Run `npm run typecheck`, `npm run build`, `npm test`, `node --test scripts/oauth/policy.test.mjs` and the offline replay commands in [REVIEW.md](REVIEW.md). Do not execute live scripts. Read [the Level 2 proposal](LEVEL2.md) only.
 
-[Restricted project evidence](../evidence/live-tests/t16/README.md) confirms A can read the stored APISO-1 contract. B received exactly the expected browse denial on four requests. Scheme 10104 is exclusive to APISO. Keep this fixture isolated and preserve both independent sessions. No APTEST settings changed.
+The local suite passed 96 application and nine OAuth policy tests. Offline evidence checks validate historical observations only. Standalone SDK validation still rejects app.rovo. Offline CLI lint failed at credential storage. Keep T-19, P-01, P-06a, live R1 verification and remaining P1 checks BLOCKED. The archived 3.2.0 approval and denial results remain intact.
 
-## Independent review
+## Consolidated operator checklist
 
-The [review brief](REVIEW.md) maps the frozen requirements to the evidence. The [UI/UX sprint intake](UI-UX.md) tracks the discrepancy between successful remediation creation and subtasks still in Backlog. No permissions were changed to close them. The two additional local panel tests reconstruct archived rows with a simulated bridge. They do not verify the live rendering.
+- Obtain independent decisions for AP-R01 through AP-R05, including any new blockers. This is the current gate. No release or Level 2 decision is requested.
+- When browser checks are authorized and free headroom is confirmed, verify the three requirement rows and both private clipboard copies on APTEST-3 and APTEST-5, plus the demo panel watermark. Preserve [previous observations](../evidence/live-tests/development/operator-ui-2026-12-15.json). Never send clipboard contents or credentials.
+- Before any subsequent live R1 work, confirm actual and forecast charges, free headroom, billing settings and metric refresh if available. Authorize a separate bounded development validation scope and disposable fixtures. Keep APTEST, APISO, the existing installation and original live archive unchanged in this round. The future checks should cover authenticated lint and SDK compatibility, archive conflict rollback, truthful Jira candidate fields, move isolation, interrupted jobs, and earlier unresolved remediation blocking Done after E2. Defer distribution prerequisites to Stage 3 under SEQ-02.
 
-## Remaining browser check
-
-The [operator observations](../evidence/live-tests/development/operator-ui-2026-12-15.json) confirm the formal E2 badge, Jira statuses, Control Tower, persisted policy and visible subtasks. On [APTEST-3](https://one-atlas-vrjv.atlassian.net/browse/APTEST-3) and [APTEST-5](https://one-atlas-vrjv.atlassian.net/browse/APTEST-5), open AgentProof. Check REQ-1 through REQ-3 for builder evidence and PASS reviews. Verify the demo-only panel warning on APTEST-5. Copy each record and paste privately, checking the formal title and non-authoritative demo watermark. Report only missing rows, warning visibility and whether each copy succeeded or needed a fallback. Do not send the clipboard contents.
-
-## Engineering resume
-
-Run the offline evidence checks documented in README. Preserve all fixtures and existing reports. Do not repeat successful OAuth, live delivery, provisioning or T-16. Earlier snapshots include consent failures and E1-only checks. The later acceptance and isolation archives supersede them.
-
-T-19 remains BLOCKED because the installed standalone SDK rejects app.rovo. P-01 and P-06a remain blocked under the recorded development exceptions. The 10:07 MYT operator reading predates these tests. Neither post-run charges nor the billing settings or refresh timestamp have been confirmed. Check free headroom before any additional live testing. Level 2, production, Sharing, Marketplace and paid operations remain unauthorized.
+No repeated login, approval weakening or administrative substitution is needed for this review. The [UI/UX sprint intake](UI-UX.md) remains open. Production, Sharing, Marketplace, paid activity and Level 2 execution remain disabled.

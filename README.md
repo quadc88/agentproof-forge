@@ -1,5 +1,7 @@
 # AgentProof
 
+[Independent review remediation R1](execution/R1.md) is local to the remediation branch. The [handoff](execution/HANDOFF.md) distinguishes regression evidence from historical development 3.2.0 results.
+
 AgentProof tracks delivery evidence for Jira issues and checks independent verification before Done. Forge stores the authoritative contract, leases, runs, approvals and remediation state. The Jira property is a display projection. The validator never reads it. E1 is builder-reported. E2 records independent reproduction by a different authenticated reviewer. Neither proves external execution cryptographically. Demo verification cannot unlock Done.
 
 ## Local verification

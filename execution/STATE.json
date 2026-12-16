@@ -68,7 +68,7 @@
       "scope": "Development integration allowed with canonical app.rovo. Require authenticated validation and actual platform verification. Keep standalone SDK test BLOCKED."
     }
   ],
-  "lastUpdated": "2026-12-16T08:38:11+08:00",
+  "lastUpdated": "2026-12-16T08:40:22+08:00",
   "milestones": {
     "M1.1": "BLOCKED",
     "M1.2": "BLOCKED",
@@ -265,8 +265,8 @@
     "scope": "Historical development 3.2.0 only. R1 has no live acceptance credit."
   },
   "reviewPreparation": {
-    "status": "PREPARED_FOR_INDEPENDENT_REVIEW",
-    "brief": "execution/REVIEW.md",
+    "status": "READY_FOR_R1_RE_REVIEW",
+    "brief": "execution/R1.md",
     "bundle": "python3 scripts/review-bundle.py",
     "reviewed": true,
     "releaseAuthorized": false,
@@ -308,6 +308,10 @@
     "evidence": "evidence/review-r1/",
     "deployed": false,
     "independentReReview": "PENDING",
-    "level2Executed": false
+    "level2Executed": false,
+    "implementationCommit": "761c04d",
+    "handoff": "execution/HANDOFF.md",
+    "proposal": "execution/LEVEL2.md",
+    "credentialReview": "execution/R1.md"
   }
 }
