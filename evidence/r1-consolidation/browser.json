@@ -1,0 +1,33 @@
+{
+  "observedApproximately": "2026-12-16T14:16:00+08:00",
+  "environment": "development",
+  "version": "3.3.0",
+  "source": "Operator browser observations and reported independent inspection of both actual clipboard outputs",
+  "priorBlankPanel": "No longer reproducible. Cause unconfirmed.",
+  "APTEST-3": {
+    "rendered": true,
+    "trust": "E2",
+    "doneGate": "CLEAR",
+    "copyMarkdownAndJson": "PASS",
+    "reviewerAccepted": true,
+    "export": {
+      "deliveryAttempts": 2,
+      "distinctBuilderVerifier": true,
+      "contractAndCommitBound": true,
+      "passVerdicts": 3,
+      "remediationReferences": 3
+    },
+    "formalMatrixRendering": "UNVERIFIED"
+  },
+  "APTEST-5": {
+    "rendered": true,
+    "nonAuthoritativeDemoWarning": true,
+    "doneGate": "BLOCKED",
+    "visiblePassReviews": 3,
+    "copyMarkdownAndJson": "PASS",
+    "reviewerAccepted": true,
+    "export": {"trust": "LOGICAL_SEPARATION_ONLY", "nonAuthoritativeWatermark": true}
+  },
+  "roleSpecificBrowserControls": "UNVERIFIED",
+  "clipboardPayloadsArchivedHere": false
+}

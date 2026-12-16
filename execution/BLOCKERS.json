@@ -19,7 +19,7 @@
     {
       "id": "M2.7",
       "status": "BLOCKED",
-      "reason": "Operator confirmed Control Tower, E2, demo warning and blocking reasons, policy v3 and separate follow-up failures. Matrix, independent notes, private clipboard, keyboard and role-specific UI checks still require observation. APTEST-3 panel appears blank and APTEST-5 panel not expanded. No matching resolver log entries."
+      "reason": "Both panels rendered and actual exports accepted at approximately 14:16 MYT. Formal matrix and independent notes, lease and role-specific browser controls remain unverified. Keyboard and denied-copy behavior unobserved. Blank panel no longer reproducible, cause unknown."
     },
     {
       "id": "M3.2-R1",
@@ -29,7 +29,7 @@
     {
       "id": "R1-live",
       "status": "BLOCKED",
-      "reason": "60/60 calls consumed. Migration cleared. Missing unresolved earlier work at E2, UNKNOWN identity validation, move with approval, archive collision rollback and interrupted reservation recovery. See evidence/r1-live/window-20261216/README.md."
+      "reason": "Window exhausted. Earlier unresolved work at E2, wrong-parent and dispatch identity rejection, approved move and post-reconcile Jira readback, archive collision with audit retention and interrupted reservation recovery remain BLOCKED. See execution/R1-REMAINING.md."
     },
     {
       "id": "PRODUCT-COMPLETION",

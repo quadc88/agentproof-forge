@@ -1,0 +1,16 @@
+
+> agentproof-forge@0.0.1 typecheck
+> tsc --noEmit
+
+
+> agentproof-forge@0.0.1 test
+> vitest run --dir test product.test.ts -t R1 consolidation|AP-R0[1-5]
+
+
+ RUN  v5.1.2 <repository>
+
+
+ Test Files  1 passed (1)
+      Tests  29 passed | 33 skipped (62)
+   Start at  14:26:13
+   Duration  384ms (transform 47%, tests 30%, import 21%, worker 2%)

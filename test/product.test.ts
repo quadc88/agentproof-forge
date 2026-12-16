@@ -1,3 +1,4 @@
+import { fixtureControls } from './r1-controls'
 import { beforeEach, expect, test, vi } from 'vitest'
 import { parse } from 'yaml'
 import { readFileSync } from 'node:fs'
@@ -1776,3 +1777,133 @@ test.each(['recover', 'amend', 'move'])(
     expect(createCount).toBe(0)
   },
 )
+
+const rehearsal = (contractHash: string) =>
+  fixtureControls({
+    issue: '10', project: '20', contractHash, builder: 'a', verifier: 'b',
+    start: Date.now() - 1000, end: Date.now() + 300000,
+  })
+
+test.each(['parent', 'dispatch'])(
+  'R1 consolidation · E2, wrong %s, interrupted comment and approved move', async (fault) => {
+  const { delivery, vote } = await evidence()
+  const controls = rehearsal(delivery.contractHash)
+  const original = request.getMockImplementation()!
+  let candidate: any
+  let searched = false
+  request.mockImplementation(async (path, opts) => {
+    if (path.endsWith('/issue')) {
+      const state = (await store.state('10'))!
+      if (controls.suppressCreate(state, Date.now())) {
+        const fields = JSON.parse(opts.body).fields
+        candidate = {
+          id: '99', key: 'AP-9',
+          fields: { ...fields, parent: { id: fault === 'parent' ? '88' : '10' }, creator: A, issuetype: { subtask: true } },
+        }
+        if (fault === 'dispatch') candidate.fields.labels[1] = 'ap-dispatch-unrelated'
+        throw Error('Fixture suppressed before send')
+      }
+    }
+    if (searched && path.includes('/search/jql'))
+      return { ok: true, json: async () => ({ issues: [{ id: '99', key: 'AP-9' }] }) }
+    if (searched && path.includes('/issue/99?'))
+      return { ok: true, json: async () => candidate }
+    return original(path, opts)
+  })
+  await call(4, { ...delivery, exitCode: 1 })
+  expect(candidate.fields.labels).toHaveLength(2)
+  const { activeLease } = await call(3, {
+    action: 'CLAIM', role: 'builder', idempotencyKey: 'next',
+  })
+  await call(4, {
+    ...delivery, leaseId: activeLease.leaseId, runId: 'second', idempotencyKey: 'fixed',
+  })
+  denied = ['CREATE_ISSUES', 'ADMINISTER_PROJECTS', 'EDIT_ISSUES', 'TRANSITION_ISSUES']
+  const verifier = await claim('verifier', B)
+  const params = { ...vote, runNumber: 2, runId: 'second', leaseId: verifier.activeLease.leaseId }
+  const wrapped = {
+    ...store,
+    async commit(change: Parameters<typeof store.commit>[0]) {
+      await store.commit(change)
+      if (change.state && controls.interruptComment(change.state, Date.now()))
+        throw Error('Fixture interrupted after commit')
+    },
+  }
+  const receipt = await operate(operations[5], { ...params, issueKeyOrId: '10' }, B, wrapped)
+  expect(await call(5, params, B)).toEqual(receipt)
+  denied = []
+  const reserved = (await store.state('10'))!
+  expect(controls.interruptComment(reserved, Date.now())).toBe(true)
+  for (const override of [{ issueId: '11' }, { projectId: '21' }, { requiresRelock: true }])
+    expect(controls.interruptComment({ ...reserved, ...override }, Date.now())).toBe(false)
+  expect(controls.interruptComment(reserved, Date.now() + 3600000)).toBe(false)
+  expect(await call(1)).toMatchObject({
+    trustLevel: 'E2', gateStatus: 'BLOCKED', outbox: [{ status: 'UNKNOWN', runNumber: 1 }],
+  })
+  expect((await validate(event)).result).toBe(false)
+  await expect(call(7)).rejects.toThrow('RECORD_UNAVAILABLE')
+  searched = true
+  const clock = vi.spyOn(Date, 'now').mockReturnValue(reserved.sideEffectOutbox[0].reservedAt! + 121000)
+  try {
+    await call(6, { idempotencyKey: 'expire-and-check' })
+    const recovered = (await store.state('10'))!
+    expect(recovered.outbox[0]).toMatchObject({
+      status: 'MANUAL_RECOVERY_REQUIRED', lastError: 'UNVERIFIED_CANDIDATE', matchedKeys: ['AP-9'],
+    })
+    expect(recovered.sideEffectOutbox[0]).toMatchObject({
+      actorAccountId: 'b', status: 'FAILED_NONBLOCKING', lastError: 'UNKNOWN_AFTER_INTERRUPTION',
+    })
+    expect(recovered.activeApproval?.verifierAccountId).toBe('b')
+    project = '21'
+    expect(await call(1)).toMatchObject({ trustLevel: 'NONE', contractDrift: true, outbox: [] })
+    expect((await store.state('10'))!.activeApproval).toBeNull()
+    expect((await validate(event)).result).toBe(false)
+    await call(6, { idempotencyKey: 'destination' })
+    expect(request.mock.calls.filter(([p]) => p.endsWith('/comment'))).toHaveLength(0)
+    expect(request.mock.calls.filter(([p]) => p.endsWith('/issue'))).toHaveLength(1)
+  } finally {
+    clock.mockRestore()
+  }
+})
+
+test('R1 consolidation · occupied retirement slot survives rollback and version advance', async () => {
+  const { delivery } = await evidence()
+  const original = request.getMockImplementation()!
+  const controls = rehearsal(delivery.contractHash)
+  let fields: any
+  request.mockImplementation(async (path, opts) => {
+    if (path.endsWith('/issue') && controls.suppressCreate((await store.state('10'))!, Date.now())) {
+      fields = JSON.parse(opts.body).fields
+      fields.creator = A
+      fields.issuetype = { subtask: true }
+      fields.labels[1] = 'ap-dispatch-unrelated'
+      throw Error('Fixture suppressed before send')
+    }
+    if (path.includes('/search/jql'))
+      return { ok: true, json: async () => ({ issues: [{ id: '98', key: 'AP-8' }] }) }
+    if (path.includes('/issue/98?'))
+      return { ok: true, json: async () => ({ id: '98', key: 'AP-8', fields }) }
+    return original(path, opts)
+  })
+  await call(4, { ...delivery, exitCode: 1 })
+  const before = (await store.state('10'))!
+  expect(before.outbox[0].status).toBe('UNKNOWN')
+  const key = controls.collisionKey(before, Date.now(), before.version)
+  expect(() => controls.collisionKey(before, Date.now(), before.version + 1)).toThrow()
+  expect(() => controls.collisionKey({ ...before, issueId: '11' }, Date.now(), before.version)).toThrow()
+  const marker = { requestHash: 'occupied' }
+  rows.set('ap-idempotency' + key, marker)
+  const snapshot = structuredClone(rows)
+  await expect(call(0, { expectedVersion: before.version, idempotencyKey: 'conflict' }))
+    .rejects.toThrow('CONCURRENT_STATE_CONFLICT')
+  expect(rows).toEqual(snapshot)
+  await call(6, { idempotencyKey: 'advance' })
+  const advanced = (await store.state('10'))!
+  expect(advanced.outbox[0].lastError).toBe('UNVERIFIED_CANDIDATE')
+  await call(0, { expectedVersion: advanced.version, idempotencyKey: 'amended' })
+  const after = (await store.state('10'))!
+  expect(after.archiveHead).not.toBe(key)
+  expect(rows.get('ap-idempotency' + key)).toEqual(marker)
+  expect((await store.cache(after.archiveHead!))!.responseJson.outbox).toEqual(advanced.outbox)
+  expect(after.outbox).toEqual([])
+})
