@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import ForgeReconciler, {
   Stack,
+  Link,
   Button,
   Text,
   Heading,
@@ -10,10 +11,24 @@ import ForgeReconciler, {
   Inline,
   Label,
 } from '@forge/react'
+import { lifecycle, words } from './display'
 import type { State, Run } from './types/protocol'
 import { useData } from './useData'
 type Status = State & {
   latestRun?: Run
+  history?: {
+    number: number
+    version: number
+    sha: string
+    failed: number
+    passed: number
+    review?: string[]
+    findings: string[]
+  }[]
+  jira?: Record<string, { name: string; done: boolean }>
+  gateStatus: string
+  blockingReasons: string[]
+  canTransition: boolean
   canReview: boolean
   trustLevel: string
   contractDrift: boolean
@@ -113,15 +128,32 @@ function Review({
 }
 function Panel() {
   const { data: s, busy, error, refresh } = useData<Status>('status')
-  const run = s?.latestRun
+  const run =
+    s?.latestRun?.contractVersion === s?.contract.version
+      ? s?.latestRun
+      : undefined
+  const demo = s?.protectionMode === 'DEMO_SANDBOX'
+  const created =
+    s?.outbox.filter((o) => o.status === 'CREATED' && o.subTaskKey).length ?? 0
+  const requirements = s?.contract.requirements ?? []
+  const covered = requirements.filter((r) =>
+    run?.requirementProofs?.some((p) => p.reqId === r.reqId),
+  ).length
+  const passed = requirements.filter((r) =>
+    run?.verdict?.verdicts.some(
+      (v) => v.reqId === r.reqId && v.status === 'PASS',
+    ),
+  ).length
   return (
     <Stack space="space.150">
       <Button isDisabled={busy} onClick={() => refresh()}>
-        Refresh evidence
+        {busy ? 'Checking access and evidence…' : 'Refresh evidence'}
       </Button>
       {error && (
         <Text>
-          {error === 'UNINITIALIZED' ? 'No acceptance contract yet.' : error}
+          {error === 'UNINITIALIZED'
+            ? 'No acceptance contract yet.'
+            : words(error)}
         </Text>
       )}
       {s && (
@@ -136,9 +168,17 @@ function Panel() {
                     : 'inprogress'
               }
             >
-              {s.lifecycleState}
+              {lifecycle(s.lifecycleState)}
             </Lozenge>
-            <Text>{s.trustLevel}</Text>
+            <Text>
+              {demo
+                ? 'DEMO · Non-authoritative'
+                : s.trustLevel === 'E2'
+                  ? 'E2 · Independently reproduced'
+                  : s.trustLevel === 'E1'
+                    ? 'E1 · Builder reported'
+                    : 'No current evidence'}
+            </Text>
           </Inline>
           {s.protectionMode === 'DEMO_SANDBOX' && (
             <Text>Demo only. This issue cannot unlock Done.</Text>
@@ -148,9 +188,28 @@ function Panel() {
               Requirements changed. Lock a new contract before review.
             </Text>
           )}
+          <Heading size="small">
+            Done gate ·{' '}
+            {s.gateStatus === 'CLEAR'
+              ? 'Clear at last check'
+              : s.gateStatus === 'BLOCKED'
+                ? 'Blocked'
+                : 'Unavailable'}
+          </Heading>
+          {s.blockingReasons?.map((reason) => (
+            <Text key={reason}>{reason}</Text>
+          ))}
+          <Text>
+            {s.canTransition
+              ? 'Jira transition permission present.'
+              : 'Jira transition permission not confirmed.'}{' '}
+            E2 is evidence only. Jira checks permissions, edits and workflow
+            rules again at transition.
+          </Text>
           <Text>{s.untrustedContentNotice}</Text>
           <Heading size="small">
-            Contract v{s.contract.version} · Run {s.latestRunNumber}
+            Contract v{s.contract.version} ·{' '}
+            {run ? 'Run ' + run.runNumber : 'Awaiting delivery'}
           </Heading>
           {run && (
             <Text>
@@ -158,7 +217,13 @@ function Panel() {
               {run.testsFailed} failed · {run.testsSkipped} skipped
             </Text>
           )}
-          {s.contract.requirements.map((r) => (
+          <Heading size="small">Requirement coverage</Heading>
+          <Text>
+            {covered} of {requirements.length} reported · {passed} of{' '}
+            {requirements.length} passed{' '}
+            {demo ? 'demo review' : 'independent review'}
+          </Text>
+          {requirements.map((r) => (
             <Stack key={r.reqId}>
               <Text>
                 {r.reqId} · {r.description}
@@ -177,6 +242,9 @@ function Panel() {
                     ?.status) ||
                   'Pending'}
               </Text>
+              <Text>
+                {run?.verdict?.verdicts.find((v) => v.reqId === r.reqId)?.note}
+              </Text>
             </Stack>
           ))}
           <Text>
@@ -187,15 +255,66 @@ function Panel() {
                 new Date(s.activeLease.expiresAt).toISOString()
               : 'None'}
           </Text>
-          <Text>Remediations · {s.outbox.length}</Text>
-          {s.outbox.map((o) => (
-            <Text key={o.remediationId}>
-              {o.reqId} · {o.status} {o.subTaskKey} {o.lastError}
-            </Text>
+          <Heading size="small">
+            Recent attempts · latest 10 in this project
+          </Heading>
+          {s.history?.map((h) => (
+            <Stack key={h.number}>
+              <Text>
+                Run {h.number} · v{h.version} · {h.sha.slice(0, 10)} ·{' '}
+                {h.passed} passed · {h.failed} failed
+              </Text>
+              <Text>
+                {h.review?.join(' · ') || 'No verdict'} {h.findings.join(' · ')}
+              </Text>
+            </Stack>
           ))}
+          <Heading size="small">Remediation</Heading>
+          <Text>
+            Pending Jira creation · {s.outbox.length - created} · Created ·{' '}
+            {created}
+          </Text>
+          {created > 0 && (
+            <Text>
+              Creation does not mean closure. Status checked for up to six
+              recent subtasks.
+            </Text>
+          )}
+          {s.outbox.map((o) => {
+            const key = o.subTaskKey,
+              j = key ? s.jira?.[key] : undefined
+            return (
+              <Stack key={o.remediationId}>
+                <Text>
+                  {o.reqId} · {words(o.status)} {o.lastError}
+                </Text>
+                {key && (
+                  <Inline space="space.100">
+                    {j ? (
+                      <Link href={'/browse/' + key}>{key}</Link>
+                    ) : (
+                      <Text>{key}</Text>
+                    )}
+                    <Text>
+                      {j
+                        ? j.name +
+                          (j.done ? ' · Done category' : ' · Still open')
+                        : 'Status unavailable'}
+                    </Text>
+                  </Inline>
+                )}
+              </Stack>
+            )
+          })}
           {s.sideEffectOutbox.map((j, i) => (
             <Text key={i}>
-              {j.kind} · {j.status}
+              {j.kind === 'CLOSE_SUBTASK'
+                ? 'Close Jira subtask'
+                : words(j.kind)}{' '}
+              ·{' '}
+              {j.status === 'FAILED_NONBLOCKING'
+                ? 'Failed. Check Jira manually. This does not revoke approval.'
+                : words(j.status)}
             </Text>
           ))}
           {s.canReview && !s.contractDrift && run && (
@@ -209,7 +328,21 @@ function Panel() {
           {!s.contractDrift &&
             ['VERIFIED_READY_FOR_DONE', 'DEMO_LOGICAL_VERIFIED'].includes(
               s.lifecycleState,
-            ) && <Frame resource="copy" />}
+            ) &&
+            (demo || s.gateStatus === 'CLEAR') && (
+              <Stack>
+                <Heading size="small">
+                  {demo
+                    ? 'Demo record · Non-authoritative'
+                    : 'Acceptance record'}
+                </Heading>
+                <Text>
+                  Markdown with JSON · Commit, review history and remediation
+                  trace. Access is checked again before copying.
+                </Text>
+                <Frame resource="copy" />
+              </Stack>
+            )}
         </Stack>
       )}
     </Stack>

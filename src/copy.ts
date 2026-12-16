@@ -16,7 +16,7 @@ button.onclick = async () => {
     } catch {
       area.hidden = false
       area.select()
-      if (!document.execCommand('copy')) {
+      if (!document.execCommand?.('copy')) {
         output.value = 'Press Ctrl+C or ⌘C to copy.'
         return
       }

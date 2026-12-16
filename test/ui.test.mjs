@@ -9,7 +9,7 @@ vi.mock('@forge/bridge', () => ({ invoke }))
 vi.mock('@forge/react', () => ({
   default: { render: (element) => render.push(element) },
   ...Object.fromEntries(
-    'Stack Button Text Heading Textfield Label Checkbox Lozenge Frame Inline'
+    'Stack Button Text Heading Textfield Label Checkbox Lozenge Frame Inline Link'
       .split(' ')
       .map((k) => [k, k]),
   ),
@@ -115,6 +115,7 @@ test.each(['strict', 'demo'])(
       protectionMode: mode === 'demo' ? 'DEMO_SANDBOX' : 'STRICT_AUTHENTICATED',
       lifecycleState:
         mode === 'demo' ? 'DEMO_LOGICAL_VERIFIED' : 'VERIFIED_READY_FOR_DONE',
+      gateStatus: mode === 'demo' ? 'BLOCKED' : 'CLEAR',
       trustLevel: mode === 'demo' ? 'LOGICAL_SEPARATION_ONLY' : 'E2',
       outbox: json.trace,
       sideEffectOutbox: [],
@@ -138,3 +139,31 @@ test.each(['strict', 'demo'])(
     expect(view.root.findAllByType('Textfield')).toHaveLength(0)
   },
 )
+test('creation, closure, permission and E2 remain distinct', async () => {
+  const view = await mount(1, {
+    contract: { requirements: [], version: 2 },
+    lifecycleState: 'VERIFIED_READY_FOR_DONE',
+    trustLevel: 'E2',
+    gateStatus: 'BLOCKED',
+    blockingReasons: ['Earlier dispatch unresolved'],
+    outbox: ['AP-2', 'AP-3'].map((k) => ({
+      remediationId: k,
+      subTaskKey: k,
+      status: 'CREATED',
+    })),
+    jira: { 'AP-2': { name: 'Backlog', done: false } },
+    sideEffectOutbox: [{ kind: 'CLOSE_SUBTASK', status: 'FAILED_NONBLOCKING' }],
+  })
+  const text = JSON.stringify(view.toJSON())
+  for (const phrase of [
+    'E2',
+    'Earlier dispatch unresolved',
+    'Status unavailable',
+    'Still open',
+    'Check Jira manually',
+    'permission not confirmed',
+  ])
+    expect(text).toContain(phrase)
+  expect(view.root.findByType('Link').props.href).toBe('/browse/AP-2')
+  expect(view.root.findAllByType('Frame')).toHaveLength(0)
+})

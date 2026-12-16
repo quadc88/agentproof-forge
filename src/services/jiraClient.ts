@@ -212,3 +212,28 @@ export async function projectStatus(
       },
     )
 }
+
+// A missing or inaccessible child says nothing about closure.
+export async function childStatus(parent: Issue, key: string) {
+  if (!/^[A-Z][A-Z0-9_]*-[1-9]\d*$/.test(key)) return
+  try {
+    const child = await get(
+      route`/rest/api/3/issue/${key}?fields=project,parent,issuetype,status`,
+    )
+    const f = child.fields
+    if (
+      child.key === key &&
+      f.project.id === parent.projectId &&
+      f.parent.id === parent.issueId &&
+      f.issuetype.subtask === true &&
+      typeof f.status.name === 'string' &&
+      typeof f.status.statusCategory.key === 'string'
+    )
+      return {
+        name: f.status.name,
+        done: f.status.statusCategory.key === 'done',
+      }
+  } catch {
+    return
+  }
+}

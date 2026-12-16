@@ -8,9 +8,10 @@ import {
   safeText,
 } from './core/guards'
 import { lock, resolveMove, submit, verdict } from './core/stateMachine'
-import { record } from './core/recordBuilder'
+import { record, gateAllows } from './core/recordBuilder'
 import { store, type Reply, type Repository } from './services/entityStore'
 import {
+  childStatus,
   resolveAccess,
   projectStatus,
   projectAccess,
@@ -122,6 +123,33 @@ function proofs(p: Input, vote: boolean) {
     },
   )
 }
+function preview(
+  s: State,
+  issue: Parameters<typeof gateAllows>[1],
+  description: unknown,
+) {
+  const allowed = gateAllows(s, issue, description, {})
+  const blockingReasons: string[] = []
+  if (!allowed) {
+    if (s.protectionMode === 'DEMO_SANDBOX')
+      blockingReasons.push('Demo evidence cannot authorize Done.')
+    if (
+      s.requiresRelock ||
+      (s.contract.derivedFromDescription &&
+        digest(description) !== s.contract.sourceDescriptionHash)
+    )
+      blockingReasons.push('Lock the current requirements and verify again.')
+    if (!s.activeApproval)
+      blockingReasons.push('Independent E2 approval is missing.')
+    if (s.outbox.some((o) => o.status !== 'CREATED' || !o.subTaskKey))
+      blockingReasons.push('Remediation creation is unresolved in this cycle.')
+    if (!blockingReasons.length)
+      blockingReasons.push(
+        'Approval or remediation does not match the current issue, contract and delivery.',
+      )
+  }
+  return { gateStatus: allowed ? 'CLEAR' : 'BLOCKED', blockingReasons }
+}
 function status(
   s: State,
   latest: Run | undefined,
@@ -150,13 +178,14 @@ function status(
           ? s.activeLease.leaseId
           : undefined,
     },
+    latestRunNumber: s.latestRunNumber,
     latestRun: latest,
     trustLevel:
       s.activeApproval && !drift
         ? 'E2'
         : s.demoVerification
           ? 'LOGICAL_SEPARATION_ONLY'
-          : latest
+          : latest?.contractVersion === s.contract.version && !drift
             ? 'E1'
             : 'NONE',
     outbox: s.outbox.map(({ dispatchId, dispatchedBy, ...visible }) => visible),
@@ -225,7 +254,19 @@ export async function listProject(
           lifecycleState: s.lifecycleState,
           mode: s.protectionMode,
           leased: !!s.activeLease && s.activeLease.expiresAt >= access.now,
-          open: s.outbox.filter((o) => o.status !== 'CREATED').length,
+          open: s.outbox.filter((o) => o.status !== 'CREATED' || !o.subTaskKey)
+            .length,
+          ...(board
+            ? {
+                ...preview(s, issue, description),
+                created: s.outbox.filter(
+                  (o) => o.status === 'CREATED' && o.subTaskKey,
+                ).length,
+                failedEffects: s.sideEffectOutbox.filter(
+                  (j) => j.status === 'FAILED_NONBLOCKING',
+                ).length,
+              }
+            : {}),
         })
       } catch (err) {
         if (!(
@@ -359,8 +400,52 @@ export async function operate(
       'MISSING_RUN',
       503,
     )
-  if (op === STATUS)
+  if (op === STATUS) {
+    const history = []
+    const jira: Record<string, Awaited<ReturnType<typeof childStatus>>> = {}
+    if (panel) {
+      for (
+        let n = readLatest;
+        n > Math.max(s!.projectRunFloor ?? 0, readLatest - 10);
+        n--
+      ) {
+        const r = n === readLatest ? run : await db.run(issue.issueId, n)
+        requireThat(
+          r &&
+            r.issueId === issue.issueId &&
+            r.projectId === issue.projectId &&
+            r.runNumber === n,
+          'MISSING_RUN',
+          503,
+        )
+        history.push({
+          number: n,
+          version: r.contractVersion,
+          sha: r.gitCommitSha,
+          failed: r.testsFailed,
+          passed: r.testsPassed,
+          review: r.verdict?.verdicts.map((v) => v.status),
+          findings: r.precheckFindings,
+        })
+      }
+      await Promise.all(
+        s!.outbox
+          .filter((o) => o.status === 'CREATED' && o.subTaskKey)
+          .slice(-6)
+          .map(async (o) => {
+            jira[o.subTaskKey!] = await childStatus(issue, o.subTaskKey!)
+          }),
+      )
+      requireThat(
+        (await db.state(issue.issueId))?.version === s!.version,
+        'STALE_STATE',
+        409,
+      )
+    }
     return {
+      ...preview(s!, issue, description),
+      canTransition: x.actor.permissions.TRANSITION_ISSUES === true,
+      ...(panel ? { history, jira } : {}),
       ...status(
         s!,
         run,
@@ -379,6 +464,7 @@ export async function operate(
           s!.activeLease.expiresAt < x.now ||
           s!.activeLease.holderAccountId === accountId),
     }
+  }
   if (op === EXPORT) {
     const runs: Run[] = []
     for (let n = (s!.projectRunFloor ?? 0) + 1; n <= s!.latestRunNumber; n++) {

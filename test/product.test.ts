@@ -1381,3 +1381,59 @@ test('AP-R01/04 manual and ambiguous work stay archived across a new verified cy
   )
   expect(createCount).toBe(1)
 })
+test('panel separates gate, current issue permission and contract drift', async () => {
+  const { delivery, vote } = await evidence()
+  await call(4, delivery)
+  expect(await call(1, {}, B, true)).toMatchObject({
+    gateStatus: 'BLOCKED',
+    history: [{ number: 1 }],
+  })
+  await call(5, vote, B, true)
+  denied = ['TRANSITION_ISSUES']
+  expect(await call(1, {}, B, true)).toMatchObject({
+    trustLevel: 'E2',
+    gateStatus: 'CLEAR',
+    blockingReasons: [],
+    canTransition: false,
+  })
+  description = 'changed'
+  expect(await call(1, {}, B, true)).toMatchObject({
+    gateStatus: 'BLOCKED',
+    contractDrift: true,
+  })
+  expect((await validate(event)).result).toBe(false)
+})
+test('child status requires matching visible Jira parent and project', async () => {
+  const { childStatus } = await import('../src/services/jiraClient')
+  const issue = {
+    issueId: '10',
+    issueKey: 'AP-1',
+    projectId: '20',
+    projectKey: 'AP',
+  }
+  for (const [project, parent] of [
+    ['20', '10'],
+    ['30', '10'],
+    ['20', '11'],
+  ]) {
+    request.mockResolvedValueOnce({
+      ok: true,
+      json: async () => ({
+        key: 'AP-2',
+        fields: {
+          project: { id: project },
+          parent: { id: parent },
+          issuetype: { subtask: true },
+          status: { name: 'Backlog', statusCategory: { key: 'new' } },
+        },
+      }),
+    })
+    expect(await childStatus(issue, 'AP-2')).toEqual(
+      project === '20' && parent === '10'
+        ? { name: 'Backlog', done: false }
+        : undefined,
+    )
+  }
+  request.mockResolvedValueOnce({ status: 403 })
+  expect(await childStatus(issue, 'AP-2')).toBeUndefined()
+})

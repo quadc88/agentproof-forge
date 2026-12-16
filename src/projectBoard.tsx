@@ -1,6 +1,9 @@
 import React, { useState } from 'react'
 import ForgeReconciler, {
   Stack,
+  Link,
+  Lozenge,
+  Inline,
   Button,
   Text,
   Heading,
@@ -8,6 +11,7 @@ import ForgeReconciler, {
   Label,
   Checkbox,
 } from '@forge/react'
+import { lifecycle, words } from './display'
 import type { Config } from './types/protocol'
 import { useData } from './useData'
 type Board = {
@@ -20,6 +24,10 @@ type Board = {
     mode: string
     leased: boolean
     open: number
+    created: number
+    failedEffects: number
+    gateStatus: string
+    blockingReasons: string[]
   }[]
 }
 const keys = [
@@ -44,7 +52,9 @@ function Policy({
     <Stack space="space.100">
       <Heading size="medium">Project policy · v{c?.version ?? 0}</Heading>
       <Text>
-        Enter comma-separated Atlassian account IDs. Empty roles block access.
+        Enter comma-separated Atlassian account IDs. Separate builders and
+        verifiers for independent review. Project administrators retain policy
+        access.
       </Text>
       {keys.map((k, i) => (
         <Stack key={k}>
@@ -67,7 +77,7 @@ function Policy({
       />
       <Button
         appearance="primary"
-        isDisabled={busy}
+        isDisabled={busy || !/^([1-9]|10)$/.test(max)}
         onClick={() =>
           save({
             ...Object.fromEntries(
@@ -95,22 +105,48 @@ function BoardPage() {
     <Stack space="space.200">
       <Heading size="large">AgentProof Control Tower</Heading>
       <Button isDisabled={busy} onClick={() => refresh()}>
-        Refresh project
+        {busy ? 'Checking project access…' : 'Refresh project'}
       </Button>
-      {error && <Text>{error}</Text>}
+      {error && <Text>{words(error)}</Text>}
       {data && (
         <Stack space="space.150">
           <Text>
             First 25 visible issues · {data.items.length} tracked ·{' '}
             {data.items.filter((i) => i.leased).length} leased ·{' '}
-            {data.items.reduce((n, i) => n + i.open, 0)} open fixes
+            {data.items.reduce((n, i) => n + i.open, 0)} pending Jira creations
           </Text>
+          {!data.items.length && <Text>No tracked issues in this page.</Text>}
           {data.items.map((i) => (
-            <Text key={i.issueId}>
-              {i.issueKey} · {i.lifecycleState} · {i.mode} ·{' '}
-              {i.leased ? 'Leased' : 'No lease'} · {i.open} open fixes
-            </Text>
+            <Stack key={i.issueId} space="space.050">
+              <Inline space="space.100">
+                <Link href={'/browse/' + i.issueKey}>{i.issueKey}</Link>
+                <Lozenge
+                  appearance={i.gateStatus === 'CLEAR' ? 'success' : 'default'}
+                >
+                  {lifecycle(i.lifecycleState)}
+                </Lozenge>
+                <Text>
+                  {i.mode === 'DEMO_SANDBOX'
+                    ? 'DEMO · Non-authoritative'
+                    : i.gateStatus === 'CLEAR'
+                      ? 'E2 · Gate clear at last check'
+                      : 'Formal · Gate blocked'}{' '}
+                  · {i.leased ? 'Leased' : 'No lease'}
+                </Text>
+              </Inline>
+              {i.blockingReasons.map((r) => (
+                <Text key={r}>{r}</Text>
+              ))}
+              <Text>
+                Pending Jira creation · {i.open} · Created · {i.created} ·
+                Failed follow-up actions · {i.failedEffects}
+              </Text>
+            </Stack>
           ))}
+          <Text>
+            Open an issue for current subtask status and evidence. Creation does
+            not confirm closure.
+          </Text>
           {data.admin && (
             <Policy
               key={data.config?.version ?? 0}
