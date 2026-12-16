@@ -1,0 +1,27 @@
+{
+  "checkedAt": "2026-12-16T06:51:11.061512+00:00",
+  "reviewedRevision": "c6351095d9a7addd74f3092d5cf0c808c78abfd2",
+  "review": "CONDITIONAL_APPROVAL_FOR_BOUNDED_DEVELOPMENT_VALIDATION",
+  "source": "operator approval and local checks only",
+  "inventories": {
+    "clean": {
+      "match": true,
+      "files": 59,
+      "reviewedInventorySHA256": "305660561cfa714b1437396d97b8342f75626271c98072b42aba092543dc0a4f"
+    },
+    "instrumented": {
+      "match": true,
+      "files": 63,
+      "reviewedInventorySHA256": "7c1a9c28712cbbefa8e8ad69099dd4878ae3b68a50575e9a396592e2eb7a9185"
+    }
+  },
+  "unboundRejected": true,
+  "sessionExpiryCheck": "Both had > 45 minutes at local check. No live identity or permission assertion.",
+  "lastAvailableUsage": "2026-12-16T13:55:00+08:00",
+  "freshUsage": "MISSING",
+  "liveWindowStarted": false,
+  "liveOperations": 0,
+  "deployments": 0,
+  "fixtures": 0,
+  "controlsActive": false
+}

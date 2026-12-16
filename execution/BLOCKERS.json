@@ -44,7 +44,7 @@
     {
       "id": "R1-INSTRUMENTATION",
       "status": "BLOCKED",
-      "reason": "Actual candidate review, fresh free-tier evidence and explicit activation and restoration authorization pending. Local builds only. Development remains 3.3.0 per last evidence."
+      "reason": "Implementation review and conditional operator authorization received for c6351095d9a7. The 13:55 MYT usage snapshot predates the previous live window. Need a fresh AgentProofProbe Developer Console observation before starting. No new calls or deployment consumed."
     }
   ],
   "resolvedBlockers": [

@@ -52,3 +52,5 @@ Window closed at 60 calls. [Live results](../evidence/r1-live/window-20261216/RE
 Browser consolidation on 2026-12-16 supersedes earlier blank-panel and copy checks. [Release checklist](HANDOFF.md) and [remaining live assertions](R1-REMAINING.md) govern further work. The proposed budget is unapproved.
 
 [Development instrumentation](R1-CANDIDATE.md) compiled locally with an unbound review build and an independently staged clean restoration. The accepted preparation plan grants no live operations pending actual implementation review, fresh cost checks and authorization.
+
+The [reviewed implementation](../evidence/r1-final/prewindow.json) received conditional approval. Fresh Developer Console usage is the outstanding entry condition for the consolidated window. See [handoff](HANDOFF.md).

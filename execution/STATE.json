@@ -3,7 +3,7 @@
   "specStatus": "FROZEN",
   "project": "agentproof-forge",
   "currentStage": "STAGE_2_DEVELOPMENT",
-  "activeMilestone": "R1_INSTRUMENTATION_REVIEW",
+  "activeMilestone": "R1_AWAITING_FRESH_USAGE",
   "status": "BLOCKED",
   "completedMilestones": [
     "M1.3",
@@ -512,7 +512,7 @@
   "r1Candidate": {
     "baseline": "659e3ad61105807db98a3b98cfad536e5232f04f",
     "planDecision": "APPROVED_PREPARATION_ONLY",
-    "implementationReview": "PENDING",
+    "implementationReview": "CONDITIONAL_APPROVAL_FOR_BOUNDED_DEVELOPMENT_VALIDATION",
     "status": "BLOCKED",
     "evidence": "evidence/r1-candidate/",
     "checklist": "execution/HANDOFF.md",
@@ -527,7 +527,6 @@
     "calls": 0,
     "deployments": 0,
     "newFixtures": 0,
-    "proposedDeploymentCeiling": 2,
     "limits": {
       "minutes": 45,
       "calls": 90,
@@ -535,6 +534,11 @@
       "children": 2,
       "shutdownReserveMinutes": 8,
       "shutdownReserveCalls": 12
-    }
+    },
+    "reviewedRevision": "c6351095d9a7addd74f3092d5cf0c808c78abfd2",
+    "authorization": "GRANTED_CONDITIONAL_ON_FRESH_DEVELOPER_CONSOLE_USAGE",
+    "windowStarted": false,
+    "prewindow": "evidence/r1-final/prewindow.json",
+    "deploymentCeiling": 2
   }
 }
