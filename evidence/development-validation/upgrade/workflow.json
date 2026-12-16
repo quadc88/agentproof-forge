@@ -1,0 +1,21 @@
+{
+  "at": "2026-12-16T02:01:57.726615+00:00",
+  "permissionScheme": 10103,
+  "workflowScheme": 10203,
+  "workflow": {
+    "id": "933342e8-d8b1-47d2-ac85-f733a8563554",
+    "name": "AgentProof APTEST Gate",
+    "done": [
+      {
+        "id": "41",
+        "screen": "10434",
+        "validators": [
+          {
+            "key": "ari:cloud:ecosystem::extension/61cdba7c-53d4-4e32-b9e0-f3a98f3adf4b/3a717a44-9322-4db2-91a5-c943b37fa04c/static/probe-done",
+            "disabled": "false"
+          }
+        ]
+      }
+    ]
+  }
+}

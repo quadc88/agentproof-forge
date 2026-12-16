@@ -1,0 +1,14 @@
+{
+  "source": "Operator Developer Console inspection",
+  "observedAt": "2026-12-16T09:58:00+08:00",
+  "actualExtraUSD": 0, "forecastUSD": 0, "allVisibleChargesUSD": 0,
+  "usedAndAllowance": {
+    "functionsGBSeconds": [120.2805,200000],
+    "kvsReadGB": [0.0006,0.1],
+    "kvsWriteGB": [0.0002,0.1],
+    "logsGB": [0,1],
+    "objectStoreRequests": [0,5000]
+  },
+  "containerCompute": 0, "containerMemory": 0, "llmInputCredits": 0, "llmOutputCredits": 0,
+  "backendRefreshTime": "NOT_DISPLAYED", "billingSettings": "UNVERIFIED"
+}

@@ -38,3 +38,7 @@ Candidate 1ef6b2b received conditional validation approval. [Authenticated prefl
 ## OAuth reliability follow-up · subsequent development
 
 Both renewed identities were verified on development 3.2.0. The current client requests offline_access but deliberately discards refresh tokens. Evaluate provider-issued refresh support separately. Require explicit approval for persistent token custody, per-profile secure storage, a single refresh writer per profile, atomic rotation, expiry and revocation handling, exact scope and issuer checks, and independent identity verification after renewal. Never log tokens or share them with the runner roles. Keep manual consent as the fallback on actual expiry or revocation. Do not change the reviewed application or authentication policy in this checkpoint.
+
+## Development 3.3.0 · 2026-12-16
+
+The single authorized upgrade was consumed. [Read-only verification](../evidence/development-validation/upgrade/README.md) passed against the existing installation. Preserve the verified checkpoint and use the [remaining checklist](HANDOFF.md). No additional deployment, live mutation or real agent execution is authorized.

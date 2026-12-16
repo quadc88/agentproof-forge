@@ -4,7 +4,7 @@
     {
       "id": "M1.1",
       "status": "BLOCKED",
-      "reason": "2026-12-15 10:07 MYT operator snapshot shows USD 0 actual and forecast, functions 8.8575 / 200000 GB-seconds. Billing settings and metric refresh time unverified. Standalone SDK rejects app.rovo."
+      "reason": "Pre-upgrade usage on 2026-12-16 at 09:58 MYT was within allowance. Billing settings, metric refresh time and post-upgrade usage remain unverified. Standalone SDK discrepancy persists."
     },
     {
       "id": "M1.2",
@@ -19,7 +19,7 @@
     {
       "id": "M2.7",
       "status": "BLOCKED",
-      "reason": "Operator confirmed E2, Backlog, Control Tower, policy and visible subtasks. Full requirement matrix, clipboard copying and demo panel watermark still need live observation."
+      "reason": "3.3.0 status reads matched both actors. Browser matrix, clipboard, permissions and watermark observations on this version remain outstanding."
     },
     {
       "id": "M3.2-R1",
@@ -34,17 +34,12 @@
     {
       "id": "PRODUCT-COMPLETION",
       "status": "BLOCKED",
-      "reason": "One conditional development upgrade authorized. Authenticated lint and existing scope checks passed. Fresh usage evidence pending. No deployment attempted. Post-upgrade UI and P0/P1 still unverified."
+      "reason": "Development 3.3.0 deployed. Final P0/P1 require R1 validation, remaining platform checks and direct UI observations."
     },
     {
       "id": "L2-SUBSCRIPTION",
       "status": "BLOCKED",
       "reason": "Installed CLI 0.177.4 lacks a verified included-only reservation. Remote role isolation must be enforced server-side. No approved isolated single-turn server exists. Never expose the host daemon, login cache or credentials. See evidence/validation-candidate/cli.txt."
-    },
-    {
-      "id": "DEV-HEADROOM",
-      "status": "BLOCKED",
-      "reason": "Current Developer Console usage, forecast and headroom unavailable to the CLI. Previous operator reading predates additional usage. Preserve the single unused upgrade."
     }
   ],
   "resolvedBlockers": [
@@ -112,6 +107,11 @@
       "id": "DEV-MCP-IDENTITIES",
       "status": "RESOLVED",
       "reason": "2026-12-16 A and B renewed independently. Both matched expected accounts, tool schemas and issue state on 3.2.0. Jira bulk checks confirmed effective permissions. Reuse while valid."
+    },
+    {
+      "id": "DEV-HEADROOM",
+      "status": "RESOLVED",
+      "reason": "09:58 MYT operator snapshot supports one bounded development upgrade. USD 0 extra and forecast. Refresh time unavailable. No further deployment authorization."
     }
   ]
 }
