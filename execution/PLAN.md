@@ -54,3 +54,5 @@ Browser consolidation on 2026-12-16 supersedes earlier blank-panel and copy chec
 [Development instrumentation](R1-CANDIDATE.md) compiled locally with an unbound review build and an independently staged clean restoration. The accepted preparation plan grants no live operations pending actual implementation review, fresh cost checks and authorization.
 
 The [reviewed implementation](../evidence/r1-final/prewindow.json) received conditional approval. Fresh Developer Console usage is the outstanding entry condition for the consolidated window. See [handoff](HANDOFF.md).
+
+A [standalone clean restoration watchdog](../scripts/r1-closeout/README.md) has been rehearsed offline. Launch only in the authorized window and require its interlock before bound deployment. No live acceptance credit.

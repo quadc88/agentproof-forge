@@ -539,6 +539,16 @@
     "authorization": "GRANTED_CONDITIONAL_ON_FRESH_DEVELOPER_CONSOLE_USAGE",
     "windowStarted": false,
     "prewindow": "evidence/r1-final/prewindow.json",
-    "deploymentCeiling": 2
+    "deploymentCeiling": 2,
+    "restorationWatchdog": {
+      "procedure": "scripts/r1-closeout/README.md",
+      "service": "agentproof-r1-restoration",
+      "evidence": "evidence/r1-final/restore-rehearsal.txt",
+      "simulatedTestsPassed": 14,
+      "armed": false,
+      "liveRestoration": "NOT_ATTEMPTED",
+      "reserveMinutes": 9,
+      "reserveOperations": 12
+    }
   }
 }

@@ -1,0 +1,21 @@
+Offline systemd user service with PrivateNetwork=yes
+Forge commands and Jira HTTP calls simulated. No live deployment or restoration.
+test_ambiguous_write_never_replayed (__main__.Tests.test_ambiguous_write_never_replayed) ... ok
+test_cost_stop (__main__.Tests.test_cost_stop) ... ok
+test_dead_watchdog_rejected (__main__.Tests.test_dead_watchdog_rejected) ... ok
+test_exhaustion (__main__.Tests.test_exhaustion) ... ok
+test_ledger_limit_and_duplicate (__main__.Tests.test_ledger_limit_and_duplicate) ... ok
+test_lost_ack_requires_exact_baseline (__main__.Tests.test_lost_ack_requires_exact_baseline) ... ok
+test_marker_isolation (__main__.Tests.test_marker_isolation) ... ok
+test_no_activation (__main__.Tests.test_no_activation) ... ok
+test_stale_cost_refused (__main__.Tests.test_stale_cost_refused) ... ok
+test_time_idle_and_stop (__main__.Tests.test_time_idle_and_stop) ... ok
+test_unbound_or_tampered (__main__.Tests.test_unbound_or_tampered) ... ok
+test_unknown_version (__main__.Tests.test_unknown_version) ... ok
+test_wrong_installation (__main__.Tests.test_wrong_installation) ... ok
+test_wrong_scopes (__main__.Tests.test_wrong_scopes) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.517s
+
+OK
