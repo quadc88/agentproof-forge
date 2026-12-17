@@ -157,3 +157,6 @@ vite.config.ts.timestamp-*
 .nx/migrate-runs
 security-audit-artifacts/
 /static/copy/bundle.js
+
+# Ephemeral watchdog file descriptor, no evidence payload
+/evidence/r1-final/restore.lock

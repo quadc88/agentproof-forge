@@ -1,0 +1,25 @@
+{
+  "corrected": {
+    "commitMatches": true,
+    "vitestReportDigestMatches": true,
+    "testFileSHA256": "5db23c28e9e22d624b52b91c9ab32364727f3b786fcbf84fdf1f63e814432588",
+    "sourceSHA256": "5c91e0b8a530a2b67b5902c77fb09a5eac7440c35140d29c165990ac79e29df0"
+  },
+  "reproduction": {
+    "commitMatches": true,
+    "vitestReportDigestMatches": true,
+    "testFileSHA256": "5db23c28e9e22d624b52b91c9ab32364727f3b786fcbf84fdf1f63e814432588",
+    "sourceSHA256": "5c91e0b8a530a2b67b5902c77fb09a5eac7440c35140d29c165990ac79e29df0"
+  },
+  "failed-66418": {
+    "commitMatches": true,
+    "vitestReportDigestMatches": true,
+    "testFileSHA256": "5db23c28e9e22d624b52b91c9ab32364727f3b786fcbf84fdf1f63e814432588",
+    "sourceSHA256": "38a501d157f0f96085538deba9bf789b434c3a1484e2ad6ecd43d51d6c6f5e36"
+  },
+  "failed-66417": {
+    "parentCommitMatches": true,
+    "vitestReportDigestMatches": null,
+    "reason": "Disposable builder report path contains the subsequent corrected run."
+  }
+}

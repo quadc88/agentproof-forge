@@ -1,0 +1,6 @@
+{
+  "exit": 0,
+  "at": "2026-12-16T07:00:42.254471+00:00",
+  "inventory": "77783bcc787d276391add0b52e26a04cbfc582f40c2d51b2560d6b205cb92106",
+  "output": "The linter checks the app code for known errors. Warnings are issues you should fix, but they won't stop the app code from building.\nPress Ctrl+C to cancel.\n\nNo issues found."
+}

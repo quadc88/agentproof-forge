@@ -1,0 +1,14 @@
+{
+  "gitCommitSha": "05e3aba5376f1d0df224996dff3e606e743c846b",
+  "report": {
+    "changedFilesJson": "[\"package.json\",\"shipping.test.ts\",\"shipping.ts\"]",
+    "testCommand": "npm test",
+    "exitCode": 1,
+    "testsPassed": 2,
+    "testsFailed": 1,
+    "testsSkipped": 0,
+    "logSha256": "e85c6cf9af7fa6dd2ef09cfd86eebd96bb59b7cd97758ccb561c18cd6f2249e4",
+    "testOutputExcerpt": "REQ-1 charge 500 cents below the threshold passed\nREQ-2 free shipping from 5000 cents inclusive failed\nREQ-3 reject negative or fractional cents passed",
+    "requirementProofsJson": "[{\"reqId\":\"REQ-1\",\"note\":\"Shipping threshold test REQ-2 free shipping from 5000 cents inclusive · failed\"}]"
+  }
+}

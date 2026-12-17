@@ -1,0 +1,13 @@
+{
+  "B": [
+    {
+      "permission": "BROWSE_PROJECTS",
+      "issues": [],
+      "projects": [
+        10202
+      ]
+    }
+  ],
+  "APISO_A_create": true,
+  "APISO_A_admin": true
+}

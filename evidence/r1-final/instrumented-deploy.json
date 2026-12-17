@@ -1,0 +1,6 @@
+{
+  "exit": 0,
+  "at": "2026-12-16T07:01:54.108820+00:00",
+  "inventory": "77783bcc787d276391add0b52e26a04cbfc582f40c2d51b2560d6b205cb92106",
+  "output": "Deploying your app to the development environment.\nPress Ctrl+C to cancel.\n\nRunning forge lint...\nNo issues found.\n\nDeploying AgentProofProbe to development...\n\n\u2139 Packaging app files\n\u2139 Uploading app\n\u2139 Validating manifest\n\u2139 Deploying to environment\n\n\u2714 Deployed\n\nDeployed AgentProofProbe to the development environment.\n\n\u2139 The version of your app [3.4.0] that was just deployed to [development] is eligible for the Runs on Atlassian program.\n\nTo know more about Runs on Atlassian, go to https://go.atlassian.com/runs-on-atlassian.\n\nRun forge storage entities indexes list -e development to check the status of the indexes."
+}

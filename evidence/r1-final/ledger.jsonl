@@ -1,0 +1,55 @@
+{"n":1,"op":"GET tenant_info","at":"2026-12-16T06:59:17.092Z"}
+{"n":2,"op":"GET myself","at":"2026-12-16T06:59:18.028Z"}
+{"n":3,"op":"GET project/APTEST","at":"2026-12-16T06:59:19.237Z"}
+{"n":4,"op":"GET mypermissions","at":"2026-12-16T06:59:20.370Z"}
+{"n":5,"op":"MCP connect a","at":"2026-12-16T06:59:21.411Z"}
+{"n":6,"op":"MCP list a","at":"2026-12-16T06:59:21.411Z"}
+{"n":7,"op":"get-next-agent-action","at":"2026-12-16T06:59:22.696Z","who":0,"digest":"be5ca463edcaf045733d52bd65af1d01d3550036b7fbbdeefe4638c4845bc1d0"}
+{"n":8,"op":"MCP connect b","at":"2026-12-16T06:59:27.247Z"}
+{"n":9,"op":"MCP list b","at":"2026-12-16T06:59:27.247Z"}
+{"n":10,"op":"get-next-agent-action","at":"2026-12-16T06:59:28.288Z","who":1,"digest":"09c6702d336d0553073632f82386402f6f9055187229212357ab34b9fffe1e05"}
+{"n":11,"op":"POST permissions/check","at":"2026-12-16T06:59:32.709Z","digest":"fe7e5ecee0f549f1239ef317dfc24d3a0ec30edcc5769eb2958f98004244fa4d"}
+{"n":12,"op":"GET mypermissions","at":"2026-12-16T06:59:33.554Z"}
+{"n":13,"op":"GET project/APISO","at":"2026-12-16T06:59:34.671Z"}
+{"n": 14, "at": "2026-12-16T06:59:48.101554+00:00", "op": "forge install", "mode": "clean"}
+{"n": 15, "at": "2026-12-16T06:59:50.152787+00:00", "op": "forge eligibility", "mode": "clean"}
+{"n": 16, "at": "2026-12-16T06:59:51.541950+00:00", "op": "forge lint", "mode": "clean"}
+{"n":17,"op":"POST issue","at":"2026-12-16T06:59:58.397Z","digest":"e4955342acd4e14bc6e52a98f81d3ed555fc5a84f5285099a0f2bdec06b27c6d"}
+{"n":18,"op":"GET issue/66417","at":"2026-12-16T07:00:00.221Z"}
+{"n":19,"op":"POST issue","at":"2026-12-16T07:00:01.229Z","digest":"59dce1dd3ceb3c7fb6eb02d4ba7f0dfd49af695ccd503d2c4a46171e81101b90"}
+{"n":20,"op":"GET issue/66418","at":"2026-12-16T07:00:02.855Z"}
+{"n":21,"op":"get-verification-status","at":"2026-12-16T07:00:09.183Z","who":0,"issue":"66417","digest":"efe2fb929a1160123d2977d282149228ded20b8f04d8e065738706bf8fea32a4"}
+{"n":22,"op":"get-verification-status","at":"2026-12-16T07:00:11.338Z","who":1,"issue":"66418","digest":"7398a26ede8513de101256f7a00aad4ce36dadfa0bec009614d94a73c20c5aac"}
+{"n": 23, "at": "2026-12-16T07:00:38.234170+00:00", "op": "forge lint", "mode": "instrumented"}
+{"n": 24, "at": "2026-12-16T07:00:57.130787+00:00", "op": "forge deploy", "mode": "instrumented"}
+{"n": 25, "at": "2026-12-16T07:02:03.424098+00:00", "op": "forge install", "mode": "instrumented"}
+{"n": 26, "at": "2026-12-16T07:02:05.383835+00:00", "op": "forge eligibility", "mode": "instrumented"}
+{"n": 27, "at": "2026-12-16T07:02:06.789884+00:00", "op": "forge version", "mode": "instrumented"}
+{"n":28,"op":"register-acceptance-contract","at":"2026-12-16T07:02:11.406Z","who":0,"issue":"66417","digest":"1948c2afec37014b9f3a33d8e135f1f64e6c6b424d2ec40c0e51becf2c5f218d"}
+{"n":29,"op":"claim-agent-task","at":"2026-12-16T07:02:15.546Z","who":0,"issue":"66417","digest":"a4ca06cc47477958dddb7e37a566db199b80487ca238a153107813ca043e4ff9"}
+{"n":30,"op":"submit-delivery-evidence","at":"2026-12-16T07:02:18.241Z","who":0,"issue":"66417","digest":"f97a4acb6402fbf56d63b88ee38d78f5a6cdf34a428c7afaf3dd8b9cee32d782"}
+{"n":31,"op":"get-verification-status","at":"2026-12-16T07:02:21.106Z","who":1,"issue":"66417","digest":"efe2fb929a1160123d2977d282149228ded20b8f04d8e065738706bf8fea32a4"}
+{"n":32,"op":"GET issue/66417","at":"2026-12-16T07:02:29.611Z"}
+{"n":33,"op":"claim-agent-task","at":"2026-12-16T07:02:31.255Z","who":0,"issue":"66417","digest":"1e7ff01a22328ea78a42b8ebc8c32ab54d946185d7224a65f92d59da2d99d3ac"}
+{"n":34,"op":"submit-delivery-evidence","at":"2026-12-16T07:02:33.178Z","who":0,"issue":"66417","digest":"4a1d5d941dad02c33d1e375f352a74485bfb7b260ad07d806a225b198530cce0"}
+{"n":35,"op":"get-verification-status","at":"2026-12-16T07:02:34.944Z","who":1,"issue":"66417","digest":"efe2fb929a1160123d2977d282149228ded20b8f04d8e065738706bf8fea32a4"}
+{"n":36,"op":"GET issue/66417/comment","at":"2026-12-16T07:02:42.485Z"}
+{"n":37,"op":"claim-agent-task","at":"2026-12-16T07:02:43.826Z","who":1,"issue":"66417","digest":"da52698ad0f80438cde0093cdf4074ab995298292ee50d5d4ffcfa6a79d8dfd2"}
+{"n":38,"op":"record-verification-verdict","at":"2026-12-16T07:02:44.918Z","who":1,"issue":"66417","digest":"9381606686d65839dd9e586a501ff6a4b46a472b80b0c5e58336a5dace2aa316"}
+{"n":39,"op":"record-verification-verdict","at":"2026-12-16T07:02:47.656Z","who":1,"issue":"66417","digest":"9381606686d65839dd9e586a501ff6a4b46a472b80b0c5e58336a5dace2aa316"}
+{"n":40,"op":"get-verification-status","at":"2026-12-16T07:02:49.166Z","who":0,"issue":"66417","digest":"efe2fb929a1160123d2977d282149228ded20b8f04d8e065738706bf8fea32a4"}
+{"n":41,"op":"export-acceptance-record","at":"2026-12-16T07:02:50.785Z","who":1,"issue":"66417","digest":"efe2fb929a1160123d2977d282149228ded20b8f04d8e065738706bf8fea32a4"}
+{"n":42,"op":"POST issue/66417/transitions","at":"2026-12-16T07:02:53.071Z","digest":"2b5e1802ec7ce8e41f2a05f3382ec6cd00fbd6231d756798a65c66319a6567d3"}
+{"n":43,"op":"GET issue/66417","at":"2026-12-16T07:02:55.740Z"}
+{"n":44,"op":"register-acceptance-contract","at":"2026-12-16T07:03:01.566Z","who":0,"issue":"66418","digest":"009b06c0338c0a29ad1643deacab92264cfe3a2819f46e546c662738602d028c"}
+{"n":45,"op":"claim-agent-task","at":"2026-12-16T07:03:04.589Z","who":0,"issue":"66418","digest":"899704e091af87ae69a30b18a855191cc2b1e1d206a5785a13fcdb05b3a50ba4"}
+{"n":46,"op":"submit-delivery-evidence","at":"2026-12-16T07:03:05.951Z","who":0,"issue":"66418","digest":"0c4b471a2a9f281654c488b7292bb69fe76a54d2b98d96ac3da2bed004c2f186"}
+{"n":47,"op":"get-verification-status","at":"2026-12-16T07:03:07.601Z","who":1,"issue":"66418","digest":"7398a26ede8513de101256f7a00aad4ce36dadfa0bec009614d94a73c20c5aac"}
+{"n":48,"op":"register-acceptance-contract","at":"2026-12-16T07:03:08.950Z","who":0,"issue":"66418","digest":"8bc65121193e3904a2db59ba590bfd510dcd8b915dda9eeae603f5bb30112f00"}
+{"n":49,"op":"get-verification-status","at":"2026-12-16T07:03:11.216Z","who":0,"issue":"66418","digest":"7398a26ede8513de101256f7a00aad4ce36dadfa0bec009614d94a73c20c5aac"}
+{"n": 50, "op": "restore forge install", "at": "2026-12-16T07:07:11.523995+00:00"}
+{"n": 51, "op": "restore forge eligibility", "at": "2026-12-16T07:07:13.331330+00:00"}
+{"n": 52, "op": "restore forge deploy", "at": "2026-12-16T07:07:14.647691+00:00"}
+{"n": 53, "op": "restore forge install", "at": "2026-12-16T07:08:07.882313+00:00"}
+{"n": 54, "op": "restore forge eligibility", "at": "2026-12-16T07:08:09.831341+00:00"}
+{"n": 55, "op": "restore forge version", "at": "2026-12-16T07:08:10.889411+00:00"}

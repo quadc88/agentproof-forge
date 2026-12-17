@@ -4,7 +4,7 @@
     {
       "id": "M1.1",
       "status": "BLOCKED",
-      "reason": "13:55 MYT post-upgrade observation shows zero actual and forecast charges. Billing settings, metric refresh time and standalone SDK compatibility remain unverified."
+      "reason": "14:52 MYT pre-window observation showed USD 0 actual and forecast. Post-run usage, metric freshness and billing settings unverified. SDK-01 remains limited to development."
     },
     {
       "id": "M1.2",
@@ -29,12 +29,12 @@
     {
       "id": "R1-live",
       "status": "BLOCKED",
-      "reason": "Window exhausted. Earlier unresolved work at E2, wrong-parent and dispatch identity rejection, approved move and post-reconcile Jira readback, archive collision with audit retention and interrupted reservation recovery remain BLOCKED. See execution/R1-REMAINING.md."
+      "reason": "R01 observable gate PASS. R02–R05 incomplete. Both development deployments consumed. See evidence/r1-final/README.md."
     },
     {
       "id": "PRODUCT-COMPLETION",
       "status": "BLOCKED",
-      "reason": "Development 3.3.0 deployed. Final P0/P1 require R1 validation, remaining platform checks and direct UI observations."
+      "reason": "Clean 3.5.0 restoration verified. Final P0/P1 and independent release acceptance remain BLOCKED."
     },
     {
       "id": "L2-SUBSCRIPTION",
@@ -42,9 +42,28 @@
       "reason": "Installed CLI 0.177.4 lacks a verified included-only reservation. Remote role isolation must be enforced server-side. No approved isolated single-turn server exists. Never expose the host daemon, login cache or credentials. See evidence/validation-candidate/cli.txt."
     },
     {
-      "id": "R1-INSTRUMENTATION",
+      "id": "AP-R02",
       "status": "BLOCKED",
-      "reason": "Implementation review and conditional operator authorization received for c6351095d9a7. The 13:55 MYT usage snapshot predates the previous live window. Need a fresh AgentProofProbe Developer Console observation before starting. No new calls or deployment consumed. Deterministic restoration verified in simulation only. Watchdog remains unarmed until cost clearance and setup."
+      "reason": "No wrong-parent or wrong-dispatch candidate and duplicate checks.",
+      "evidence": "evidence/r1-final/README.md"
+    },
+    {
+      "id": "AP-R03",
+      "status": "BLOCKED",
+      "reason": "Approved move, destination isolation and subsequent Jira readback absent. Earlier lease-only evidence stands.",
+      "evidence": "evidence/r1-final/README.md"
+    },
+    {
+      "id": "AP-R04",
+      "status": "BLOCKED",
+      "reason": "409 and unchanged visible state only. Missing archive diagnostic, complete rollback and successful linkage.",
+      "evidence": "evidence/r1-final/README.md"
+    },
+    {
+      "id": "AP-R05",
+      "status": "BLOCKED",
+      "reason": "Reserved comment observed. Post-expiry actor, recovery and no-replay proof absent.",
+      "evidence": "evidence/r1-final/README.md"
     }
   ],
   "resolvedBlockers": [
@@ -117,6 +136,23 @@
       "id": "DEV-HEADROOM",
       "status": "RESOLVED",
       "reason": "09:58 MYT operator snapshot supports one bounded development upgrade. USD 0 extra and forecast. Refresh time unavailable. No further deployment authorization."
+    },
+    {
+      "id": "R1-INSTRUMENTATION",
+      "status": "RESOLVED",
+      "reason": "14:52 MYT usage and conditional review permit one bounded window. Backend refresh time unavailable. Restoration interlock required."
+    },
+    {
+      "id": "AP-R01",
+      "status": "RESOLVED",
+      "reason": "E2 with earlier UNKNOWN, blocked gate, denied export and actual Done denial with Backlog readback. Operations 28–43.",
+      "evidence": "evidence/r1-final/README.md"
+    },
+    {
+      "id": "R1-RESTORATION",
+      "status": "RESOLVED",
+      "reason": "Idle watchdog restored clean 3.5.0 on the original installation at 15:08:12 MYT on 16 December 2026.",
+      "evidence": "evidence/r1-final/verification.json"
     }
   ]
 }

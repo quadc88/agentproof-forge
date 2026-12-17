@@ -1,0 +1,11 @@
+{
+  "id": "66418",
+  "issue": "APTEST-18",
+  "markerHash": "4cc149defbe8da415d77d742273882dbc61312f591cae1c19f985e084068aea9",
+  "before": {
+    "key": "APTEST-18",
+    "project": "10202",
+    "state": "Backlog",
+    "children": []
+  }
+}

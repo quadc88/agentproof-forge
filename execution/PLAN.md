@@ -1,5 +1,7 @@
 # PLAN.md — AgentProof V1.2.1 Execution Roadmap (Target Ready: 2026-12-20)
 
+**Final status, 17 December 2026.** The [final R1 window](../evidence/r1-final/README.md) closed after 55 operations. Both authorized development deployments were used. Automatic clean restoration to 3.5.0 verified. R01 observable gate passed. R02–R05, final P0/P1 and release remain blocked. [Independent review](REVIEW.md) and [release checklist](HANDOFF.md) supersede all earlier scheduling and authorization notes. No live authority remains.
+
 ## Stage 1 — Live Platform Probe (Non-Production Dev Site)
 Development 2.2.0 passed P-02 through P-05. Development 3.2.0 is installed under COST-01, SDK-01 and SEQ-02. Stored policy v3, both profiles and Level 1 passed. See [remaining checks](HANDOFF.md). Distribution prerequisites move to Stage 3 without waiver.
 - [ ] **M1.1 [P0]** Query Forge MCP Server & inspect `@forge/*` `.d.ts` types (Custom Entity types/transactions, 240 KiB limits, `rovo:mcp`, `app.rovo`, function `jira:workflowValidator`, Forge quotas); log in `evidence/platform-probe/sdk-notes.md`.

@@ -1,0 +1,6 @@
+{
+  "exit": 0,
+  "at": "2026-12-16T06:59:51.470560+00:00",
+  "inventory": "baf008f1794daa28712dcd918fb7a11ead8672d0aa9a33f8593f2c92d5c721cd",
+  "output": "Checking eligibility...\n\u2714 Checking eligibility...\n\n\u2139 The version of your app [3.3.0] that's deployed to [development] is eligible for the Runs on Atlassian program."
+}
