@@ -1,0 +1,4 @@
+Static T-19 policy PASS {"manifest":"934b13bbf1b0647e75b0694e0441108aaf05f092caa746038a2efda3b84ae70f","tag":"apforge","descriptionLength":78,"keywordLength":24,"tools":["register-acceptance-contract","get-verification-status","get-next-agent-action","claim-agent-task","submit-delivery-evidence","record-verification-verdict","reconcile-remediations","export-acceptance-record"]}
+{"sdk":"13.10.0","schema":"925ad8137e493d7160e353ebb7c9a52100c781c965cc5b54814291462c5348d3","appRovo":false,"additionalProperties":false}
+app should NOT have additional property 'rovo'
+Standalone SDK and aggregate T-19 BLOCKED

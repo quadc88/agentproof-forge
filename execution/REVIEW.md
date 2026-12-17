@@ -4,12 +4,11 @@
 
 Start with the [final window audit](../evidence/r1-final/README.md), [release checklist](HANDOFF.md) and [blockers](BLOCKERS.json). The reviewed instrumentation was c6351095d9a7. The inference-independent watchdog was checkpointed at 2e7de794c14e. Development 3.4.0 ran the bound controls. Clean 3.5.0 was restored on the original installation. The reviewed clean source is 659e3ad61105. The package contains instrumentation outside the clean application for inspection only.
 
-## Decision requested
+## Decision recorded and remaining review
 
-1. Assess R01 against the combined run, status, export, transition and Jira readback evidence. Separate the injected ambiguity from a real Jira failure. Report any evidence contradicting the narrow PASS.
-2. Assess R02–R05 separately. Distinguish partial observations and missing assertions from demonstrated product defects. No local rehearsal substitutes for live evidence.
-3. Check both build inventories, the operation ledger, timing, [watchdog](../scripts/r1-closeout/restore.py) and [closeout](../evidence/r1-final/verification.json). Decide whether restoration evidence is sufficient independently of product acceptance.
-4. Return a decision per remaining P0/P1 and distribution gate. Cite files, operation numbers, and the minimum missing proof. The [browser update](../evidence/r1-consolidation/browser.json) covers the reviewer-accepted real clipboard outputs. It does not prove formal matrix rendering or role-specific UI controls.
+The reviewer accepted R01 only for the observable behavior, inference-independent shutdown and the original installation restored to clean development 3.5.0 at 837d771. R02–R05 are incomplete, with no new defect demonstrated. Production is unapproved. Preserve all accepted historical results.
+
+Review the [clean-only protocol](CLOSURE.md), [driver](../scripts/closure/plan.mjs), [live adapter and shutdown](../scripts/closure/runner.mjs), [local evidence](../evidence/closure/README.md) and [submission draft](SUBMISSION.md). Check fixture targeting, interruption handling, digest reconstruction and the distinction between missing and negative evidence. Retain the [browser and clipboard results](../evidence/r1-consolidation/browser.json). Return only outstanding decisions against the [release checklist](HANDOFF.md). No historical test replay is requested.
 
 ## Historical evidence map
 

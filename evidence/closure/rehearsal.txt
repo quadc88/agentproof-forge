@@ -1,0 +1,53 @@
+Offline private bindings match reviewed inventory
+Simulated clean path operations 59
+Interruption points verified 55
+✔ clean path and independent receipt proof, no secret fields in checkpoints (16.317494ms)
+✔ no direct archive read available preserves Q at v7 (9.290702ms)
+✔ lost acknowledgement at create0 (11.332045ms)
+✔ lost acknowledgement at create1 (13.708623ms)
+✔ lost acknowledgement at poll0 (11.585718ms)
+✔ lost acknowledgement at poll1 (14.889549ms)
+✔ lost acknowledgement at amend (9.448006ms)
+✔ lost acknowledgement at move (15.460827ms)
+✔ lost acknowledgement at destinationPoll (10.606798ms)
+✔ fail closed at installation (2.719208ms)
+✔ fail closed at identity1 (0.908309ms)
+✔ fail closed at logs (0.422284ms)
+✔ fail closed at initialP (0.771832ms)
+✔ fail closed at initialQ (0.834483ms)
+✔ fail closed at isolation (0.582348ms)
+✔ fail closed at child0Index (1.384397ms)
+✔ fail closed at child1 (2.599526ms)
+✔ fail closed at rejected0 (2.81499ms)
+✔ fail closed at rejected1 (7.36634ms)
+✔ fail closed at expiredComments (3.295402ms)
+✔ fail closed at stable (3.389537ms)
+✔ fail closed at replay (4.722238ms)
+✔ fail closed at newCycle (4.897749ms)
+✔ fail closed at destination (6.839544ms)
+✔ fail closed at denial (6.806513ms)
+✔ fail closed at isolated (8.722055ms)
+✔ fail closed at finalP (6.333615ms)
+✔ fail closed at destinationComments (7.782994ms)
+✔ delayed search and asynchronous move are bounded (13.663398ms)
+✔ cutoffs and private disk persistence (5.099184ms)
+✔ approval scope, cost, inventory and transport guards (1.180856ms)
+✔ crash and restore the persisted journal at every nominal operation boundary (454.569987ms)
+✔ missing acknowledgement with no visible create never repeats the POST (2.029552ms)
+✔ deadline ends a stalled child independently and saves the pending attempt (56.651368ms)
+ℹ tests 34
+ℹ suites 0
+ℹ pass 34
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 790.982844
+
+ RUN  v5.1.2 <repo>
+
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  09:01:12
+   Duration  306ms (transform 61%, import 25%, tests 12%, worker 3%)

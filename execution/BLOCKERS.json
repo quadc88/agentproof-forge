@@ -9,7 +9,8 @@
     {
       "id": "M1.2",
       "status": "BLOCKED",
-      "reason": "Standalone SDK still rejects app.rovo despite canonical deployment. Eight-action T-19 remains blocked."
+      "reason": "Static T-19 policy passed. Standalone 13.10.0 rejects canonical app.rovo. No compatible official release verified offline. Aggregate T-19 remains BLOCKED.",
+      "evidence": "evidence/closure/t19.txt"
     },
     {
       "id": "M1.4",
@@ -24,12 +25,13 @@
     {
       "id": "M3.2-R1",
       "status": "BLOCKED",
-      "reason": "Conditional approval for development only. Final independent acceptance still pending."
+      "reason": "Independent decision on 837d771 accepted R01 observable behavior and clean restoration. R02–R05 lack live evidence. No release approval."
     },
     {
       "id": "R1-live",
       "status": "BLOCKED",
-      "reason": "R01 observable gate PASS. R02–R05 incomplete. Both development deployments consumed. See evidence/r1-final/README.md."
+      "reason": "All live and deployment authority exhausted. New clean-only authorization, fresh cost clearance and expired session renewals required. Check original diagnostics before writes. Archive row access remains unconfirmed.",
+      "preparation": "execution/CLOSURE.md"
     },
     {
       "id": "PRODUCT-COMPLETION",
@@ -45,25 +47,33 @@
       "id": "AP-R02",
       "status": "BLOCKED",
       "reason": "No wrong-parent or wrong-dispatch candidate and duplicate checks.",
-      "evidence": "evidence/r1-final/README.md"
+      "evidence": "evidence/r1-final/README.md",
+      "preparation": "execution/CLOSURE.md",
+      "classification": "INCOMPLETE_LIVE_EVIDENCE"
     },
     {
       "id": "AP-R03",
       "status": "BLOCKED",
       "reason": "Approved move, destination isolation and subsequent Jira readback absent. Earlier lease-only evidence stands.",
-      "evidence": "evidence/r1-final/README.md"
+      "evidence": "evidence/r1-final/README.md",
+      "preparation": "execution/CLOSURE.md",
+      "classification": "INCOMPLETE_LIVE_EVIDENCE"
     },
     {
       "id": "AP-R04",
       "status": "BLOCKED",
       "reason": "409 and unchanged visible state only. Missing archive diagnostic, complete rollback and successful linkage.",
-      "evidence": "evidence/r1-final/README.md"
+      "evidence": "evidence/r1-final/README.md",
+      "preparation": "execution/CLOSURE.md",
+      "classification": "INCOMPLETE_LIVE_EVIDENCE"
     },
     {
       "id": "AP-R05",
       "status": "BLOCKED",
       "reason": "Reserved comment observed. Post-expiry actor, recovery and no-replay proof absent.",
-      "evidence": "evidence/r1-final/README.md"
+      "evidence": "evidence/r1-final/README.md",
+      "preparation": "execution/CLOSURE.md",
+      "classification": "INCOMPLETE_LIVE_EVIDENCE"
     }
   ],
   "resolvedBlockers": [

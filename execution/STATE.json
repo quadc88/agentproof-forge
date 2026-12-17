@@ -3,7 +3,7 @@
   "specStatus": "FROZEN",
   "project": "agentproof-forge",
   "currentStage": "STAGE_2_DEVELOPMENT",
-  "activeMilestone": "FINAL_INDEPENDENT_ACCEPTANCE_REVIEW",
+  "activeMilestone": "CLEAN_350_CLOSURE_AUTHORIZATION",
   "status": "BLOCKED",
   "completedMilestones": [
     "M1.3",
@@ -24,7 +24,7 @@
     "P0_coreAndLevel1Runner": "BLOCKED",
     "P1_uiAndExports": "BLOCKED",
     "P1_plus_level2CodexRunner": "BLOCKED",
-    "productDevelopmentAuthorized": true,
+    "productDevelopmentAuthorized": false,
     "level2NoCostAuthorized": false
   },
   "authorizedScopeExceptions": [
@@ -68,7 +68,7 @@
       "scope": "Development integration allowed with canonical app.rovo. Require authenticated validation and actual platform verification. Keep standalone SDK test BLOCKED."
     }
   ],
-  "lastUpdated": "2026-12-16T08:40:22+08:00",
+  "lastUpdated": "2026-12-17T09:04:05+08:00",
   "milestones": {
     "M1.1": "BLOCKED",
     "M1.2": "BLOCKED",
@@ -77,7 +77,7 @@
     "M2.6": "PASS",
     "M2.7": "BLOCKED",
     "M2.5": "BLOCKED",
-    "M3.2-R1": "CONDITIONAL_APPROVAL_FOR_FURTHER_DEVELOPMENT"
+    "M3.2-R1": "BLOCKED"
   },
   "localChecks": {
     "typecheck": "PASS",
@@ -226,15 +226,15 @@
     "scope": "Restoration readback. No new UI or functional claim for 3.5.0."
   },
   "reviewPreparation": {
-    "status": "AWAITING_FINAL_INDEPENDENT_REVIEW",
+    "status": "PARTIAL_ACCEPTANCE_RELEASE_BLOCKED",
     "brief": "execution/REVIEW.md",
     "bundle": "python3 scripts/review-bundle.py",
-    "reviewed": false,
+    "reviewed": true,
     "releaseAuthorized": false,
     "uxIntake": "execution/UI-UX.md",
-    "decision": "PENDING",
+    "decision": "R01_OBSERVABLE_PASS_RESTORATION_ACCEPTED_R02_R05_BLOCKED",
     "baseline": "0c580fd4fd6af734feb8230780d6eb57939ef1a2",
-    "reviewedRevision": "c6351095d9a7addd74f3092d5cf0c808c78abfd2"
+    "reviewedRevision": "837d7715ffc4cebfb17aa317d48a146da0659f9d"
   },
   "reviewR1": {
     "branch": "engineering/review-remediation-r1",
@@ -589,5 +589,47 @@
     "ui": "BLOCKED",
     "liveR1": "BLOCKED",
     "scope": "Read-only development checks only. See historicalDeployment320 for previous live results."
+  },
+  "closurePreparation": {
+    "scope": "Offline only. Supersedes prior live authorizations. No new defects inferred from missing evidence.",
+    "liveOperationsAuthorized": 0,
+    "deploymentsAuthorized": 0,
+    "releaseAuthorized": false,
+    "cleanRestoration": "ACCEPTED",
+    "independentShutdown": "PASS",
+    "version": "3.5.0",
+    "live": {
+      "AP-R01": "PASS_OBSERVABLE_ONLY",
+      "AP-R02": "BLOCKED",
+      "AP-R03": "BLOCKED",
+      "AP-R04": "BLOCKED",
+      "AP-R05": "BLOCKED"
+    },
+    "offline": {
+      "nodePassed": 34,
+      "handlerIntegrationPassed": 1,
+      "interruptionBoundaries": 55,
+      "staticPolicy": "PASS",
+      "standaloneSdk": "BLOCKED",
+      "T-19": "BLOCKED",
+      "evidence": "evidence/closure/"
+    },
+    "proposedOnly": {
+      "minutes": 20,
+      "logicalOperations": 84,
+      "nominalOperations": 59,
+      "parentsReused": [
+        "66417",
+        "66418"
+      ],
+      "newChildren": 2,
+      "deployments": 0
+    },
+    "sessions": "A_AND_B_EXPIRED_LOCAL_METADATA_ONLY",
+    "privateArchiveRead": "UNCONFIRMED",
+    "historicalDiagnostics": "UNVERIFIED",
+    "protocol": "execution/CLOSURE.md",
+    "releaseChecklist": "execution/HANDOFF.md",
+    "offlineDraft": "execution/SUBMISSION.md"
   }
 }
