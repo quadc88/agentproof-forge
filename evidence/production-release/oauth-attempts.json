@@ -1,0 +1,71 @@
+{
+  "observedAt": "2026-12-18T10:33:16+08:00",
+  "site": "agentproof-clean-2026.atlassian.net",
+  "attempts": [
+    {
+      "profiles": [
+        "A",
+        "B"
+      ],
+      "browserCallback": "Operator confirmed both",
+      "exchange": "FAILED_BOTH",
+      "processExit": [
+        1,
+        1
+      ],
+      "productionSessionFiles": 0,
+      "reason": "Both clients stopped at code exchange. First attempt did not retain exchange error details."
+    },
+    {
+      "profiles": [
+        "A",
+        "B"
+      ],
+      "registrationHTTP": [
+        201,
+        201
+      ],
+      "pkce": "S256",
+      "loopbackReady": [
+        200,
+        200
+      ],
+      "exchange": "B_SUCCESS_A_NO_CALLBACK_OBSERVED",
+      "B": {
+        "tokenPostHTTP": 200,
+        "scopeExact": true,
+        "sessionValidAtCheck": true,
+        "toolCount": 8,
+        "developmentTools": 8,
+        "productionToolsObserved": 0
+      },
+      "A": "Old listener stopped while idle. No session saved.",
+      "callback": "Temporary launcher retained the response but omitted completion handlers. Server closed without returning HTTP. Replaced with explicit login.mjs response handling and tested locally.",
+      "observedAt": "2026-12-18T10:40:10+08:00"
+    },
+    {
+      "profile": "A",
+      "observedAt": "2026-12-18T10:45:41+08:00",
+      "tokenPostHTTP": 200,
+      "exit": 1,
+      "stage": "code exchange",
+      "sessionSaved": false,
+      "reason": "Post-response failure. Exact validation error unavailable. Single-use process exited and port refused connections.",
+      "recovery": "Persistent loopback listener. See listener-http.json and callback-retest.txt."
+    },
+    {
+      "profile": "A",
+      "observedAt": "2026-12-18T10:51:19+08:00",
+      "sessionSaved": true,
+      "verification": "Both signed OAuth identities match their respective A/B profile hashes. Both sessions were accepted for tools/list. Each returned eight development tools only. Clean-site binding, APCLEAN permissions and live workflow validation remain BLOCKED.",
+      "evidence": "production-discovery.json"
+    }
+  ],
+  "BRecheck": {
+    "at": "2026-12-18T10:45:41+08:00",
+    "sessionValid": true,
+    "toolCount": 8,
+    "developmentOnly": true,
+    "toolCalls": 0
+  }
+}

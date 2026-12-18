@@ -18,9 +18,28 @@ const [profile, flag] = process.argv.slice(2)
 import { callbackCode, hiddenCallback } from './callback.mjs'
 const check = flag === '--preflight'
 const manual = flag === '--manual'
+import { bindingVerifier, cleanHost } from './site-binding.mjs'
+const clean = flag === '--serve-clean'
+const persistent = clean || flag === '--serve-production'
+const production = persistent || flag === '--production'
+let receipt
+async function respond(status, message) {
+  if (!receipt || receipt.destroyed || receipt.writableEnded) return
+  const res = receipt
+  res.writeHead(status, {
+    'Content-Type': 'text/plain; charset=utf-8',
+    'Content-Length': Buffer.byteLength(message),
+    Connection: 'close',
+  })
+  await new Promise((resolve) => {
+    res.once('close', resolve)
+    res.once('error', resolve)
+    res.end(message, resolve)
+  })
+}
 let restore
 const nonce = () => randomBytes(32).toString('base64url')
-const state = nonce()
+let state = nonce()
 let stage = 'profile'
 const listener = createServer()
 function verifyExchange(url, init) {
@@ -58,9 +77,12 @@ const safeFetch = async (input, init) => {
   }
   const response = await fetch(input, {
     ...init,
+    headers: { ...Object.fromEntries(new Headers(init?.headers)), connection: 'close' },
     redirect: 'error',
     signal: AbortSignal.timeout(20000),
   })
+  if (stage === 'code exchange' && init?.method === 'POST')
+    console.log('Token exchange HTTP', response.status)
   if (u.href === metadata.href) {
     const resource = await response.clone().json()
     assert.equal(resource.resource, endpoint)
@@ -83,7 +105,7 @@ const provider = {
   },
   get clientMetadata() {
     return {
-      client_name: 'AgentProof development probe',
+      client_name: production ? 'AgentProof APCLEAN production ' + profile.toUpperCase() : 'AgentProof development probe',
       redirect_uris: [callback],
       scope,
       token_endpoint_auth_method: 'none',
@@ -98,7 +120,16 @@ const provider = {
   },
   tokens: () => tokens,
   saveTokens: (value) => {
+    stage = 'issuer and access validation'
+    assert.ok(value?.issuer === issuer && typeof value.access_token === 'string' && value.access_token)
+    stage = 'scope validation'
+    if (production) verifyScope(value.scope)
     tokens = sessionTokens(value, issuer)
+    if (production) {
+      stage = 'token type and expiry validation'
+      assert.ok(tokens.token_type?.toLowerCase() === 'bearer' &&
+        Number.isSafeInteger(tokens.expires_in) && tokens.expires_in > 0)
+    }
   },
   codeVerifier: () => verifier,
   saveCodeVerifier: (value) => {
@@ -115,15 +146,37 @@ const opts = {
   fetchFn: safeFetch,
 }
 
-async function run() {
-  assert.ok(['a', 'b'].includes(profile) && (check || manual || !flag))
-  if (!check)
+let dispatch
+let saved = false
+async function bind() {
+  assert.ok(['a', 'b'].includes(profile) && (check || manual || production || !flag))
+  if (!check && !production)
     assert.ok(process.stdout.isTTY && (!manual || process.stdin.isTTY))
   process.umask(0o077)
   stage = 'loopback bind'
-  listener.listen(48831, '127.0.0.1')
+  listener.listen(production && profile === 'b' ? 48832 : 48831, '127.0.0.1')
   await once(listener, 'listening')
   callback = 'http://127.0.0.1:' + listener.address().port + '/callback'
+  listener.on('request', (req, res) => {
+    res.on('error', () => {})
+    res.setHeader('Cache-Control', 'no-store')
+    res.setHeader('Referrer-Policy', 'no-referrer')
+    if (req.headers.host !== new URL(callback).host)
+      return res.writeHead(400).end('Invalid host.')
+    if (!dispatch)
+      return saved
+        ? res.writeHead(200).end('Session saved. Permissions pending.')
+        : res.writeHead(503, {'Retry-After':'3'}).end('Preparing authorization.')
+    try { dispatch(req, res) } catch {
+      if (!res.headersSent) res.writeHead(500)
+      res.end('Request failed.')
+    }
+  })
+}
+
+async function run() {
+  state = nonce()
+  receipt = verifier = authorization = tokens = undefined
   stage = 'discovery and registration'
   assert.equal(await auth(provider, opts), 'REDIRECT')
   stage = 'authorization parameter validation'
@@ -162,9 +215,7 @@ async function run() {
       verifier,
       challenge: expected.code_challenge,
     })
-  listener.on('request', (req, res) => {
-    res.setHeader('Cache-Control', 'no-store')
-    res.setHeader('Referrer-Policy', 'no-referrer')
+  dispatch = (req, res) => {
     if (
       req.method === 'GET' &&
       req.url === '/ready' &&
@@ -173,6 +224,11 @@ async function run() {
       return res.end(
         'AgentProof loopback ready for profile ' + profile.toUpperCase(),
       )
+    }
+    if (production && !used && req.method === 'GET' &&
+        req.headers.host === new URL(callback).host && req.url === '/start-' + profile) {
+      res.writeHead(302, { Location: authorization.href })
+      return res.end()
     }
     const bad = () => res.writeHead(400).end('Invalid callback.')
     if (
@@ -186,13 +242,13 @@ async function run() {
     if (accepted === undefined) return bad()
     if (accepted === null) {
       used = true
-      res.end('Authorization declined.')
+      receipt = res
       return finish(null)
     }
     used = true
-    res.end('Callback received. Check the local terminal for exchange status.')
+    receipt = res
     finish(accepted)
-  })
+  }
   stage = 'callback and sign-in preflight'
   const ready = new URL('/ready', callback)
   assert.equal(
@@ -237,7 +293,7 @@ async function run() {
     console.log('Pre-consent only. No code or token requested from a user.')
     return
   }
-  assert.ok(process.stdout.isTTY)
+  if (!production) assert.ok(process.stdout.isTTY)
   stage = 'browser consent'
   if (manual) {
     restore = hiddenCallback(process.stdin, validate, finish)
@@ -254,12 +310,14 @@ async function run() {
         ready.href +
         ' in the local browser first.',
     )
-  console.log(authorization.href)
+  if (production) console.log('Open', ready.origin + '/start-' + profile)
+  else console.log(authorization.href)
   const timer = setTimeout(() => finish(null), 600000)
   const code = await completion
   clearTimeout(timer)
   restore?.()
   restore = undefined
+  if (persistent && !code && !receipt) return
   assert.ok(code)
   stage = 'code exchange'
   assert.equal(
@@ -268,9 +326,16 @@ async function run() {
   )
   assert.ok(tokens?.access_token && tokens.issuer === issuer)
 
+  if (clean) {
+    stage = 'signed identity validation'
+    const inspect = await bindingVerifier()
+    const binding = inspect(tokens.access_token, profile)
+    stage = 'site audience validation'
+    assert.ok(binding.cleanSite && !binding.developmentSite)
+  }
   stage = 'private storage'
   const root = join(homedir(), '.agentproof-probe')
-  const dir = join(root, 'sdk-' + profile)
+  const dir = join(root, (clean ? 'apclean-sdk-' : production ? 'production-sdk-' : 'sdk-') + profile)
   for (const p of [root, dir]) {
     await mkdir(p, { recursive: true, mode: 0o700 })
     const info = await lstat(p)
@@ -287,21 +352,53 @@ async function run() {
     { mode: 0o600, flag: 'wx' },
   )
   await rename(temp, join(dir, 'session.json'))
+  saved = true
+  await respond(200, clean ? 'Clean site and account verified. Session saved. Permissions pending.' : 'Token exchange successful. Session saved. Permissions pending.')
   console.log(
     'OAuth exchange completed for profile ' +
       profile +
-      '. Verify identity via probe-permissions.',
+      '. Verify account and site permissions separately.',
   )
 }
-try {
-  await run()
-} catch {
+async function failed() {
+  if (stage === 'browser consent') await respond(403, 'Authorization declined.')
+  else if (stage === 'site audience validation')
+    await respond(403, 'Site mismatch. Select only ' + cleanHost + '. No new session saved.')
+  else if (stage === 'signed identity validation')
+    await respond(403, 'Signed profile could not be verified. No new session saved.')
+  else if (stage === 'private storage') await respond(500, 'Session storage failed.')
+  else await respond(502, 'Token exchange failed. No validated session.')
   console.error(
     'Stopped at ' + stage + '. Keep login URLs and callbacks private.',
   )
+}
+try {
+  await bind()
+  let backoff = 1000
+  do {
+    try {
+      await run()
+      backoff = 1000
+    } catch {
+      await failed()
+      if (!persistent) process.exitCode = 1
+      else if (!receipt) backoff = Math.min(backoff * 2, 60000)
+    } finally {
+      dispatch = undefined
+      restore?.()
+    }
+    if (persistent && !saved) await new Promise(resolve => setTimeout(resolve, backoff))
+  } while (persistent && !saved)
+  if (persistent && saved) {
+    receipt = tokens = verifier = authorization = undefined
+    await once(listener, 'close')
+  }
+} catch {
+  console.error('Could not run OAuth listener at ' + stage)
   process.exitCode = 1
 } finally {
   restore?.()
   listener.close()
-  listener.closeAllConnections()
+  listener.closeIdleConnections()
+  setTimeout(() => listener.closeAllConnections(), 3000).unref()
 }

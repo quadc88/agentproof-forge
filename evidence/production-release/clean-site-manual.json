@@ -1,0 +1,51 @@
+{
+  "source": "Operator report, 2026-12-18 MYT",
+  "site": "https://agentproof-clean-2026.atlassian.net",
+  "project": "APCLEAN",
+  "projectType": "Company-managed Kanban",
+  "issue": "APCLEAN-1",
+  "productionDistributionLinkInstall": "PASS",
+  "controlTowerRendered": "PASS",
+  "issuePanelRendered": "PASS",
+  "refreshEvidence": "No visible error",
+  "initialState": "No acceptance contract yet",
+  "scope": "Manual installation and UI smoke only. No backend, OAuth or workflow assertion.",
+  "operatorReportedAccess": {
+    "externalUserAccess": true,
+    "multipleSitesAndWorkspaces": true,
+    "oauth21": "default enabled",
+    "read": "17/17",
+    "write": "17/17",
+    "search": "4/4",
+    "delete": false,
+    "manage": false,
+    "atlassianSupportedDomains": true,
+    "apiTokenAuthentication": false
+  },
+  "appDetailsOperatorReport": {
+    "exposeToolsToMcpCompatibleApps": "Enabled",
+    "version": "2.0.0",
+    "status": "Up to date"
+  },
+  "profileBSitePicker": {
+    "visible": "one-atlas-vrjv.atlassian.net",
+    "cleanSiteVisible": false,
+    "accepted": false,
+    "source": "Operator report"
+  },
+  "profileBJiraAccessApproval": {
+    "source": "operator report",
+    "status": "Administrator approved access request",
+    "recordedAt": "2026-12-18T11:10:07+08:00",
+    "scope": "Grant approval only. Effective clean-site access requires separate verification."
+  },
+  "policyV1OperatorReport": {
+    "builder": "A",
+    "contractAdministrator": "A",
+    "projectAdministrator": "A",
+    "verifier": "B",
+    "projectMember": "B",
+    "maxRemediationAttempts": 5,
+    "demoMode": false
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "at": "2026-12-18T10:45:22+08:00",
+  "binding": "127.0.0.1:48831",
+  "redirect": "https://auth.atlassian.com/authorize",
+  "scope": "Actual LXC HTTP and local relay function only. PVE namespace and Windows SSH not observed.",
+  "direct": [
+    200,
+    302,
+    400,
+    302,
+    200,
+    200,
+    302,
+    400,
+    302,
+    200,
+    200,
+    302,
+    400,
+    302,
+    200
+  ],
+  "localRelay": [
+    200,
+    302,
+    400,
+    302,
+    200,
+    200,
+    302,
+    400,
+    302,
+    200,
+    200,
+    302,
+    400,
+    302,
+    200
+  ]
+}

@@ -1,0 +1,13 @@
+ok 1 - require all base scopes and only read access to Jira
+ok 2 - drop refresh, ID tokens and unrelated response fields before storage
+ok 3 - callback checks exact URI, state, duplicates, issuer, PKCE and denial
+ok 4 - hidden reader restores TTY, handles fragmented paste and accepts once
+ok 5 - profile verification checks exact project, issue, identity separation and permissions
+ok 6 - level two cannot start before P0, P1 and explicit no-cost authorization
+ok 7 - allow only development tools and private Atlassian consent origin
+ok 8 - conditional grant alone cannot start a product run, even if one approval flag changes
+ok 9 - bounded testing requires both the cost decision and the development grant
+# tests 9
+# pass 9
+# fail 0
+# skipped 0

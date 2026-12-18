@@ -1,0 +1,4 @@
+{"at": "2026-12-18T03:27:59.576856+00:00", "project": "APCLEAN", "issue": "APCLEAN-1", "schemeProjects": 1, "workflowSchemes": 1, "scopeMatches": true, "actorMatchesA": true, "transition": "Done", "validatorsBefore": 0, "capability": "AgentProof Done Gate", "validateHttp": 200, "errors": 0}
+{"at": "2026-12-18T03:28:01.572063+00:00", "updateHttp": 200}
+{"at": "2026-12-18T03:28:46.025934+00:00", "readback": "enabled", "productionKeyMatches": true, "otherWorkflowFieldsUnchanged": true, "children": ["APCLEAN-2", "APCLEAN-3", "APCLEAN-4"]}
+{"at": "2026-12-18T03:28:49.502115+00:00", "action": "premature Done", "http": 400, "agentProofDenial": true, "statusUnchanged": true, "finalCategory": "new"}

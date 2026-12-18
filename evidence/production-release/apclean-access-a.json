@@ -1,0 +1,23 @@
+{
+  "observedAt": "2026-12-18T03:04:52.660Z",
+  "profile": "a",
+  "cleanAudience": true,
+  "actorMatchesBothReads": true,
+  "names": [
+    "register-acceptance-contract",
+    "get-verification-status",
+    "get-next-agent-action",
+    "claim-agent-task",
+    "submit-delivery-evidence",
+    "record-verification-verdict",
+    "reconcile-remediations",
+    "export-acceptance-record"
+  ],
+  "project": "APCLEAN",
+  "issue": "APCLEAN-1",
+  "projectAdmin": false,
+  "uninitialized": true,
+  "policyVersion": 0,
+  "canBuild": false,
+  "canVerify": false
+}

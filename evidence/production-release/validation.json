@@ -1,0 +1,48 @@
+{
+  "sourceCommit": "346479e5dd71a6b6e21f56d8bd812552c4e8e972",
+  "checkedAt": "2026-12-18T09:52:14+0800",
+  "productionSiteMatch": true,
+  "major2": true,
+  "upToDate": true,
+  "eligible200": true,
+  "activeIndexes": 5,
+  "lintClean": true,
+  "npm run typecheck": {
+    "exit": 0,
+    "summary": []
+  },
+  "node --test test/copy.test.mjs test/panel-native.test.mjs test/ui.test.mjs scripts/oauth/policy.test.mjs": {
+    "exit": 1,
+    "summary": [
+      "# tests 12",
+      "# pass 8",
+      "# fail 4",
+      "# skipped 0"
+    ]
+  },
+  "npm ls --depth=0": {
+    "exit": 0,
+    "summary": []
+  },
+  "productionInstallRecheck": {
+    "at": "2026-12-18T10:05:54+08:00",
+    "source": "forge install list -e production --json --non-interactive",
+    "onlyProductionSite": "agentproof-clean-2026.atlassian.net",
+    "major": 2,
+    "status": "Up-to-date"
+  },
+  "oauthStartup": {
+    "profiles": [
+      "A",
+      "B"
+    ],
+    "registrationHTTP": [
+      201,
+      201
+    ],
+    "callback": "Separate IPv4 loopback ports",
+    "pkce": "S256",
+    "authorizationRedirectHost": "auth.atlassian.com",
+    "scope": "Discovery and registration only. No identity or application access inferred."
+  }
+}

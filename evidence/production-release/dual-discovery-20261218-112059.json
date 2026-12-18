@@ -1,0 +1,31 @@
+{
+  "observedAt": "2026-12-18T03:20:59.243Z",
+  "distinctSubjects": true,
+  "profiles": {
+    "a": {
+      "cleanSite": true,
+      "developmentSite": false,
+      "signatureAndProfileMatch": true,
+      "exactScope": true,
+      "listToolsAccepted": true,
+      "total": 8,
+      "development": 0,
+      "unsuffixed": 8,
+      "productionSuffix": 0
+    },
+    "b": {
+      "cleanSite": true,
+      "developmentSite": false,
+      "signatureAndProfileMatch": true,
+      "exactScope": true,
+      "listToolsAccepted": true,
+      "total": 8,
+      "development": 0,
+      "unsuffixed": 8,
+      "productionSuffix": 0
+    }
+  },
+  "allClean": true,
+  "projectAccess": "UNVERIFIED",
+  "toolCalls": 0
+}

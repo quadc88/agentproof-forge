@@ -1,0 +1,18 @@
+ok 1 - loopback HTTP success
+ok 2 - loopback HTTP persistent
+ok 3 - loopback HTTP failure
+ok 4 - loopback HTTP deny
+ok 5 - loopback HTTP storage
+ok 6 - require all base scopes and only read access to Jira
+ok 7 - drop refresh, ID tokens and unrelated response fields before storage
+ok 8 - callback checks exact URI, state, duplicates, issuer, PKCE and denial
+ok 9 - hidden reader restores TTY, handles fragmented paste and accepts once
+ok 10 - profile verification checks exact project, issue, identity separation and permissions
+ok 11 - level two cannot start before P0, P1 and explicit no-cost authorization
+ok 12 - allow only development tools and private Atlassian consent origin
+ok 13 - conditional grant alone cannot start a product run, even if one approval flag changes
+ok 14 - bounded testing requires both the cost decision and the development grant
+# tests 14
+# pass 14
+# fail 0
+# skipped 0

@@ -1,0 +1,33 @@
+{
+  "observedAt": "2026-12-18T02:50:53.868Z",
+  "distinctSubjects": true,
+  "profiles": {
+    "a": {
+      "signatureAndProfileMatch": true,
+      "exactScope": true,
+      "listToolsAccepted": true,
+      "total": 8,
+      "development": 8,
+      "unsuffixed": 0,
+      "productionSuffix": 0
+    },
+    "b": {
+      "signatureAndProfileMatch": true,
+      "exactScope": true,
+      "listToolsAccepted": true,
+      "total": 8,
+      "development": 8,
+      "unsuffixed": 0,
+      "productionSuffix": 0
+    }
+  },
+  "siteBinding": "UNVERIFIED",
+  "projectAccess": "UNVERIFIED",
+  "toolCalls": 0,
+  "independentInstallRecheck": {
+    "observedAt": "2026-12-18T10:51:19+08:00",
+    "onlyProductionSite": "agentproof-clean-2026.atlassian.net",
+    "major": 2,
+    "status": "Up-to-date"
+  }
+}

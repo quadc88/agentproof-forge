@@ -1,0 +1,2 @@
+Manifest boundaries, handler names and resources OK
+10 synthetic local gate and role assertions OK. No Jira or Forge calls.

@@ -165,6 +165,11 @@ test('bounded testing requires both the cost decision and the development grant'
   const grant = state.conditionalProductUpgrade
   grant.status = 'READY'
   grant.costVerified = false
+  // Exercise both grant states on this test's private copy, even after development closes.
+  grant.freeAllowanceTestingAuthorized = true
+  state.priorityGates.productDevelopmentAuthorized = false
+  assert.throws(() => target(state, 'APTEST-3'))
+  state.priorityGates.productDevelopmentAuthorized = true
   assert.equal(target(state, 'APTEST-3').key, 'APTEST-3')
   grant.freeAllowanceTestingAuthorized = false
   assert.throws(() => target(state, 'APTEST-3'))

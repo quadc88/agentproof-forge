@@ -1,0 +1,84 @@
+{
+  "observedAt": "2026-12-18T02:58:21.016Z",
+  "manifestAndProductionToolKeysMatch": true,
+  "tools": [
+    "register-acceptance-contract",
+    "get-verification-status",
+    "get-next-agent-action",
+    "claim-agent-task",
+    "submit-delivery-evidence",
+    "record-verification-verdict",
+    "reconcile-remediations",
+    "export-acceptance-record"
+  ],
+  "environment": "PRODUCTION",
+  "version": "2.0.0",
+  "eligible": true,
+  "onlyProductionInstall": "agentproof-clean-2026.atlassian.net",
+  "status": "Up-to-date",
+  "bothOAuthResourcesAndIssuersMatch": true,
+  "toolsListRuns": [
+    {
+      "observedAt": "2026-12-18T02:58:23.972Z",
+      "distinctSubjects": true,
+      "profiles": {
+        "a": {
+          "cleanSite": false,
+          "developmentSite": true,
+          "signatureAndProfileMatch": true,
+          "exactScope": true,
+          "listToolsAccepted": true,
+          "total": 8,
+          "development": 8,
+          "unsuffixed": 0,
+          "productionSuffix": 0
+        },
+        "b": {
+          "cleanSite": false,
+          "developmentSite": true,
+          "signatureAndProfileMatch": true,
+          "exactScope": true,
+          "listToolsAccepted": true,
+          "total": 8,
+          "development": 8,
+          "unsuffixed": 0,
+          "productionSuffix": 0
+        }
+      },
+      "allClean": false,
+      "projectAccess": "UNVERIFIED",
+      "toolCalls": 0
+    },
+    {
+      "observedAt": "2026-12-18T02:58:25.497Z",
+      "distinctSubjects": true,
+      "profiles": {
+        "a": {
+          "cleanSite": false,
+          "developmentSite": true,
+          "signatureAndProfileMatch": true,
+          "exactScope": true,
+          "listToolsAccepted": true,
+          "total": 8,
+          "development": 8,
+          "unsuffixed": 0,
+          "productionSuffix": 0
+        },
+        "b": {
+          "cleanSite": false,
+          "developmentSite": true,
+          "signatureAndProfileMatch": true,
+          "exactScope": true,
+          "listToolsAccepted": true,
+          "total": 8,
+          "development": 8,
+          "unsuffixed": 0,
+          "productionSuffix": 0
+        }
+      },
+      "allClean": false,
+      "projectAccess": "UNVERIFIED",
+      "toolCalls": 0
+    }
+  ]
+}

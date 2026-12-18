@@ -4,7 +4,7 @@
   "project": "agentproof-forge",
   "currentStage": "STAGE_3_RELEASE_READY",
   "activeMilestone": "M3.3_HUMAN_GATE_2",
-  "status": "PENDING_HUMAN_GATE_2",
+  "status": "BLOCKED",
   "completedMilestones": [
     "M1.3",
     "M2.6"
@@ -15,16 +15,16 @@
     "P03_customEntityConditionalTx": "PASS",
     "P04_functionWorkflowValidator": "PASS",
     "P05_operationPermissions": "PASS",
-    "P06a_distributionPrerequisites": "PENDING"
+    "P06a_distributionPrerequisites": "PASS"
   },
   "stage3Release": {
-    "P06b_productionSharingCleanInstall": "PENDING",
+    "P06b_productionSharingCleanInstall": "BLOCKED",
     "deadline": "2026-12-22 12:00 PM PT",
     "audit": "Dec 17–18 audit at 6b8a7fb found a clean tree with reviewed build paths unchanged from 837d771. Authenticated Forge lint passed with 0 errors and 0 warnings. Development major 3 was Up-to-date and Runs on Atlassian eligible. Before handoff, main...HEAD was 0 41 (fast-forward possible).",
     "SDK_01": "SDK-01 tracks an upstream Atlassian schema bug. Standalone @forge/manifest 13.11.0 lacks app.rovo, so T-19 remains BLOCKED despite static policy PASS, authenticated Forge lint PASS and prior development deploy PASS.",
-    "authorization": "The operator authorized one production deployment for Codegeist 2026 submission only. V1.2.1 standards remain unchanged. R02–R05 live checks, T-19 standalone SDK schema compatibility (SDK-01) and non-judge P1 UI checks remain BLOCKED and deferred. P-06a distribution and Sharing activation and P-06b clean-site installation and production MCP OAuth verification are both PENDING operator execution.",
+    "authorization": "The operator authorized one production deployment for Codegeist 2026 submission only. V1.2.1 standards remain unchanged. R02–R05 live checks, T-19 standalone SDK schema compatibility (SDK-01) and non-judge P1 UI checks remain BLOCKED and deferred. Operator confirmed production link installation, both UI surfaces and the expected empty state. Refresh showed no visible error. Forge CLI independently confirmed the clean site on major 2, up to date. Only isolated APCLEAN validation authorized. No submission.",
     "releaseAuthorized": false,
-    "P06a_distributionSharing": "PENDING",
+    "P06a_distributionSharing": "PASS_OPERATOR_LINK_USED",
     "production": {
       "version": "2.0.0",
       "commit": "e9119ebb55ac94f00d17a19d7fb1e11e8679d9c9",
@@ -32,6 +32,47 @@
       "runsOnAtlassianEligible": true,
       "activeIndexes": 5,
       "evidence": "evidence/production-release/"
+    },
+    "cleanSite": {
+      "manualInstall": "PASS",
+      "manualUISmoke": "PASS",
+      "cliInstallation": "PASS",
+      "productionOAuth": "PASS",
+      "coreWalkthrough": "BLOCKED",
+      "review": "evidence/production-release/review.md",
+      "localPolicySuite": "PASS_9_OF_9_AFTER_TEST_FIX",
+      "operatorGrant": "APCLEAN isolated production validation only. Contract registration, evidence submission, independent approval, remediation creation and workflow transitions authorized. CONTEST-01 retained. No submission.",
+      "oauthInitiated": "Both clean-site OAuth profiles verified and all eight production tools discovered. Policy v1. A submitted two real test runs. Three remediation children were confirmed by Jira. The fixed run awaits independent verification. Jira rejected early Done with the AgentProof message and unchanged status. B receives 403 FORGE_USER_CONSENT_REQUIRED on both project and issue reads. No approval, positive export or final Done yet.",
+      "identityAndAccess": "BLOCKED",
+      "oauthEvidence": "evidence/production-release/oauth-attempts.json",
+      "distinctOAuthIdentities": "PASS",
+      "productionToolDiscovery": "PASS",
+      "projectAccess": "BLOCKED",
+      "discoveryEvidence": "evidence/production-release/dual-discovery-20261218-112059.json",
+      "siteBinding": "PASS",
+      "siteBindingEvidence": "evidence/production-release/dual-discovery-20261218-112059.json",
+      "productionDiscoveryA": "PASS",
+      "productionReadA": "PASS",
+      "productionReadB": "BLOCKED_FORGE_USER_CONSENT_REQUIRED",
+      "projectPolicy": "V1_CONFIRMED",
+      "productionDiscoveryB": "PASS",
+      "deliveryEvidence": "evidence/production-release/apclean-trace.jsonl",
+      "workflowEvidence": "evidence/production-release/apclean-workflow.jsonl",
+      "currentIssue": "APCLEAN-1",
+      "currentLifecycle": "AWAITING_INDEPENDENT_VERIFICATION",
+      "runNumber": 2,
+      "version": 12,
+      "remediationChildren": [
+        "APCLEAN-2",
+        "APCLEAN-3",
+        "APCLEAN-4"
+      ],
+      "prematureDone": "PASS_DENIED",
+      "earlyExport": "PASS_DENIED",
+      "independentReview": "BLOCKED",
+      "finalDone": "BLOCKED",
+      "positiveExport": "BLOCKED",
+      "liveToolCallsDistinct": 7
     }
   },
   "priorityGates": {
@@ -94,7 +135,7 @@
       "scope": "The operator authorized one production deployment for Codegeist 2026 submission only. V1.2.1 standards remain unchanged. R02–R05 live checks, T-19 standalone SDK schema compatibility (SDK-01) and non-judge P1 UI checks remain BLOCKED and deferred."
     }
   ],
-  "lastUpdated": "2026-12-18T09:07:05+08:00",
+  "lastUpdated": "2026-12-18T11:29:54+08:00",
   "milestones": {
     "M1.1": "BLOCKED",
     "M1.2": "BLOCKED",

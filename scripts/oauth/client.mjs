@@ -3,6 +3,8 @@ import { StreamableHTTPClientTransport } from '@modelcontextprotocol/sdk/client/
 import { open, lstat, constants } from 'node:fs/promises'
 import { homedir } from 'node:os'
 import { join } from 'node:path'
+import { bindingVerifier } from './site-binding.mjs'
+import { createHash } from 'node:crypto'
 import { verifyScope } from './policy.mjs'
 const endpoint =
   'https://mcp.atlassian.com/forge/61cdba7c-53d4-4e32-b9e0-f3a98f3adf4b'
@@ -41,9 +43,26 @@ export async function connect(
   requireExplicitScope = false,
   deadline,
 ) {
+  return openSession(profile, tools, consent, inventory, requireExplicitScope, deadline)
+}
+
+// Only tools/list is permitted for production discovery. No callable handle escapes.
+export async function productionInventory(profile, inspect, clean=false) {
+  check(typeof inspect === 'function')
+  return openSession(profile, [], undefined, undefined, true, AbortSignal.timeout(20000), inspect, clean)
+}
+
+// Fixed to the two read actions for the authorized validation project.
+export async function cleanAccess(profile, expected) {
+  const inspect = await bindingVerifier()
+  return openSession(profile, expected, undefined, undefined, true, AbortSignal.timeout(30000),
+    token => inspect(token, profile), true, true)
+}
+
+async function openSession(profile, tools, consent, inventory, requireExplicitScope, deadline, inspect, clean, readAccess = false) {
   check(['a', 'b'].includes(profile))
   const root = join(homedir(), '.agentproof-probe'),
-    dir = join(root, 'sdk-' + profile)
+    dir = join(root, (inspect ? (clean ? 'apclean-sdk-' : 'production-sdk-') : 'sdk-') + profile)
   for (const p of [root, dir]) {
     const info = await lstat(p)
     check(
@@ -86,12 +105,15 @@ export async function connect(
         Date.now() + 5000 < receivedAt + t.expires_in * 1000,
     )
   valid()
+  const identity = inspect ? await inspect(t.access_token) : undefined
+  if (readAccess) check(clean && identity.cleanSite && !identity.developmentSite)
   const client = new Client({ name: 'agentproof-local', version: '1.2.1' })
   const transport = new StreamableHTTPClientTransport(new URL(endpoint), {
     fetch: async (url, init) => {
       valid()
       check(String(url.url ?? url) === endpoint)
       const headers = new Headers(init?.headers)
+      if (inspect) headers.set('Cache-Control','no-cache, no-store')
       headers.set('Authorization', 'Bearer ' + t.access_token)
       const signal =
         deadline && init?.signal
@@ -103,6 +125,43 @@ export async function connect(
   try {
     await client.connect(transport)
     const list = await client.listTools()
+    if (inspect) {
+      check(!list.nextCursor)
+      if (readAccess) {
+        const names = list.tools.map(t => t.name)
+        check(names.length === 8 && new Set(tools).size === 8 && tools.every(n => names.includes(n)))
+        const read = async (name, args) => {
+          check(names.includes(name))
+          const reply = await client.callTool({name, arguments: args})
+          check(!reply.isError)
+          const row = reply.structuredContent ?? JSON.parse(reply.content[0].text)
+          if (row.statusCode === 403 && row.error === 'FORGE_USER_CONSENT_REQUIRED')
+            throw Error('FORGE_USER_CONSENT_REQUIRED')
+          check(typeof row.actorAccountId === 'string' &&
+            createHash('sha256').update(row.actorAccountId).digest('hex') === identity.hash)
+          return row
+        }
+        const project = await read('get-next-agent-action', {
+          projectKeyOrId:'APCLEAN', role:profile === 'a' ? 'builder' : 'verifier', maxIssues:1,
+        })
+        check(!!project.projectId && typeof project.admin === 'boolean')
+        const issue = await read('get-verification-status', {issueKeyOrId:'APCLEAN-1'})
+        check(issue.projectId === project.projectId && (issue.projectKey === undefined || issue.projectKey === 'APCLEAN') &&
+          issue.issueKey === 'APCLEAN-1' && Number.isSafeInteger(issue.policyVersion) &&
+          (issue.error === 'UNINITIALIZED'
+            ? typeof issue.canBuild === 'boolean' && typeof issue.canVerify === 'boolean'
+            : issue.statusCode === 200 && typeof issue.canReview === 'boolean'))
+        await client.close()
+        return {observedAt:new Date().toISOString(), profile, cleanAudience:true,
+          actorMatchesBothReads:true, names, project:'APCLEAN', issue:'APCLEAN-1',
+          projectAdmin:project.admin, uninitialized:issue.error === 'UNINITIALIZED',
+          policyVersion:issue.policyVersion, maxAttempts:issue.maxAttempts,
+          canBuild:issue.canBuild, canVerify:issue.canVerify,
+          canReview:issue.canReview, canTransition:issue.canTransition}
+      }
+      await client.close()
+      return { identity, names: list.tools.map(t => t.name) }
+    }
     inventory?.(
       list.tools.map((t) => ({
         name: t.name,
@@ -141,8 +200,9 @@ export async function connect(
         return data
       },
     }
-  } catch {
+  } catch (err) {
     await client.close()
+    if (readAccess && err.message === 'FORGE_USER_CONSENT_REQUIRED') throw err
     throw Error('Check OAuth session and exposed tools')
   }
 }
