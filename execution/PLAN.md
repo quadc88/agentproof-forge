@@ -1,8 +1,10 @@
 # PLAN.md — AgentProof V1.2.1 Execution Roadmap (Target Ready: 2026-12-20)
 
-**Final status, 17 December 2026.** The [final R1 window](../evidence/r1-final/README.md) closed after 55 operations. Both authorized development deployments were used. Automatic clean restoration to 3.5.0 verified. R01 observable gate passed. R02–R05, final P0/P1 and release remain blocked. [Independent review](REVIEW.md) and [release checklist](HANDOFF.md) supersede all earlier scheduling and authorization notes. No live authority remains.
+**Stage 3 · M3.3 Human Gate 2 · 18 December 2026**
 
-[Closure preparation](CLOSURE.md) is complete offline. The independent reviewer accepted R01 within its observable scope and clean restoration on 837d771. The deterministic 3.5.0 runner, separate archive checker and [submission draft](SUBMISSION.md) await the decision in [HANDOFF](HANDOFF.md). Neither rehearsal nor static policy results change live acceptance.
+Codegeist deadline **2026-12-22 12:00 PM PT**. Explicit operator authorization is required for `forge deploy -e production`, Sharing activation and P-06b clean-site installation. No release approval has been granted.
+
+Architect/PM closed development for Codegeist. R01–R05 local regression PASS and R01 observable live PASS. R02–R05 live closure and hidden remote-row checks are deferred and unverified. Forge CLI has no supported remote single-row entity reader. M2.8 (Level 2, P1+) moves to post-contest V2. See the [handoff](HANDOFF.md) for audit evidence and SDK-01. Earlier development window instructions are historical.
 
 ## Stage 1 — Live Platform Probe (Non-Production Dev Site)
 Development 2.2.0 passed P-02 through P-05. Development 3.2.0 was installed under COST-01, SDK-01 and SEQ-02. Stored policy v3, both profiles and Level 1 passed. See [remaining checks](HANDOFF.md). Distribution prerequisites move to Stage 3 without waiver.
@@ -28,7 +30,7 @@ SEQ-01 (operator approved 2026-12-15) permits independent Stage 2 code and local
 - [ ] **M2.7 [P1]** Implement Forge UI Kit `issuePanel.tsx` (distinct Formal vs Demo badges, E1/E2 matrix, Lease/Outbox status, authorized human Verifier controls, one-click Acceptance Record copy), `projectBoard.tsx` (Control Tower + Project Admin role/demo config), and `skill.md` + `README.md`; verify live in dev site.
 
 ### Track C: `P1+` Autonomous Agent Runner (Live only after P0 and P1 pass)
-- [ ] **M2.8 [P1+]** Implement **Level 2 Autonomous Agent Runner** (`codex exec` + `skill.md` Builder/Verifier loop against `demo-target-repo/` and live dual-account MCP); execute & save raw transcript to `evidence/live-tests/level2-runner.log`.
+- [ ] **M2.8 [P1+] — Deferred to post-contest V2.** Implement **Level 2 Autonomous Agent Runner** (`codex exec` + `skill.md` Builder/Verifier loop against `demo-target-repo/` and live dual-account MCP); execute & save raw transcript to `evidence/live-tests/level2-runner.log`.
 
 ## Stage 3 — Independent Acceptance & Authorized Submission
 - [x] **M3.1** Prepare [handoff](HANDOFF.md), [review brief and evidence bundle](REVIEW.md) for independent GPT audit. Packaging only. Independent review and release remain pending.

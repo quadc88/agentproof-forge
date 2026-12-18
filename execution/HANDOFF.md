@@ -1,14 +1,16 @@
 # AgentProof · final independent acceptance handoff
 
-**Clean development 3.5.0 restored. Release BLOCKED.** Both authorized deployments are spent. The closed window has no remaining authority. Do not restart the service, replay requests, alter fixtures, deploy or request new OAuth consent. [Final evidence and per-finding decisions](../evidence/r1-final/README.md) supersede previous operational instructions. [Independent review brief](REVIEW.md).
+**Stage 3 · M3.3 Human Gate 2 · 18 December 2026**
 
-## One authorization request
+Codegeist deadline **2026-12-22 12:00 PM PT**. Explicit operator authorization is required for `forge deploy -e production`, Sharing activation and P-06b clean-site installation. No release approval has been granted.
 
-Approve the [clean-only protocol](CLOSURE.md) on the reviewed preparation commit, conditional on a fresh zero-charge Developer Console reading and adequate free headroom. Permit read-only official Atlassian documentation and public package compatibility checks, development log and narrowly scoped storage feasibility checks, independent renewal of the two expired profiles, and the missing read-only browser observations. Never send credentials or private rows in chat.
+Dec 17–18 audit at 6b8a7fb found a clean tree with reviewed build paths unchanged from 837d771. Authenticated Forge lint passed with 0 errors and 0 warnings. Development major 3 was Up-to-date and Runs on Atlassian eligible. Before handoff, main...HEAD was 0 41 (fast-forward possible).
 
-For the automated run authorize **20 minutes, at most 84 logical operations, zero deployments, zero new parents and two children under APTEST-18**. Reuse only 66417 and 66418. Reconcile both, conditionally amend Q only with confirmed archive access, move P alone to APISO, check denial and reconcile the destination. Permit local verification of only the specified state and receipt pairs if available. The [offline rehearsals](../evidence/closure/README.md) grant no live authority. Stop before writes if either historical diagnostic is missing. No new fault injection, transition, production, Sharing, distribution, Level 2 or paid activity is requested.
+SDK-01 tracks an upstream Atlassian schema bug. Standalone @forge/manifest 13.11.0 lacks app.rovo, so T-19 remains BLOCKED despite static policy PASS, authenticated Forge lint PASS and prior development deploy PASS.
 
-## Release-readiness checklist
+Architect/PM closed development for Codegeist. R01–R05 local regression PASS and R01 observable live PASS. R02–R05 live closure and hidden remote-row checks are deferred and unverified. Forge CLI has no supported remote single-row entity reader. M2.8 (Level 2, P1+) moves to post-contest V2. Both historical markers passed logLines and logProof. Archive read confirmation remains unknown. The prior closure proposal is inactive.
+
+## Acceptance record and deferred checks
 
 - [x] **Safety closeout.** Verified the idle watchdog's independent restoration, clean inventory, original Jira installation, eligibility, scopes, modules and functions. Preserve the 55-operation ledger, APTEST-17 and APTEST-18, and all historical fixtures. Entry cost evidence is specific to this window.
 - [x] **R01 observable live gate.** Earlier unresolved work persisted through E2. Export and Jira Done were denied. No additional historical delivery loop is needed.

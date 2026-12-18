@@ -2,9 +2,9 @@
   "specVersion": "1.2.1",
   "specStatus": "FROZEN",
   "project": "agentproof-forge",
-  "currentStage": "STAGE_2_DEVELOPMENT",
-  "activeMilestone": "CLEAN_350_CLOSURE_AUTHORIZATION",
-  "status": "BLOCKED",
+  "currentStage": "STAGE_3_RELEASE_READY",
+  "activeMilestone": "M3.3_HUMAN_GATE_2",
+  "status": "PENDING_HUMAN_GATE_2",
   "completedMilestones": [
     "M1.3",
     "M2.6"
@@ -18,12 +18,17 @@
     "P06a_distributionPrerequisites": "BLOCKED"
   },
   "stage3Release": {
-    "P06b_productionSharingCleanInstall": "PENDING_HUMAN_GATE_2"
+    "P06b_productionSharingCleanInstall": "PENDING_HUMAN_GATE_2",
+    "deadline": "2026-12-22 12:00 PM PT",
+    "audit": "Dec 17–18 audit at 6b8a7fb found a clean tree with reviewed build paths unchanged from 837d771. Authenticated Forge lint passed with 0 errors and 0 warnings. Development major 3 was Up-to-date and Runs on Atlassian eligible. Before handoff, main...HEAD was 0 41 (fast-forward possible).",
+    "SDK_01": "SDK-01 tracks an upstream Atlassian schema bug. Standalone @forge/manifest 13.11.0 lacks app.rovo, so T-19 remains BLOCKED despite static policy PASS, authenticated Forge lint PASS and prior development deploy PASS.",
+    "authorization": "Explicit operator authorization is required for `forge deploy -e production`, Sharing activation and P-06b clean-site installation.",
+    "releaseAuthorized": false
   },
   "priorityGates": {
     "P0_coreAndLevel1Runner": "BLOCKED",
     "P1_uiAndExports": "BLOCKED",
-    "P1_plus_level2CodexRunner": "BLOCKED",
+    "P1_plus_level2CodexRunner": "DEFERRED_POST_CONTEST_V2",
     "productDevelopmentAuthorized": false,
     "level2NoCostAuthorized": false
   },
@@ -66,9 +71,15 @@
       "approvedBy": "operator",
       "date": "2026-12-15",
       "scope": "Development integration allowed with canonical app.rovo. Require authenticated validation and actual platform verification. Keep standalone SDK test BLOCKED."
+    },
+    {
+      "id": "CODEGEIST-01",
+      "approvedBy": "Architect/PM",
+      "date": "2026-12-18",
+      "scope": "Architect/PM closed development for Codegeist. R01–R05 local regression PASS and R01 observable live PASS. R02–R05 live closure and hidden remote-row checks are deferred and unverified. Forge CLI has no supported remote single-row entity reader. M2.8 (Level 2, P1+) moves to post-contest V2."
     }
   ],
-  "lastUpdated": "2026-12-17T09:04:05+08:00",
+  "lastUpdated": "2026-12-18T08:42:48+08:00",
   "milestones": {
     "M1.1": "BLOCKED",
     "M1.2": "BLOCKED",
@@ -175,7 +186,7 @@
     "M2.4": "All eight actions and protected workflow verified.",
     "M2.7": "Both panels render. Formal E2 clear, demo blocked with three PASS reviews and warning. Both actual copies accepted by independent reviewer. Formal matrix and role controls unverified.",
     "M2.6": "Live Level 1 and required security controls passed, including T-16.",
-    "M2.8": "Dormant wrapper and lockout test only. Execution deferred until P0 and P1 pass and no-cost use is authorized."
+    "M2.8": "Deferred to post-contest V2. Dormant wrapper and lockout test only."
   },
   "conditionalProductUpgrade": {
     "approvedBy": "operator",
@@ -591,7 +602,7 @@
     "scope": "Read-only development checks only. See historicalDeployment320 for previous live results."
   },
   "closurePreparation": {
-    "scope": "Offline only. Supersedes prior live authorizations. No new defects inferred from missing evidence.",
+    "scope": "Development closed. Prior proposal archived without authorization.",
     "liveOperationsAuthorized": 0,
     "deploymentsAuthorized": 0,
     "releaseAuthorized": false,
@@ -627,7 +638,7 @@
     },
     "sessions": "A_AND_B_EXPIRED_LOCAL_METADATA_ONLY",
     "privateArchiveRead": "UNCONFIRMED",
-    "historicalDiagnostics": "UNVERIFIED",
+    "historicalDiagnostics": "PRESENT_VALID",
     "protocol": "execution/CLOSURE.md",
     "releaseChecklist": "execution/HANDOFF.md",
     "offlineDraft": "execution/SUBMISSION.md"
