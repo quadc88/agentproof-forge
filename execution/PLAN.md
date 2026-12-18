@@ -2,7 +2,11 @@
 
 **Stage 3 · M3.3 Human Gate 2 · 18 December 2026**
 
-Codegeist deadline **2026-12-22 12:00 PM PT**. Explicit operator authorization is required for `forge deploy -e production`, Sharing activation and P-06b clean-site installation. No release approval has been granted.
+Codegeist deadline **2026-12-22 12:00 PM PT**. Production 2.0.0 deployed from clean main e9119eb after lint passed. Runs on Atlassian eligible. All five indexes ACTIVE. See [production evidence](../evidence/production-release/).
+
+**CONTEST-01**. The operator authorized one production deployment for Codegeist 2026 submission only. V1.2.1 standards remain unchanged. R02–R05 live checks, T-19 standalone SDK schema compatibility (SDK-01) and non-judge P1 UI checks remain BLOCKED and deferred.
+
+P-06a distribution and Sharing activation and P-06b clean-site installation and production MCP OAuth verification are both PENDING operator execution. Forge reported new scopes or egress URLs. No installation or upgrade was performed.
 
 Architect/PM closed development for Codegeist. R01–R05 local regression PASS and R01 observable live PASS. R02–R05 live closure and hidden remote-row checks are deferred and unverified. Forge CLI has no supported remote single-row entity reader. M2.8 (Level 2, P1+) moves to post-contest V2. See the [handoff](HANDOFF.md) for audit evidence and SDK-01. Earlier development window instructions are historical.
 

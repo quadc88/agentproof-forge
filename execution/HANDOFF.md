@@ -2,7 +2,11 @@
 
 **Stage 3 · M3.3 Human Gate 2 · 18 December 2026**
 
-Codegeist deadline **2026-12-22 12:00 PM PT**. Explicit operator authorization is required for `forge deploy -e production`, Sharing activation and P-06b clean-site installation. No release approval has been granted.
+Codegeist deadline **2026-12-22 12:00 PM PT**. Production 2.0.0 deployed from clean main e9119eb after lint passed. Runs on Atlassian eligible. All five indexes ACTIVE. See [production evidence](../evidence/production-release/).
+
+**CONTEST-01**. The operator authorized one production deployment for Codegeist 2026 submission only. V1.2.1 standards remain unchanged. R02–R05 live checks, T-19 standalone SDK schema compatibility (SDK-01) and non-judge P1 UI checks remain BLOCKED and deferred.
+
+P-06a distribution and Sharing activation and P-06b clean-site installation and production MCP OAuth verification are both PENDING operator execution. Forge reported new scopes or egress URLs. No installation or upgrade was performed.
 
 Dec 17–18 audit at 6b8a7fb found a clean tree with reviewed build paths unchanged from 837d771. Authenticated Forge lint passed with 0 errors and 0 warnings. Development major 3 was Up-to-date and Runs on Atlassian eligible. Before handoff, main...HEAD was 0 41 (fast-forward possible).
 
@@ -18,7 +22,7 @@ Architect/PM closed development for Codegeist. R01–R05 local regression PASS a
 - [ ] **R04 and R05.** Require collision-specific atomic rollback and successful archive digest linkage, plus verified expiry under the original actor with proof of no repeated external write. A 409 or the passage of time alone is insufficient. These gaps need a separately authorized decision before any new live action.
 - [ ] **P0 platform gates.** Record post-window actual and forecast charges, usage against allowances, warnings and any unavailable fields. Preserve COST-01 as a bounded development exception. Consult the [standalone diagnosis](../evidence/closure/README.md). P-01 billing settings, metric freshness and T-19 standalone SDK compatibility remain unresolved. SDK-01 authorizes development integration only. Retain canonical app.rovo and apforge. Do not waive or substitute authenticated validation for the standalone audit.
 - [ ] **P1 interface.** Preserve the [accepted 3.3.0 browser and clipboard evidence](../evidence/r1-consolidation/browser.json). Formal matrix and independent notes, lease display, role-specific controls and visibility remain unverified. Keyboard and denied-copy fallback are unobserved. Compare A and B on the formal panel and Control Tower without saving. Check active lease and verifier-only actions only in an eligible state. If absent, leave those observations blocked. Do not manufacture a lease or replay delivery. No blank-panel fix is indicated.
-- [ ] **Independent decision and distribution.** Obtain final P0/P1 review. Resolve deferred P-06a under SEQ-02 before release. Human Gate 2 is required for production and Sharing before P-06b clean-site validation. No Marketplace, paid usage or Level 2 execution. Subscription execution remains blocked. After separate release authorization and installation proof, review the [draft and storyboard](SUBMISSION.md), redact any captures, record the video and obtain submission approval.
+- [ ] **Independent decision and distribution.** Obtain final P0/P1 review. Resolve deferred P-06a under SEQ-02 before release. Human Gate 2 Step 1 is complete. Sharing remains pending. No Marketplace, paid usage or Level 2 execution. Subscription execution remains blocked. After separate release authorization and installation proof, review the [draft and storyboard](SUBMISSION.md), redact any captures, record the video and obtain submission approval.
 
 ## Residual boundaries
 

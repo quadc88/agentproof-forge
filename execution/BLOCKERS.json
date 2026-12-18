@@ -3,13 +3,13 @@
   "activeBlockers": [
     {
       "id": "M3.3",
-      "status": "BLOCKED",
-      "reason": "Explicit operator authorization is required for `forge deploy -e production`, Sharing activation and P-06b clean-site installation."
+      "status": "PENDING",
+      "reason": "CONTEST-01. Production 2.0.0 deployed from clean main e9119eb after lint passed. Runs on Atlassian eligible. All five indexes ACTIVE. P-06a distribution and Sharing activation and P-06b clean-site installation and production MCP OAuth verification are both PENDING operator execution."
     },
     {
       "id": "M1.1",
       "status": "BLOCKED",
-      "reason": "14:52 MYT pre-window observation showed USD 0 actual and forecast. Post-run usage, metric freshness and billing settings unverified. SDK-01 remains limited to development."
+      "reason": "Operator pre-deploy snapshot at 08:41 MYT on December 18 showed USD 0 extra and forecast. See evidence/production-release/usage-2026-12-18.json. Post-deploy usage and billing settings remain unverified."
     },
     {
       "id": "M1.2",

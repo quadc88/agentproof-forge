@@ -15,15 +15,24 @@
     "P03_customEntityConditionalTx": "PASS",
     "P04_functionWorkflowValidator": "PASS",
     "P05_operationPermissions": "PASS",
-    "P06a_distributionPrerequisites": "BLOCKED"
+    "P06a_distributionPrerequisites": "PENDING"
   },
   "stage3Release": {
-    "P06b_productionSharingCleanInstall": "PENDING_HUMAN_GATE_2",
+    "P06b_productionSharingCleanInstall": "PENDING",
     "deadline": "2026-12-22 12:00 PM PT",
     "audit": "Dec 17–18 audit at 6b8a7fb found a clean tree with reviewed build paths unchanged from 837d771. Authenticated Forge lint passed with 0 errors and 0 warnings. Development major 3 was Up-to-date and Runs on Atlassian eligible. Before handoff, main...HEAD was 0 41 (fast-forward possible).",
     "SDK_01": "SDK-01 tracks an upstream Atlassian schema bug. Standalone @forge/manifest 13.11.0 lacks app.rovo, so T-19 remains BLOCKED despite static policy PASS, authenticated Forge lint PASS and prior development deploy PASS.",
-    "authorization": "Explicit operator authorization is required for `forge deploy -e production`, Sharing activation and P-06b clean-site installation.",
-    "releaseAuthorized": false
+    "authorization": "The operator authorized one production deployment for Codegeist 2026 submission only. V1.2.1 standards remain unchanged. R02–R05 live checks, T-19 standalone SDK schema compatibility (SDK-01) and non-judge P1 UI checks remain BLOCKED and deferred. P-06a distribution and Sharing activation and P-06b clean-site installation and production MCP OAuth verification are both PENDING operator execution.",
+    "releaseAuthorized": false,
+    "P06a_distributionSharing": "PENDING",
+    "production": {
+      "version": "2.0.0",
+      "commit": "e9119ebb55ac94f00d17a19d7fb1e11e8679d9c9",
+      "deploy": "PASS",
+      "runsOnAtlassianEligible": true,
+      "activeIndexes": 5,
+      "evidence": "evidence/production-release/"
+    }
   },
   "priorityGates": {
     "P0_coreAndLevel1Runner": "BLOCKED",
@@ -77,9 +86,15 @@
       "approvedBy": "Architect/PM",
       "date": "2026-12-18",
       "scope": "Architect/PM closed development for Codegeist. R01–R05 local regression PASS and R01 observable live PASS. R02–R05 live closure and hidden remote-row checks are deferred and unverified. Forge CLI has no supported remote single-row entity reader. M2.8 (Level 2, P1+) moves to post-contest V2."
+    },
+    {
+      "id": "CONTEST-01",
+      "approvedBy": "operator",
+      "date": "2026-12-18",
+      "scope": "The operator authorized one production deployment for Codegeist 2026 submission only. V1.2.1 standards remain unchanged. R02–R05 live checks, T-19 standalone SDK schema compatibility (SDK-01) and non-judge P1 UI checks remain BLOCKED and deferred."
     }
   ],
-  "lastUpdated": "2026-12-18T08:42:48+08:00",
+  "lastUpdated": "2026-12-18T09:07:05+08:00",
   "milestones": {
     "M1.1": "BLOCKED",
     "M1.2": "BLOCKED",

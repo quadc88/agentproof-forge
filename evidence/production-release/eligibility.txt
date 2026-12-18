@@ -1,0 +1,6 @@
+Checking eligibility...
+✔ Checking eligibility...
+
+ℹ The version of your app [2.0.0] that's deployed to [production] is eligible for the Runs on Atlassian program.
+Warning: Your version of Forge CLI is out of date. We recommend you update to the latest version to get the latest features and bug fixes.
+Run npm install -g @forge/[redacted] to update from version 16.1.0 to 16.2.0.

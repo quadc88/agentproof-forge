@@ -1,0 +1,13 @@
+{
+  "source": "Operator verification of Usage & Charges before deployment",
+  "at": "2026-12-18T08:41:00+08:00",
+  "extraUSD": 0,
+  "forecastUSD": 0,
+  "functionsGBSeconds": 183.018,
+  "functionsAllowanceGBSeconds": 200000,
+  "kvsReadsGB": 0.0009,
+  "kvsWritesGB": 0.0003,
+  "llm": 0,
+  "container": 0,
+  "objectStore": 0
+}
