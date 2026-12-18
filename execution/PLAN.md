@@ -6,7 +6,7 @@ Codegeist deadline **2026-12-22 12:00 PM PT**. Production 2.0.0 deployed from cl
 
 **CONTEST-01**. The operator authorized one production deployment for Codegeist 2026 submission only. V1.2.1 standards remain unchanged. R02–R05 live checks, T-19 standalone SDK schema compatibility (SDK-01) and non-judge P1 UI checks remain BLOCKED and deferred.
 
-P-06a distribution verified. P-06b BLOCKED. Both clean-site OAuth profiles verified and all eight production tools discovered. Policy v1. A submitted two real test runs. Three remediation children were confirmed by Jira. The fixed run awaits independent verification. Jira rejected early Done with the AgentProof message and unchanged status. B receives 403 FORGE_USER_CONSENT_REQUIRED on both project and issue reads. No approval, positive export or final Done yet. See [production review](../evidence/production-release/review.md).
+Production 2.0.0 clean-site walkthrough PASS under CONTEST-01. A and B exercised all eight MCP tools between them. B independently reproduced run 2 and issued three PASS verdicts. E2 and matching exports were verified. Jira denied premature Done (400), then accepted Done (204). APCLEAN-1 through APCLEAN-4 read back as Done. Full V1.2.1 P-06b remains BLOCKED. The independent review on file authorized development only. No pre-deployment independent GPT release sign-off is recorded. CONTEST-01 preserves this requirement. See the [production evidence](../evidence/production-release/review.md).
 
 Architect/PM closed development for Codegeist. R01–R05 local regression PASS and R01 observable live PASS. R02–R05 live closure and hidden remote-row checks are deferred and unverified. Forge CLI has no supported remote single-row entity reader. M2.8 (Level 2, P1+) moves to post-contest V2. See the [handoff](HANDOFF.md) for audit evidence and SDK-01. Earlier development window instructions are historical.
 
@@ -39,7 +39,7 @@ SEQ-01 (operator approved 2026-12-15) permits independent Stage 2 code and local
 ## Stage 3 — Independent Acceptance & Authorized Submission
 - [x] **M3.1** Prepare [handoff](HANDOFF.md), [review brief and evidence bundle](REVIEW.md) for independent GPT audit. Packaging only. Independent review and release remain pending.
 - [ ] **M3.2** [R1](R1.md) corrections and local regression checks complete. Conditional development approval received. Revised UI and [Level 2](LEVEL2.md) implemented and tested locally under sprint authorization. Independent review permits bounded development validation preparation only. See the [candidate checklist](HANDOFF.md). Live acceptance remains BLOCKED.
-- [ ] **M3.3 [HUMAN GATE 2 — `P-06b`]** Authorized `forge deploy -e production`, enable Sharing installation link, verify 1-click install on a separate clean Jira site, record <4 min demo video, submit Devpost before 2026-12-22 12:00 PM PT.
+- [ ] **M3.3 [HUMAN GATE 2 — `P-06b`]** Production deployment, Sharing link installation and core walkthrough completed. Independent release decision, demo and authorized submission remain open.
 
 ## Bounded development validation · 2026-12-16
 

@@ -1,0 +1,27 @@
+{
+  "at": "2026-12-18T11:38:50.853046+08:00",
+  "source": "Jira REST readback as A",
+  "projectAndParentsMatched": true,
+  "issues": {
+    "APCLEAN-1": {
+      "category": "done",
+      "statusIsDone": true,
+      "resolutionSet": false
+    },
+    "APCLEAN-2": {
+      "category": "done",
+      "statusIsDone": true,
+      "resolutionSet": false
+    },
+    "APCLEAN-3": {
+      "category": "done",
+      "statusIsDone": true,
+      "resolutionSet": false
+    },
+    "APCLEAN-4": {
+      "category": "done",
+      "statusIsDone": true,
+      "resolutionSet": false
+    }
+  }
+}

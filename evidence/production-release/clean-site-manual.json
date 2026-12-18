@@ -47,5 +47,11 @@
     "projectMember": "B",
     "maxRemediationAttempts": 5,
     "demoMode": false
+  },
+  "profileBPanelAfterPolicy": {
+    "source": "Operator report",
+    "issue": "APCLEAN-1",
+    "action": "Refresh evidence",
+    "result": "Panel rendered, Jira transition permission present. No additional authorization prompt."
   }
 }

@@ -1,6 +1,6 @@
 # AgentProof · offline submission draft
 
-**Private draft.** The operator confirmed clean installation via the production link. Production functionality, recording, publication and submission approval remain outstanding.
+**Private draft.** The operator confirmed clean installation via the production link. The [production walkthrough](../evidence/production-release/review.md) passed. Independent release sign-off, recording, publication and submission approval remain outstanding.
 
 ## Short description
 

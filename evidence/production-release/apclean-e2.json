@@ -1,0 +1,55 @@
+{
+  "source": "Selected fields from the production MCP exports. Actor IDs, private bindings and raw payloads omitted.",
+  "issue": "APCLEAN-1",
+  "trust": "E2: Independently Reproduced",
+  "markdownSHA256": "8ad43001c5faad1847df908ea5f73feb46667bf46ffa21eb24dfcad1379bee95",
+  "actorProfilesMatched": true,
+  "identicalExports": true,
+  "proof": {
+    "gitCommitSha": "899847e55e5a0e1910ed38e17b1ac21268ce4ebb",
+    "runNumber": 2,
+    "contractVersion": 1,
+    "trustLevel": "E2"
+  },
+  "history": [
+    {
+      "runNumber": 1,
+      "commit": "34a8c59471a3d191f6af6f74ae98fc266c428cd8",
+      "findingsCount": 1,
+      "verdicts": []
+    },
+    {
+      "runNumber": 2,
+      "commit": "899847e55e5a0e1910ed38e17b1ac21268ce4ebb",
+      "findingsCount": 0,
+      "verdicts": [
+        {
+          "reqId": "REQ-1",
+          "status": "PASS"
+        },
+        {
+          "reqId": "REQ-2",
+          "status": "PASS"
+        },
+        {
+          "reqId": "REQ-3",
+          "status": "PASS"
+        }
+      ]
+    }
+  ],
+  "trace": [
+    {
+      "status": "CREATED",
+      "subTaskKey": "APCLEAN-2"
+    },
+    {
+      "status": "CREATED",
+      "subTaskKey": "APCLEAN-3"
+    },
+    {
+      "status": "CREATED",
+      "subTaskKey": "APCLEAN-4"
+    }
+  ]
+}
