@@ -4,13 +4,15 @@
     {
       "id": "M3.3",
       "status": "BLOCKED",
-      "reason": "Full V1.2.1 P-06b remains BLOCKED. The independent review on file authorized development only. No pre-deployment independent GPT release sign-off is recorded. CONTEST-01 preserves this requirement. The production walkthrough passed. B access is resolved. No further production mutations or submission authorized by this checkpoint.",
-      "evidence": "evidence/production-release/review.md"
+      "reason": "PROC-DEV-01. Production 2.0.0 deployment and the APCLEAN walkthrough preceded final independent GPT sign-off. The post-deployment review of bd059237 returned APPROVED_WITH_PROCESS_DEVIATION for Codegeist 2026 only. Full V1.2.1 P-06b remains BLOCKED because pre-deployment sign-off was absent. R02–R05 live gaps, T-19 standalone SDK schema bug (SDK-01), remaining P1 UI and Level 2 orchestration are deferred to V2. Contest materials are ready subject to video upload and final Devpost authorization.",
+      "evidence": "execution/HANDOFF.md",
+      "readyForContestSubmission": true
     },
     {
       "id": "M1.1",
       "status": "BLOCKED",
-      "reason": "Operator pre-deploy snapshot at 08:41 MYT on December 18 showed USD 0 extra and forecast. See evidence/production-release/usage-2026-12-18.json. Post-deploy usage and billing settings remain unverified."
+      "reason": "The operator confirmed USD 0 extra usage and USD 0 forecast at 08:41 and 11:51 MYT on December 18, before deployment and after the APCLEAN walkthrough. Billing settings and metric freshness remain unverified.",
+      "evidence": "evidence/production-release/usage-post-walkthrough-2026-12-18.json"
     },
     {
       "id": "M1.2",
@@ -31,7 +33,7 @@
     {
       "id": "M3.2-R1",
       "status": "BLOCKED",
-      "reason": "Independent decision on 837d771 accepted R01 observable behavior and clean restoration. R02–R05 lack live evidence. No release approval."
+      "reason": "The review of 837d771 accepted observable R01 and clean restoration. The subsequent review of bd059237 applies only to Codegeist 2026 under PROC-DEV-01. R02–R05 live coverage remains deferred."
     },
     {
       "id": "R1-live",
@@ -42,7 +44,7 @@
     {
       "id": "PRODUCT-COMPLETION",
       "status": "BLOCKED",
-      "reason": "Clean 3.5.0 restoration verified. Final P0/P1 and independent release acceptance remain BLOCKED."
+      "reason": "Codegeist 2026 review approved with PROC-DEV-01. Full P0/P1 acceptance remains BLOCKED."
     },
     {
       "id": "L2-SUBSCRIPTION",

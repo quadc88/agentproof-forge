@@ -1,42 +1,46 @@
-# AgentProof
+# AgentProof — The Trust Layer for AI Software Delivery
 
-[Independent review remediation R1](execution/R1.md) is local to the remediation branch. The [handoff](execution/HANDOFF.md) distinguishes regression evidence from historical development 3.2.0 results.
+**AI agents can write code. AgentProof enforces independent verification before Jira lets it ship.**
 
-AgentProof tracks delivery evidence for Jira issues and checks independent verification before Done. Forge stores the authoritative contract, leases, runs, approvals and remediation state. The Jira property is a display projection. The validator never reads it. E1 is builder-reported. E2 records independent reproduction by a different authenticated reviewer. Neither proves external execution cryptographically. Demo verification cannot unlock Done.
+A builder reports three green tests. Who checked the commit? What happened to the earlier failure? AgentProof keeps the answers on the Jira issue and checks them when someone tries to move tracked work to Done.
 
-## Local verification
+[Five-minute judge guide](JUDGE_GUIDE.md) · [Production walkthrough](evidence/production-release/review.md) · [Agent protocol](skill.md) · [Frozen specifications](specs/)
 
-Use Node 22 on the repository host.
+## See the decision change
 
-```sh
-npm ci --no-audit --no-fund
-npm ci --prefix scripts/oauth --ignore-scripts --no-audit --no-fund
-npm run typecheck
-npm run build
-npm test
-node --test scripts/oauth/policy.test.mjs
-node scripts/check-acceptance.mjs
-node scripts/check-t16.mjs
-node reference-runner/run.mjs --local
-```
+Install on Jira Cloud using `<Sharing Installation Link provided on Devpost>`. Use an isolated company-managed project, attach **AgentProof Done Gate**, and lock an acceptance contract. Issues without a contract remain untracked.
 
-The build generates the copy frame bundle. The local runner creates a disposable Git repository from demo-target-repo and uses the root Vitest installation offline. It commits the shipping defect, requires exactly the threshold test to fail, commits the fix, clones the repository and repeats the checks at the exact SHA. It removes the temporary checkout. The integration suite runs that same loop through all eight handlers with simulated Jira and storage. See [local reports](evidence/integration-tests/) and [security review](evidence/security-tests/local-review.md). No local result counts as live acceptance.
+In the Production 2.0.0 clean-site walkthrough, the shipping rule offered free shipping above 5000 cents but missed exactly 5000.
 
-## Forge and Jira
+| Evidence on APCLEAN-1 | Result |
+|---|---|
+| First commit `34a8c594` | Two tests passed, one failed. AgentProof created three remediation subtasks. |
+| Corrected commit `899847e5` | All three tests passed. The builder's report alone left Done blocked. Jira returned HTTP 400. |
+| Independent checkout by Account B | All three requirements passed on the same commit. AgentProof recorded E2, added an audit comment and closed the subtasks. |
+| Final transition | Jira returned HTTP 204. The parent and three subtasks read back as Done. |
 
-Development 3.2.0 uses the root manifest and AGENTPROOF_PRODUCT_ID. The [probe manifest](probe/manifest.yml) is historical. Authenticated validation passed and the standalone SDK still rejects app.rovo. See the [operator procedure](execution/HANDOFF.md) and [deployment evidence](evidence/live-tests/development/).
+Inspect the [transition log](evidence/production-release/apclean-workflow.jsonl), [acceptance record extract](evidence/production-release/apclean-e2.json) and [Jira readback](evidence/production-release/apclean-jira-final.json). To check these archived fields locally, run `python3 evidence/production-release/check-walkthrough.py`. This offline check does not invoke Jira.
 
-After an authorized product installation, a project administrator configures account IDs and remediation limits in the Control Tower. Roles default to empty. The board summarizes up to 25 visible issues. Set the AgentProof Done Gate on every transition to Done in the isolated workflow. An authorized contract administrator locks sequential REQ-1 through REQ-N lines or explicit requirements. The issue panel displays evidence, leases and fixes, and lets authorized verifiers record reproduction and copy the server-generated record.
+## How it works
 
-## Agent integration
+1. **Lock the contract.** Forge Custom Entity Store holds versioned requirements, leases, runs and approvals. Immutable `issueId` and `projectId` bind evidence to the issue and project. A project move or contract drift can invalidate approval.
+2. **Separate delivery and review.** Eight `rovo:mcp` tools let authenticated clients claim tasks, report evidence and review exact commits. The Control Tower configures roles. The issue panel shows progress and exports a server-generated Markdown record with JSON.
+3. **Reconcile Jira work.** An outbox records remediation requests. If creation has an uncertain outcome, reconciliation looks for existing work before another attempt. Jira and Forge storage do not share a transaction.
+4. **Check Done.** A function-based `jira:workflowValidator` checks current evidence on the configured transition. A stale approval or unresolved creation can still block Done after E2.
 
-Follow [skill.md](skill.md). The tool names and verbs match [the frozen protocol](specs/MCP_PROTOCOL.md). Forge limits each action to ten inputs. The local transport encodes a JSON object as the required reportJson string on two actions. All other inputs stay top-level, including the lease and contract fields. Unknown report keys and overrides are rejected. MCP-10 authorizes this transport for the two actions below. Duplicate JSON keys and unknown proof fields are rejected.
+The Jira-only Forge app has zero declared external egress, no app licensing and no Forge LLM calls. It is [eligible for Runs on Atlassian](evidence/production-release/eligibility.txt). Git and test commands run in the participants' own environments.
 
-| Action | Fields inside reportJson |
-| --- | --- |
-| submit-delivery-evidence | changedFilesJson, testCommand, exitCode, testsPassed, testsFailed, testsSkipped, logSha256, testOutputExcerpt, requirementProofsJson |
-| record-verification-verdict | reproductionCommand, reproductionExitCode, reproductionSummary, verdictsJson |
+## Honest Trust Boundary
 
-Fields ending in Json remain JSON strings. Each requirement proof contains reqId and note. Verdicts also carry status. Check status after mutations for current outbox results. The atomic receipt predates Jira dispatch.
+| Level | What the record establishes | Can it unlock Done? |
+|---|---|---|
+| E1 | The builder reported a commit, tests and requirement evidence. | No |
+| E2 | A distinct authenticated verifier reported successful independent reproduction of that commit. | Yes, when the contract, Jira permissions and remaining gate checks also pass |
+| Demo | One account may play both logical roles. Exports are watermarked and non-authoritative. | No |
+| V2 E3 | Signed CI attestation is planned. Today's reports do not cryptographically prove execution. | Unavailable |
 
-The [live Level 1 run](evidence/live-tests/development/level1.txt) completed on APTEST-3 with A building and B verifying. The runner executed real Git checkouts, compared both identities, validated the exported Markdown and JSON and archived sanitized evidence. Jira separately accepted Done. Preserve the completed fixtures. The Level 2 runner remains gated on P0, P1 and explicit no-cost authorization.
+Level 2 sandboxed autonomous orchestration is also planned for V2. The current walkthrough uses Level 1 with separate authenticated accounts and local checkouts.
+
+## Release scope
+
+The independent post-deployment review approved the Codegeist 2026 materials with a [recorded process deviation](execution/HANDOFF.md). The live walkthrough passed. Full V1.2.1 P-06b remains blocked because independent release sign-off did not precede deployment.

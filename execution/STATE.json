@@ -84,7 +84,17 @@
     },
     "P06b_contestWalkthrough": "PASS",
     "P06b_independentReleaseSignoff": "BLOCKED",
-    "P06b_assessment": "Full V1.2.1 P-06b remains BLOCKED. The independent review on file authorized development only. No pre-deployment independent GPT release sign-off is recorded. CONTEST-01 preserves this requirement."
+    "P06b_assessment": "Production 2.0.0 deployment and the APCLEAN walkthrough preceded final independent GPT sign-off. The post-deployment review of bd059237 returned APPROVED_WITH_PROCESS_DEVIATION for Codegeist 2026 only. Full V1.2.1 P-06b remains BLOCKED because pre-deployment sign-off was absent. R02–R05 live gaps, T-19 standalone SDK schema bug (SDK-01), remaining P1 UI and Level 2 orchestration are deferred to V2.",
+    "readyForContestSubmission": true,
+    "contestReview": "APPROVED_WITH_PROCESS_DEVIATION",
+    "reviewedCommit": "bd059237cfea0709a815730a591ae9477956e4b8",
+    "processDeviation": "PROC-DEV-01",
+    "postWalkthroughUsage": "evidence/production-release/usage-post-walkthrough-2026-12-18.json",
+    "submissionAuthorized": false,
+    "pendingOperatorActions": [
+      "Upload the demo video",
+      "Authorize final Devpost submission"
+    ]
   },
   "priorityGates": {
     "P0_coreAndLevel1Runner": "BLOCKED",
@@ -144,9 +154,18 @@
       "approvedBy": "operator",
       "date": "2026-12-18",
       "scope": "The operator authorized one production deployment for Codegeist 2026 submission only. V1.2.1 standards remain unchanged. R02–R05 live checks, T-19 standalone SDK schema compatibility (SDK-01) and non-judge P1 UI checks remain BLOCKED and deferred."
+    },
+    {
+      "id": "PROC-DEV-01",
+      "approvedBy": "operator",
+      "scope": "Production 2.0.0 deployment and the APCLEAN walkthrough preceded final independent GPT sign-off. The post-deployment review of bd059237 returned APPROVED_WITH_PROCESS_DEVIATION for Codegeist 2026 only. Full V1.2.1 P-06b remains BLOCKED because pre-deployment sign-off was absent. R02–R05 live gaps, T-19 standalone SDK schema bug (SDK-01), remaining P1 UI and Level 2 orchestration are deferred to V2.",
+      "reviewedCommit": "bd059237cfea0709a815730a591ae9477956e4b8",
+      "independentGPTVerdict": "APPROVED_WITH_PROCESS_DEVIATION",
+      "reviewTiming": "POST_DEPLOYMENT_AND_WALKTHROUGH",
+      "source": "Operator-reported independent read-only Human Gate 2 review"
     }
   ],
-  "lastUpdated": "2026-12-18T11:40:18+08:00",
+  "lastUpdated": "2026-12-19T09:59:37+08:00",
   "milestones": {
     "M1.1": "BLOCKED",
     "M1.2": "BLOCKED",
@@ -709,5 +728,6 @@
     "protocol": "execution/CLOSURE.md",
     "releaseChecklist": "execution/HANDOFF.md",
     "offlineDraft": "execution/SUBMISSION.md"
-  }
+  },
+  "readyForContestSubmission": true
 }
